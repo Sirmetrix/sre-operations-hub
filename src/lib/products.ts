@@ -1,3 +1,8 @@
+import { ROOFING_CATALOGUE } from "@/lib/roofing-catalogue";
+import footing from "@/assets/footing-block-reference.asset.json";
+import footingStudio from "@/assets/footing-block-studio.asset.json";
+import round from "@/assets/round-cover-block.asset.json";
+import grades from "@/assets/cover-block-grades.asset.json";
 import { aacBlocks as aac } from "@/lib/images";
 import { terracottaJaliStock as jali } from "@/lib/images";
 import { claddingBricks as cladding } from "@/lib/images";
@@ -27,6 +32,8 @@ export interface Product {
   /** Only verified variants from the business brief. */
   variants?: { label: string; note?: string }[];
   features: string[];
+  specifications?: { label: string; value: string }[];
+  grades?: string[];
 }
 
 export const PRODUCTS: Product[] = [
@@ -40,12 +47,13 @@ export const PRODUCTS: Product[] = [
     applications: ["Internal and external walls", "Residential buildings", "Commercial and multi-storey projects", "Partition walls"],
     images: [{ src: aac.url, alt: "Stacked AAC blocks at a construction materials yard" }],
     availability: "Available — sizes on request",
-    variants: [{ label: "4-inch AAC Blocks" }, { label: "6-inch AAC Blocks" }, { label: "8-inch AAC Blocks" }],
+    variants: [{ label: "24 x 8 x 4 inches" }, { label: "24 x 8 x 6 inches" }, { label: "24 x 8 x 8 inches" }],
     features: ["Light to handle and lift on site", "Even block size for neat masonry", "Suits homes and commercial buildings", "Choose thickness to match your wall"],
   },
   {
     slug: "terracotta-jali",
     name: "Terracotta Jali",
+    variants: [{ label: "8 x 8 x 2.5 inches" }],
     category: "Architectural",
     short: "Natural ventilation with beautiful light and shadow.",
     description:
@@ -76,6 +84,7 @@ export const PRODUCTS: Product[] = [
   {
     slug: "paver-blocks",
     name: "Paver Blocks",
+    variants: [{ label: "9 x 3 inches" }],
     category: "Landscaping",
     short: "Durable, colourful paving for every outdoor surface.",
     description:
@@ -166,6 +175,39 @@ export const PRODUCTS: Product[] = [
     features: ["For blocks, tiles and cladding", "Cleaner joints and dependable bonding"],
   },
 ];
+
+PRODUCTS.push(
+  {
+    slug: "footing-blocks", name: "Footing Blocks", category: "Site Essentials",
+    short: "Concrete footing blocks — select your required size.", description: "Footing blocks shown in the supplied product reference photographs. Enquire for the required size and current availability.",
+    images: [{ src: footing.url, alt: "Actual footing block reference photograph" }, { src: footingStudio.url, alt: "Supplied concrete footing block studio photograph" }],
+    variants: ["50 mm", "75 mm", "100 mm"].map(label => ({ label })), availability: "Availability subject to confirmation", confirmAvailability: true, applications: [], features: [],
+  },
+  {
+    slug: "round-cover-blocks", name: "Round Cover Blocks", category: "Site Essentials",
+    short: "Round concrete products from the supplied reference.", description: "Round concrete cover block shown in the supplied photograph. Select your required size and enquire on WhatsApp.",
+    images: [{ src: round.url, alt: "Actual round concrete cover block photograph" }],
+    variants: ["25 mm", "50 mm", "75 mm", "100 mm"].map(label => ({ label })), availability: "Availability subject to confirmation", confirmAvailability: true, applications: [], features: [],
+  },
+  {
+    slug: "cover-block-grades", name: "Concrete Cover Blocks — Sizes & Grades", category: "Site Essentials",
+    short: "Concrete blocks in the supplied multi-product photograph.", description: "Products from the supplied reference photograph. Choose thickness and grade; please enquire for further technical details.",
+    images: [{ src: grades.url, alt: "Actual supplied photograph showing three concrete cover blocks" }],
+    variants: ["20 mm", "25 mm"].map(label => ({ label })), grades: ["Small", "Medium", "Heavy"], availability: "Availability subject to confirmation", confirmAvailability: true, applications: [], features: [],
+  },
+  ...ROOFING_CATALOGUE.map(item => ({
+    slug: item.slug, name: item.name, category: "Roofing" as Category,
+    short: `${item.size} · ${item.weight}`,
+    description: `${item.name} from the supplied roofing tiles catalogue. Original dimensions: ${item.size}. Weight: ${item.weight}. The catalogue specifies ${item.piecesPer100SqFt} pieces to cover 100 square feet.`,
+    images: [{ src: item.image, alt: `${item.name} — original catalogue product photograph` }],
+    variants: [{ label: item.size }], availability: "Enquire for availability", confirmAvailability: true,
+    applications: [], features: [], specifications: [
+      { label: "Dimensions", value: item.size }, { label: "Weight", value: item.weight },
+      { label: "Pieces per 100 sq ft", value: String(item.piecesPer100SqFt) },
+      { label: "Catalogue source", value: `ROOFING TILES.pdf — page ${item.sourcePage}` },
+    ],
+  })),
+);
 
 export const CATEGORIES: Category[] = ["Blocks & Bricks", "Architectural", "Landscaping", "Roofing", "Site Essentials"];
 

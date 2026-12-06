@@ -233,7 +233,8 @@ const translations = {
   },
 } as const;
 
-type TranslationDictionary = typeof translations.en;
+type Widen<T> = T extends string ? string : T extends readonly (infer U)[] ? readonly Widen<U>[] : T extends object ? { [K in keyof T]: Widen<T[K]> } : T;
+type TranslationDictionary = Widen<typeof translations.en>;
 
 interface LanguageContextType {
   language: Language;

@@ -1,3 +1,4 @@
+import { useLanguage } from "@/lib/i18n";
 import { Link } from "@tanstack/react-router";
 import { MapPin, Phone } from "lucide-react";
 import { Logo } from "./Logo";
@@ -7,6 +8,7 @@ import { SITE, WA } from "@/lib/site";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="bg-ink text-ink-muted">
       <div className="container-site grid gap-12 py-20 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
@@ -19,13 +21,13 @@ export function Footer() {
         <div>
           <h3 className="eyebrow text-gold">Explore</h3>
           <ul className="mt-5 space-y-2.5 text-sm">
-            {NAV.map((n) => <li key={n.to}><Link to={n.to} className="hover:text-ink-foreground">{n.label}</Link></li>)}
+            {NAV.map((n) => <li key={n.to}><Link to={n.to} className="hover:text-ink-foreground">{t.nav[n.key]}</Link></li>)}
           </ul>
         </div>
         <div>
           <h3 className="eyebrow text-gold">Products</h3>
           <ul className="mt-5 space-y-2.5 text-sm">
-            {PRODUCTS.map((p) => <li key={p.slug}><Link to="/products/$slug" params={{ slug: p.slug }} className="hover:text-ink-foreground">{p.name}</Link></li>)}
+            {PRODUCTS.slice(0, 10).map((p) => <li key={p.slug}><Link to="/products/$slug" params={{ slug: p.slug }} className="hover:text-ink-foreground">{p.name}</Link></li>)}
           </ul>
         </div>
         <div>

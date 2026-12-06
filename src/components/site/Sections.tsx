@@ -93,7 +93,7 @@ export function WhyChoose({ asH1 = false }: { asH1?: boolean }) {
 
         <div className="mt-16 grid gap-px bg-ink-foreground/10 sm:grid-cols-2 lg:grid-cols-3">
           {t.shared.features.map((feature, i) => {
-            const Icon = FEATURE_ICONS[i];
+            const Icon = FEATURE_ICONS[i] ?? Award;
 
             return (
               <Reveal

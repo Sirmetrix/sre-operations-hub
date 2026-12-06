@@ -5,7 +5,6 @@ import { waLink } from "@/lib/site";
 export function useWaEnquiry(product: string, choice?: string) {
   const [url, setUrl] = useState("");
   useEffect(() => setUrl(window.location.href), []);
-  const what = choice ? `${product} (${choice})` : product;
-  const msg = `Hello SHRII RAM ENTERPRISESZ, I am interested in ${what}. I would like to know about the available options, specifications and pricing.${url ? `\nPage: ${url}` : ""}`;
+  const msg = `Hello, I am interested in ${product}.${choice ? `\nSize / Variant: ${choice}.` : ""}\nPlease share the price and further details.${url ? `\nProduct page: ${url}` : ""}`;
   return waLink(msg);
 }

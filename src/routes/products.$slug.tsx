@@ -8,6 +8,7 @@ import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { Reveal } from "@/components/site/Reveal";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { WaEnquiryButton } from "@/components/site/WaEnquiryButton";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/products/$slug")({
@@ -33,6 +34,7 @@ export const Route = createFileRoute("/products/$slug")({
         { property: "og:type", content: "product" },
         { property: "og:url", content: `/products/${params.slug}` },
         { name: "twitter:card", content: "summary_large_image" },
+        ...(first?.src.startsWith("https://") ? [{ property: "og:image", content: first.src }, { name: "twitter:image", content: first.src }] : []),
       ],
       links: [{ rel: "canonical", href: `/products/${params.slug}` }],
       scripts: [
@@ -74,6 +76,7 @@ function ProductPage() {
   const { product: p } = Route.useLoaderData();
   const [active, setActive] = useState(0);
   const [variant, setVariant] = useState<string | undefined>(p.variants?.[0]?.label);
+  const [grade, setGrade] = useState(p.grades?.[0] ?? "");
   const [faq, setFaq] = useState<number | null>(0);
   const img = p.images[active] ?? p.images[0];
   const hero = p.images[0];
@@ -118,7 +121,7 @@ function ProductPage() {
 
               {p.variants && (
                 <div className="mt-8">
-                  <h3 className="text-sm font-bold uppercase tracking-wider">Choose thickness</h3>
+                  <h3 className="text-sm font-bold uppercase tracking-wider">Choose size / thickness</h3>
                   <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Size">
                     {p.variants.map((v) => (
                       <button key={v.label} role="radio" aria-checked={variant === v.label} onClick={() => setVariant(v.label)}
@@ -129,12 +132,13 @@ function ProductPage() {
                 </div>
               )}
 
+              {p.grades && <div className="mt-6"><h3 className="text-sm font-bold uppercase">Choose grade</h3><div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Grade">{p.grades.map(g => <Button key={g} role="radio" aria-checked={grade === g} variant={grade === g ? "default" : "outline"} onClick={() => setGrade(g)}>{g}</Button>)}</div></div>}
               <div className="mt-8 border border-border bg-secondary p-5">
                 <p className="font-display text-xl font-bold">Request Best Price</p>
                 <p className="mt-1 text-sm text-muted-foreground">Rates depend on availability, quantity and project location. A WhatsApp enquiry is not a confirmed order.</p>
               </div>
               <div className="mt-6 flex flex-wrap gap-3">
-                <WaEnquiryButton product={p.name} {...(variant ? { choice: variant } : {})} />
+                <WaEnquiryButton product={p.name} {...(variant ? { choice: [variant, grade].filter(Boolean).join(" · ") } : {})} />
                 <a href={`tel:${SITE.phoneRaw}`} className="inline-flex items-center gap-2 border border-foreground px-6 py-3.5 font-semibold hover:bg-foreground hover:text-background"><Phone className="size-4" /> Call {SITE.phone}</a>
               </div>
               {p.slug === "terracotta-jali" && (
@@ -164,7 +168,8 @@ function ProductPage() {
           <div>
             <h2 className="text-2xl font-bold uppercase">Specifications</h2>
             {p.variants && <p className="mt-5"><span className="font-semibold">Thickness options:</span> {p.variants.map((v) => v.label.replace(` ${p.name}`, "")).join(", ")}</p>}
-            <p className="mt-5 text-muted-foreground">Contact us for specifications. We share verified details for the exact material in stock when you enquire.</p>
+            {p.specifications && <dl className="mt-5 divide-y divide-border">{p.specifications.map(spec => <div key={spec.label} className="py-3"><dt className="text-sm text-muted-foreground">{spec.label}</dt><dd className="mt-1 font-semibold">{spec.value}</dd></div>)}</dl>}
+            {!p.specifications && <p className="mt-5 text-muted-foreground">Contact us for specifications. We share verified details for the exact material in stock when you enquire.</p>}
           </div>
         </div>
       </section>
