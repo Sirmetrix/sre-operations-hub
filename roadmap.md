@@ -1,4 +1,7 @@
 # SRE website upgrade
+- [ ] Complete latest admin, project photo portfolio, moderated photo reviews, media library and dynamic content request on confirmed current backend.
+- [ ] Resolve latest brief naming Cloud versus newly connected external database before any schema, storage or account mutations.
+- [ ] Preserve all three new project screenshots exactly; keep unknown names, locations and dates blank/editable.
 - [x] Inventory Cloud: zero public application tables, zero auth accounts, zero storage buckets and zero storage objects.
 - [ ] Preserve Cloud configuration/export as needed, connect existing external database with management access, verify app and admin, then remove Cloud through user-only settings action (no application records or storage files currently exist to migrate).
 - [x] Unify all eight requested categories, existing roofing catalogue and terracotta designs in one Product Studio; desktop/phone filters and legacy redirects verified.
