@@ -21,6 +21,8 @@ import { Gallery } from "@/components/site/Gallery";
 import { Faq, FAQS } from "@/components/site/Faq";
 import { FinalCta } from "@/components/site/FinalCta";
 import { useLanguage } from "@/lib/i18n";
+import { useContent, useSiteProducts, useSiteData } from "@/lib/site-data";
+import { ProjectPortfolio } from "@/components/site/ProjectPortfolio";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -64,6 +66,9 @@ const line = { hidden: { y: "110%" }, show: { y: 0 } };
 
 function Hero() {
   const ref = useRef<HTMLElement>(null);
+  const heroImage = useContent("hero_image", hero.url);
+  const heading = useContent("hero_heading", "");
+  const description = useContent("hero_description", "");
   const { t } = useLanguage();
 
   const { scrollYProgress } = useScroll({
@@ -83,7 +88,7 @@ function Hero() {
         initial={{ scale: 1.15 }}
         animate={{ scale: 1.05 }}
         transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
-        src={hero.url}
+        src={heroImage}
         alt="Modern residence facade with terracotta cladding bricks and jali"
         fetchPriority="high"
         className="absolute inset-0 h-full w-full object-cover"
@@ -108,7 +113,7 @@ function Hero() {
           transition={{ staggerChildren: 0.12, delayChildren: 0.4 }}
           className="mt-6 max-w-5xl text-[2.125rem] font-extrabold uppercase leading-[1.05] text-ink-foreground sm:text-6xl lg:text-7xl"
         >
-          {t.home.heroLines.map((text, i) => (
+          {(heading ? heading.split("\n") : t.home.heroLines).map((text, i) => (
             <span key={text} className="block overflow-hidden pb-1">
               <motion.span
                 variants={line}
@@ -127,7 +132,7 @@ function Hero() {
           transition={{ delay: 1, duration: 0.8 }}
         >
           <p className="mt-7 max-w-2xl text-base leading-relaxed text-ink-muted md:text-lg">
-            {t.home.heroDescription}
+            {description || t.home.heroDescription}
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -172,6 +177,10 @@ function Hero() {
 
 function Index() {
   const { t } = useLanguage();
+  const products = useSiteProducts();
+  const data = useSiteData();
+  const about = useContent("about_description", t.home.aboutDescription);
+  const aboutTitle = useContent("about_heading", t.home.aboutTitle);
 
   return (
     <>
@@ -203,13 +212,13 @@ function Index() {
           <div>
             <SectionHeading
               eyebrow={t.home.aboutEyebrow}
-              title={t.home.aboutTitle}
+              title={aboutTitle}
             />
 
             <Reveal delay={0.1}>
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
                 {SITE.name}{" "}
-                {t.home.aboutDescription}
+                {about}
               </p>
 
               <ul className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -255,7 +264,7 @@ function Index() {
           </div>
 
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {PRODUCTS.slice(0, 10).map((product, i) => (
+            {products.filter(p => data?.products.find(r => r.slug === p.slug)?.is_featured).slice(0, 10).map((product, i) => (
               <Reveal
                 key={product.slug}
                 delay={(i % 4) * 0.06}
@@ -326,7 +335,7 @@ function Index() {
           />
 
           <div className="mt-12">
-            <Gallery items={GALLERY} />
+            <ProjectPortfolio featured /><div className="mt-12"><Gallery items={GALLERY} /></div>
           </div>
 
           <Link

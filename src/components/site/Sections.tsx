@@ -20,6 +20,7 @@ import { Reveal, ImageReveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { useLanguage } from "@/lib/i18n";
+import { ReviewList } from "./ReviewList";
 
 const FEATURE_ICONS = [
   Award,
@@ -234,54 +235,6 @@ export function QuickActions() {
 export const TESTIMONIALS: { quote: string; name: string; place: string }[] = [];
 
 export function Testimonials() {
-  const { t } = useLanguage();
-
-  return (
-    <section className="bg-secondary py-24 md:py-28">
-      <div className="container-site">
-        <SectionHeading
-          center
-          eyebrow={t.shared.clientVoices}
-          title={t.shared.trustTitle}
-        />
-
-        {TESTIMONIALS.length === 0 ? (
-          <Reveal className="mx-auto mt-12 max-w-2xl border border-border bg-card p-10 text-center">
-            <MessageSquareQuote className="mx-auto size-10 text-primary" strokeWidth={1.4} />
-            <p className="mt-5 font-serif text-xl italic">
-              {t.shared.feedbackPrompt}
-            </p>
-            <a
-              href={WA.general.replace(
-                /text=[^&]*/,
-                `text=${encodeURIComponent(
-                  "Hello Shrii Ram Enterprisesz, I would like to share feedback about your materials and service."
-                )}`
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 font-semibold text-primary"
-            >
-              <WhatsAppIcon className="size-4" />
-              {t.shared.shareFeedback}
-            </a>
-          </Reveal>
-        ) : (
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {TESTIMONIALS.map((item) => (
-              <figure key={item.name} className="border border-border bg-card p-8">
-                <blockquote className="font-serif text-lg italic">
-                  “{item.quote}”
-                </blockquote>
-                <figcaption className="mt-5 text-sm font-semibold">
-                  {item.name} ·{" "}
-                  <span className="text-muted-foreground">{item.place}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        )}
-      </div>
-    </section>
-  );
+ const { t } = useLanguage();
+ return <section className="bg-secondary py-24 md:py-28"><div className="container-site"><SectionHeading center eyebrow={t.shared.clientVoices} title={t.shared.trustTitle}/><div className="mt-12"><ReviewList /></div></div></section>;
 }

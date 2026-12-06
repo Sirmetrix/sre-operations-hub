@@ -6,6 +6,7 @@ import { APPLICATIONS, GALLERY } from "@/components/site/content";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { FinalCta } from "@/components/site/FinalCta";
+import { ProjectPortfolio } from "@/components/site/ProjectPortfolio";
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
@@ -27,7 +28,7 @@ function Projects() {
   return (
     <>
       <PageHero eyebrow="Projects" title="180+ sites. Countless possibilities." intro="Materials from our yard and ideas for how they come together — from elevations and boundary walls to landscaped courtyards." image={hero.url} />
-      <section className="py-20 md:py-28"><div className="container-site"><Gallery items={GALLERY} /></div></section>
+      <section className="py-20 md:py-28"><div className="container-site"><h2 className="mb-8 text-3xl font-bold">Completed Projects</h2><ProjectPortfolio /><h2 className="mb-8 mt-16 text-2xl font-bold">Materials & applications gallery</h2><Gallery items={GALLERY} /></div></section>
       <section className="bg-secondary py-20 md:py-28">
         <div className="container-site">
           <SectionHeading eyebrow="Applications" title="Built for every kind of project." />
