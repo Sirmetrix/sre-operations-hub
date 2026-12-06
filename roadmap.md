@@ -1,0 +1,15 @@
+# SRE website upgrade
+- [x] Import existing source, branding and public routes without source credentials.
+- [x] Add supplied product photographs and exact size/grade selectors.
+- [x] Extract 28 distinct products, original specifications and images from all six PDF pages.
+- [x] Route useful enquiry forms to WhatsApp; remove delivery wording.
+- [x] Verify 17 existing/new tests, catalogue selections and desktop/phone navigation.
+- [ ] Connect existing database (waiting for user in Settings → General → External Supabase).
+- [ ] Inspect existing schema, authentication and permissions (blocked by connection).
+- [ ] Dynamic secure admin modules, products and homepage content (blocked by connection).
+- [ ] Projects, details and image management (blocked by connection).
+- [ ] Moderated photo reviews with admin-only verified status (blocked by connection).
+- [ ] Central admin-editable WhatsApp settings and enquiry records (blocked by connection).
+- [ ] Storage uploads, replacement, deletion and ordering (blocked by connection).
+- [ ] Authenticated CRUD, upload and permission verification (blocked by connection).
+- [x] Add 19 AI-generated illustrative jali design images using existing material references; each is labelled illustrative, not verified stock photography.

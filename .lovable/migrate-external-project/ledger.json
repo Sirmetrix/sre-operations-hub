@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "github",
+    "outcome": "import",
+    "status": "imported",
+    "next_action": "Dynamic upgrade awaits existing backend connection"
+  },
+  {
+    "capability": "schema",
+    "source": "existing backend",
+    "outcome": "preserve",
+    "status": "blocked",
+    "next_action": "User must connect existing backend; no migration yet"
+  },
+  {
+    "capability": "records",
+    "source": "existing backend",
+    "outcome": "preserve",
+    "status": "blocked",
+    "next_action": "Existing backend connection required"
+  },
+  {
+    "capability": "auth identities",
+    "source": "existing backend",
+    "outcome": "preserve",
+    "status": "blocked",
+    "next_action": "Existing backend connection required"
+  },
+  {
+    "capability": "authorization",
+    "source": "source user_roles",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Verify existing policies after connection"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "references and source assets",
+    "outcome": "import",
+    "status": "imported",
+    "next_action": "4 supplied block photographs, 28 original PDF product images and 19 labelled illustrative jali images imported; storage migration awaits existing backend"
+  },
+  {
+    "capability": "external providers",
+    "source": "WhatsApp and Maps links",
+    "outcome": "preserve",
+    "status": "partially_verified",
+    "next_action": "WhatsApp product link content verified on desktop and phone; central settings await backend"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "source inspection",
+    "outcome": "inspect",
+    "status": "not_detected",
+    "next_action": "No app endpoint, callback, webhook or schedule call sites found in source"
+  },
+  {
+    "capability": "callbacks",
+    "source": "source inspection",
+    "outcome": "inspect",
+    "status": "not_detected",
+    "next_action": "No app endpoint, callback, webhook or schedule call sites found in source"
+  },
+  {
+    "capability": "webhooks",
+    "source": "source inspection",
+    "outcome": "inspect",
+    "status": "not_detected",
+    "next_action": "No app endpoint, callback, webhook or schedule call sites found in source"
+  },
+  {
+    "capability": "schedules",
+    "source": "source inspection",
+    "outcome": "inspect",
+    "status": "not_detected",
+    "next_action": "No app endpoint, callback, webhook or schedule call sites found in source"
+  },
+  {
+    "capability": "secrets",
+    "source": "existing backend",
+    "outcome": "preserve",
+    "status": "blocked",
+    "next_action": "Never import repository credentials"
+  },
+  {
+    "capability": "cutover",
+    "source": "deployment",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Do not publish or replace existing deployment until backend and admin are verified"
+  },
+  {
+    "capability": "verification",
+    "source": "browser and tests",
+    "outcome": "verify",
+    "status": "partially_verified",
+    "next_action": "17 tests passed; desktop/phone product variants, WhatsApp links, navigation and 19 jali images verified; authenticated CRUD and storage await existing backend connection"
+  }
+]

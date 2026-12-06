@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Preserve the imported TanStack public route structure and shared site shell; this keeps existing URLs, branding and bilingual content compatible.
+- Keep target runtime configuration, pinned TanStack versions and generated connection files when importing source; source credentials must never replace the project connection.
+- Hold database mutations until the existing backend connection is resolved; this avoids populating or altering the wrong database.
