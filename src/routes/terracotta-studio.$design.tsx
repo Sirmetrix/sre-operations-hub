@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { getDesign, JALI_APPLICATIONS } from "@/lib/terracotta";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
@@ -6,6 +6,7 @@ import { WaEnquiryButton } from "@/components/site/WaEnquiryButton";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/terracotta-studio/$design")({
+  beforeLoad: ({ params }) => { throw redirect({to:"/products/$slug",params:{slug:`jali-${params.design}`},statusCode:301}); },
   loader: ({ params }) => {
     const design = getDesign(params.design);
     if (!design) throw notFound();

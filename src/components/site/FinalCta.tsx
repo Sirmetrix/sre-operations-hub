@@ -1,3 +1,4 @@
+import { useConfiguredWhatsApp } from "@/hooks/use-configured-whatsapp";
 
 import { Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
@@ -8,6 +9,7 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 import { useLanguage } from "@/lib/i18n";
 
 export function FinalCta() {
+  const wa = useConfiguredWhatsApp();
   const { t } = useLanguage();
 
   return (
@@ -43,7 +45,7 @@ export function FinalCta() {
             </Link>
 
             <a
-              href={WA.general}
+              href={wa.general}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-whatsapp px-7 py-4 font-semibold text-primary-foreground"
