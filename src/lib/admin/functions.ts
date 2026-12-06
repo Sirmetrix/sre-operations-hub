@@ -42,5 +42,5 @@ export const submitReview = createServerFn({method:'POST'}).inputValidator((v:un
  if(error)throw new Error(error.message);return {ok:true};
 });
 export const submitEnquiry = createServerFn({method:'POST'}).inputValidator((v:unknown)=>z.object({customer_name:z.string().max(100).optional(),phone:z.string().max(20).optional(),product_name:z.string().max(200).optional(),selected_size:z.string().max(200).optional(),selected_variant:z.string().max(200).optional(),message:z.string().min(1).max(2000),page_url:z.string().url().max(2000)}).strict().parse(v)).handler(async({data})=>{
- const {supabaseAdmin}=await import('@/integrations/supabase/client.server');const {error}=await supabaseAdmin.from('enquiries').insert({...data,status:'new'});if(error)throw new Error(error.message);return {ok:true};
+ const {supabaseAdmin}=await import('@/integrations/supabase/client.server');const {error}=await supabaseAdmin.from('enquiries').insert({customer_name:data.customer_name??null,phone:data.phone??null,product_name:data.product_name??null,selected_size:data.selected_size??null,selected_variant:data.selected_variant??null,message:data.message,page_url:data.page_url,status:'new'});if(error)throw new Error(error.message);return {ok:true};
 });

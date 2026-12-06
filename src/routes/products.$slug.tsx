@@ -10,12 +10,14 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { WaEnquiryButton } from "@/components/site/WaEnquiryButton";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { publicQuery, mapSiteProducts, useSiteProducts } from "@/lib/site-data";
 
 export const Route = createFileRoute("/products/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params, context }) => {
     const legacy = LEGACY_SLUGS[params.slug];
     if (legacy) throw redirect({ to: "/products/$slug", params: { slug: legacy }, statusCode: 301 });
-    const product = getProduct(params.slug);
+    const data = await context.queryClient.ensureQueryData(publicQuery);
+    const product = mapSiteProducts(data).find(p => p.slug === params.slug);
     if (!product) throw notFound();
     return { product };
   },
@@ -80,7 +82,8 @@ function ProductPage() {
   const [faq, setFaq] = useState<number | null>(0);
   const img = p.images[active] ?? p.images[0];
   const hero = p.images[0];
-  const related = PRODUCTS.filter((x) => x.slug !== p.slug && x.category === p.category).concat(PRODUCTS.filter((x) => x.slug !== p.slug && x.category !== p.category)).slice(0, 3);
+  const products = useSiteProducts();
+  const related = products.filter((x) => x.slug !== p.slug && x.category === p.category).concat(products.filter((x) => x.slug !== p.slug && x.category !== p.category)).slice(0, 3);
   const faqs = productFaqs(p);
   return (
     <>
@@ -207,7 +210,7 @@ function ProductPage() {
         <div className="container-site">
           <h2 className="text-3xl font-bold uppercase">Related products</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((r) => <ProductCard key={r.slug} product={r} index={PRODUCTS.indexOf(r)} />)}
+            {related.map((r) => <ProductCard key={r.slug} product={r} index={products.indexOf(r)} />)}
           </div>
         </div>
       </section>
