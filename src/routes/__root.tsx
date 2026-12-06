@@ -164,7 +164,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SiteDataProvider><LanguageProvider>
+      <LanguageProvider><SiteDataProvider>
         <MotionConfig reducedMotion="user">
           {!isAdminRoute && <Header />}
 
@@ -179,7 +179,7 @@ function RootComponent() {
             </>
           )}
         </MotionConfig>
-      </LanguageProvider><Toaster /></SiteDataProvider>
+      </SiteDataProvider><Toaster /></LanguageProvider>
     </QueryClientProvider>
   );
 }
