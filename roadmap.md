@@ -8,7 +8,7 @@
 - [x] Extract 28 distinct products, original specifications and images from all six PDF pages.
 - [x] Route useful enquiry forms to WhatsApp; remove delivery wording.
 - [x] Verify 17 existing/new tests, catalogue selections and desktop/phone navigation.
-- [ ] Verify original database integration reported connected by user; session tools currently identify the empty managed Cloud database.
+- [ ] Connect management access to the original database identified by the user; publishable key alone cannot apply migrations or provision admins, and session tools still target Cloud.
 - [ ] Inspect existing schema, authentication and permissions (blocked by connection).
 - [ ] Dynamic secure admin modules, products and homepage content (blocked by connection).
 - [ ] Projects, details and image management (blocked by connection).
