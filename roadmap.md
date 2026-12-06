@@ -1,5 +1,5 @@
 # SRE website upgrade
-- [ ] Unify all eight requested categories, existing roofing catalogue and terracotta designs in one Product Studio; preserve old detail URLs.
+- [x] Unify all eight requested categories, existing roofing catalogue and terracotta designs in one Product Studio; desktop/phone filters and legacy redirects verified.
 - [ ] Provision requested admin securely with mandatory first-login password change (blocked by database destination and verified original database connection).
 - [ ] Complete functional admin overview, CRUD, activity, moderation, enquiries and public read-back verification (blocked by database destination).
 - [x] Group roofing tiles into one studio entry in the main catalogue and navigation, retaining all PDF designs inside the studio.
