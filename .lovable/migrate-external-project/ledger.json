@@ -3,8 +3,8 @@
     "capability": "code",
     "source": "github",
     "outcome": "import",
-    "status": "in_progress",
-    "next_action": "Import existing source without credentials"
+    "status": "imported",
+    "next_action": "Dynamic upgrade awaits existing backend connection"
   },
   {
     "capability": "schema",
@@ -38,43 +38,43 @@
     "capability": "uploaded file bytes",
     "source": "references and source assets",
     "outcome": "import",
-    "status": "pending",
-    "next_action": "Inspect and map actual products"
+    "status": "imported",
+    "next_action": "4 reference photos and 28 PDF product images imported; 19 jali design references needed"
   },
   {
     "capability": "external providers",
     "source": "WhatsApp and Maps links",
     "outcome": "preserve",
-    "status": "pending",
-    "next_action": "Verify destinations"
+    "status": "partially_verified",
+    "next_action": "WhatsApp product link content verified on desktop and phone; central settings await backend"
   },
   {
     "capability": "public endpoints",
     "source": "source inspection",
     "outcome": "inspect",
-    "status": "pending",
-    "next_action": "Inspect full source"
+    "status": "not_detected",
+    "next_action": "No app endpoint, callback, webhook or schedule call sites found in source"
   },
   {
     "capability": "callbacks",
     "source": "source inspection",
     "outcome": "inspect",
-    "status": "pending",
-    "next_action": "Inspect full source"
+    "status": "not_detected",
+    "next_action": "No app endpoint, callback, webhook or schedule call sites found in source"
   },
   {
     "capability": "webhooks",
     "source": "source inspection",
     "outcome": "inspect",
-    "status": "pending",
-    "next_action": "Inspect full source"
+    "status": "not_detected",
+    "next_action": "No app endpoint, callback, webhook or schedule call sites found in source"
   },
   {
     "capability": "schedules",
     "source": "source inspection",
     "outcome": "inspect",
-    "status": "pending",
-    "next_action": "Inspect full source"
+    "status": "not_detected",
+    "next_action": "No app endpoint, callback, webhook or schedule call sites found in source"
   },
   {
     "capability": "secrets",
@@ -88,13 +88,13 @@
     "source": "deployment",
     "outcome": "preserve",
     "status": "pending",
-    "next_action": "Verify target routes"
+    "next_action": "Do not publish or replace existing deployment until backend and admin are verified"
   },
   {
     "capability": "verification",
     "source": "browser and tests",
     "outcome": "verify",
-    "status": "pending",
-    "next_action": "Run after import"
+    "status": "partially_verified",
+    "next_action": "17 tests passed; catalogue size/grade selections, WhatsApp links and navigation verified; authenticated CRUD and storage blocked by connection"
   }
 ]

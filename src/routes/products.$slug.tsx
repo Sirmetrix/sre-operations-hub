@@ -100,7 +100,7 @@ function ProductPage() {
           <div className="mt-8 grid gap-12 lg:grid-cols-[1.15fr_1fr]">
             <div className="min-w-0">
               <div className="aspect-[4/3] overflow-hidden bg-muted">
-                {img && <img key={img.src} src={img.src} alt={img.alt} className="h-full w-full animate-in fade-in object-cover duration-500" />}
+                {img && <img key={img.src} src={img.src} alt={img.alt} className={cn("h-full w-full animate-in fade-in duration-500", p.specifications ? "object-contain bg-card p-6" : "object-cover")} />}
               </div>
               {p.images.length > 1 && (
                 <div className="mt-3 flex gap-3 overflow-x-auto pb-1">
@@ -124,8 +124,8 @@ function ProductPage() {
                   <h3 className="text-sm font-bold uppercase tracking-wider">Choose size / thickness</h3>
                   <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Size">
                     {p.variants.map((v) => (
-                      <button key={v.label} role="radio" aria-checked={variant === v.label} onClick={() => setVariant(v.label)}
-                        className={cn("border px-4 py-2.5 text-sm font-semibold transition", variant === v.label ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-foreground")}>{v.label}</button>
+                      <Button key={v.label} role="radio" aria-checked={variant === v.label} onClick={() => setVariant(v.label)} variant={variant === v.label ? "default" : "outline"}
+                        className="h-auto whitespace-normal px-4 py-2.5 text-sm font-semibold">{v.label}</Button>
                     ))}
                   </div>
                   <p className="mt-2 text-xs text-muted-foreground">Your selected size is included in the WhatsApp message.</p>

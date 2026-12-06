@@ -76,7 +76,7 @@ function Hero() {
   return (
     <section
       ref={ref}
-      className="relative flex min-h-[100svh] items-end overflow-hidden bg-ink pt-[72px]"
+      className="relative flex min-h-[90svh] items-end overflow-hidden bg-ink pt-[104px]"
     >
       <motion.img
         style={{ y }}
@@ -106,7 +106,7 @@ function Hero() {
           initial="hidden"
           animate="show"
           transition={{ staggerChildren: 0.12, delayChildren: 0.4 }}
-          className="mt-6 max-w-5xl text-[2.6rem] font-extrabold uppercase leading-[0.98] text-ink-foreground sm:text-6xl lg:text-7xl"
+          className="mt-6 max-w-5xl text-[2.125rem] font-extrabold uppercase leading-[1.05] text-ink-foreground sm:text-6xl lg:text-7xl"
         >
           {t.home.heroLines.map((text, i) => (
             <span key={text} className="block overflow-hidden pb-1">

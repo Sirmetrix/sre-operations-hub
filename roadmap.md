@@ -1,13 +1,15 @@
 # SRE website upgrade
-- [ ] Import existing source, branding, routes and working features.
-- [ ] Resolve existing database connection before schema changes (waiting for user).
-- [ ] Inspect existing schema, authentication and permissions after connection.
-- [ ] Dynamic admin modules and all public content.
-- [ ] Product catalogue, exact sizes and variants; map supplied photographs.
-- [ ] Extract every roofing catalogue product and specification from six-page PDF.
-- [ ] Restore Terracotta Studio images using actual references.
-- [ ] Projects with filters, details and image management.
-- [ ] Moderated photo reviews; admin-only verified status.
-- [ ] Central WhatsApp settings; remove delivery/shipping workflows.
-- [ ] Storage upload, replacement, deletion and ordering.
-- [ ] Test CRUD, uploads, permissions, mobile layouts and existing flows.
+- [x] Import existing source, branding and public routes without source credentials.
+- [x] Add supplied product photographs and exact size/grade selectors.
+- [x] Extract 28 distinct products, original specifications and images from all six PDF pages.
+- [x] Route useful enquiry forms to WhatsApp; remove delivery wording.
+- [x] Verify 17 existing/new tests, catalogue selections and desktop/phone navigation.
+- [ ] Connect existing database (waiting for user in Settings → General → External Supabase).
+- [ ] Inspect existing schema, authentication and permissions (blocked by connection).
+- [ ] Dynamic secure admin modules, products and homepage content (blocked by connection).
+- [ ] Projects, details and image management (blocked by connection).
+- [ ] Moderated photo reviews with admin-only verified status (blocked by connection).
+- [ ] Central admin-editable WhatsApp settings and enquiry records (blocked by connection).
+- [ ] Storage uploads, replacement, deletion and ordering (blocked by connection).
+- [ ] Authenticated CRUD, upload and permission verification (blocked by connection).
+- [ ] Restore 19 Terracotta Studio design photos (waiting for labelled actual design references; names alone do not identify shapes).

@@ -5,6 +5,7 @@ import { PRODUCTS } from "@/lib/products";
 import { WA, waLink } from "@/lib/site";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 type Kind = "quote" | "visit" | "contact";
 const field = "w-full border border-input bg-card px-4 py-3 text-base outline-hidden transition focus:border-primary focus:ring-2 focus:ring-primary/20";
@@ -55,7 +56,7 @@ export function EnquiryForm({ kind, defaultProduct, dark = false }: { kind: Kind
         <p className={cn("mt-2", dark ? "text-ink-muted" : "text-muted-foreground")}>Send the prepared message in WhatsApp to contact our team.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <a href={WA.general} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-whatsapp px-5 py-3 font-semibold text-primary-foreground"><WhatsAppIcon className="size-4" /> WhatsApp Us</a>
-          <button onClick={() => setStatus("idle")} className="border border-current px-5 py-3 font-semibold">Send another</button>
+          <Button variant="outline" onClick={() => setStatus("idle")} className="h-auto px-5 py-3 font-semibold">Send another</Button>
         </div>
       </div>
     );
@@ -94,9 +95,9 @@ export function EnquiryForm({ kind, defaultProduct, dark = false }: { kind: Kind
         <p className="flex items-start gap-2 text-sm text-destructive sm:col-span-2" role="alert"><AlertCircle className="mt-0.5 size-4 shrink-0" />We couldn't send your request. Please try again, or message us on WhatsApp.</p>
       )}
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
-        <button type="submit" disabled={status === "sending"} className="inline-flex items-center gap-2 bg-primary px-7 py-3.5 font-semibold text-primary-foreground transition hover:bg-ink active:scale-[0.98] disabled:opacity-70">
+        <Button type="submit" disabled={status === "sending"} className="h-auto inline-flex items-center gap-2 bg-primary px-7 py-3.5 font-semibold text-primary-foreground transition hover:bg-ink active:scale-[0.98] disabled:opacity-70">
           {status === "sending" && <Loader2 className="size-4 animate-spin" />}{submitLabel}
-        </button>
+        </Button>
         <a href={kind === "visit" ? WA.visit : WA.price} target="_blank" rel="noopener noreferrer" className={cn("inline-flex items-center gap-2 text-sm font-semibold", dark ? "text-ink-foreground" : "text-foreground")}>
           <WhatsAppIcon className="size-4 text-whatsapp" /> or enquire on WhatsApp
         </a>
