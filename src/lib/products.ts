@@ -15,7 +15,7 @@ import { constructionAdhesives as adhesive } from "@/lib/images";
 import { commercialJaliFacade as jaliFacade } from "@/lib/images";
 import { heroFacade as hero } from "@/lib/images";
 
-export type Category = "Blocks & Bricks" | "Architectural" | "Landscaping" | "Roofing" | "Site Essentials";
+export type Category = string;
 
 export interface Product {
   slug: string;
@@ -34,6 +34,7 @@ export interface Product {
   features: string[];
   specifications?: { label: string; value: string }[];
   grades?: string[];
+  designSlug?: string;
 }
 
 export const PRODUCTS: Product[] = [
