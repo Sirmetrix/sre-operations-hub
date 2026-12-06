@@ -13,7 +13,6 @@ export const NAV = [
   { to: "/", key: "home" },
   { to: "/about", key: "about" },
   { to: "/products", key: "products" },
-  { to: "/terracotta-studio", key: "terracotta" },
   { to: "/projects", key: "projects" },
   { to: "/why-choose-us", key: "whyChoose" },
   { to: "/display-yard", key: "displayYard" },
@@ -178,13 +177,13 @@ export function Header() {
                       {CATALOGUE_PRODUCTS.map((p) => (
                         <Link
                           key={p.slug}
-                          to={p.slug === "roofing-tiles" ? "/roofing-tiles-studio" : "/products/$slug"}
+                          to="/products/$slug"
                           params={{ slug: p.slug }}
                           onClick={() => setMenu(false)}
                           className="block px-3 py-2.5 hover:bg-secondary"
                         >
                           <span className="block text-sm font-semibold">
-                            {p.slug === "roofing-tiles" ? "Roofing Tiles Studio" : p.name}
+                            {p.name}
                           </span>
                           <span className="block text-xs text-muted-foreground">
                             {p.category}
@@ -337,12 +336,12 @@ export function Header() {
                       {CATALOGUE_PRODUCTS.map((p) => (
                         <Link
                           key={p.slug}
-                          to={p.slug === "roofing-tiles" ? "/roofing-tiles-studio" : "/products/$slug"}
+                          to="/products/$slug"
                           params={{ slug: p.slug }}
                           onClick={() => setOpen(false)}
                           className="py-2 text-base text-ink-muted hover:text-ink-foreground"
                         >
-                          {p.slug === "roofing-tiles" ? "Roofing Tiles Studio" : p.name}
+                          {p.name}
                         </Link>
                       ))}
                     </div>

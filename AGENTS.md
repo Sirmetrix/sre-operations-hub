@@ -33,4 +33,4 @@ use the editor.
 - Preserve the imported TanStack public route structure and shared site shell; this keeps existing URLs, branding and bilingual content compatible.
 - Keep target runtime configuration, pinned TanStack versions and generated connection files when importing source; source credentials must never replace the project connection.
 - Hold database mutations until the existing backend connection is resolved; this avoids populating or altering the wrong database.
-- Use a grouped catalogue list for main navigation and listing, with roofing designs retained in the dedicated studio and existing detail URLs; this avoids duplicate top-level entries without losing product specifications.
+- Use one Product Studio at /products with category search parameters; legacy category studio URLs redirect there while product detail URLs remain valid, avoiding disconnected catalogues.

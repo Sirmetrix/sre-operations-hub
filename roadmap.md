@@ -1,12 +1,15 @@
 # SRE website upgrade
-- [x] Group roofing tiles into one studio entry in the main catalogue and navigation, retaining all PDF designs inside the studio.
+- [x] Unify all eight requested categories, existing roofing catalogue and terracotta designs in one Product Studio; desktop/phone filters and legacy redirects verified.
+- [ ] Provision requested admin securely with mandatory first-login password change (blocked by database destination and verified original database connection).
+- [ ] Complete functional admin overview, CRUD, activity, moderation, enquiries and public read-back verification (blocked by database destination).
+- [x] Replace separate roofing/terracotta studio listings with one Product Studio; retain product detail URLs.
 - [x] Import existing source, branding and public routes without source credentials.
 - [x] Add supplied product photographs and exact size/grade selectors.
 - [x] Extract 28 distinct products, original specifications and images from all six PDF pages.
 - [x] Route useful enquiry forms to WhatsApp; remove delivery wording.
 - [x] Verify 17 existing/new tests, catalogue selections and desktop/phone navigation.
-- [ ] Connect existing database (waiting for user in Settings → General → External Supabase).
-- [ ] Inspect existing schema, authentication and permissions (blocked by connection).
+- [ ] Connect management access to the original database identified by the user: public products/categories/projects/reviews/user_roles endpoints exist, but public reads returned no visible catalogue rows; schema/admin tools still target the separate empty Cloud database.
+- [ ] Inspect original schema and permissions through authenticated management access (blocked: public key cannot expose full schema).
 - [ ] Dynamic secure admin modules, products and homepage content (blocked by connection).
 - [ ] Projects, details and image management (blocked by connection).
 - [ ] Moderated photo reviews with admin-only verified status (blocked by connection).

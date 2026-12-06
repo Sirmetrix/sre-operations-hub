@@ -142,11 +142,11 @@ function ProductPage() {
                 <a href={`tel:${SITE.phoneRaw}`} className="inline-flex items-center gap-2 border border-foreground px-6 py-3.5 font-semibold hover:bg-foreground hover:text-background"><Phone className="size-4" /> Call {SITE.phone}</a>
               </div>
               {p.slug === "terracotta-jali" && (
-                <Link to="/terracotta-studio" className="mt-6 flex items-center justify-between gap-4 bg-primary p-5 font-semibold text-primary-foreground hover:bg-ink">
-                  Explore all 19 designs in Terracotta Studio <ArrowRight className="size-5 shrink-0" />
+                <Link to="/products" search={{ category: "Terracotta Products" }} className="mt-6 flex items-center justify-between gap-4 bg-primary p-5 font-semibold text-primary-foreground hover:bg-ink">
+                  Explore terracotta designs in Product Studio <ArrowRight className="size-5 shrink-0" />
                 </Link>
               )}
-              {p.category === "Roofing" && <Link to="/roofing-tiles-studio" className="mt-6 flex items-center justify-between gap-4 bg-primary p-5 font-semibold text-primary-foreground">Explore Roofing Tiles Studio <ArrowRight className="size-5 shrink-0" /></Link>}
+              {p.category === "Roofing" && <Link to="/products" search={{ category: "Roofing Tiles" }} className="mt-6 flex items-center justify-between gap-4 bg-primary p-5 font-semibold text-primary-foreground">Explore roofing tiles in Product Studio <ArrowRight className="size-5 shrink-0" /></Link>}
             </Reveal>
           </div>
         </div>
