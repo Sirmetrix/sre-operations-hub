@@ -1,4 +1,6 @@
 # SRE website upgrade
+- [x] Inventory Cloud: zero public application tables, zero auth accounts, zero storage buckets and zero storage objects.
+- [ ] Preserve Cloud configuration/export as needed, connect existing external database with management access, verify app and admin, then remove Cloud through user-only settings action (no application records or storage files currently exist to migrate).
 - [x] Unify all eight requested categories, existing roofing catalogue and terracotta designs in one Product Studio; desktop/phone filters and legacy redirects verified.
 - [ ] Provision requested admin securely with mandatory first-login password change (blocked by database destination and verified original database connection).
 - [ ] Complete functional admin overview, CRUD, activity, moderation, enquiries and public read-back verification (blocked by database destination).
