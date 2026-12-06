@@ -30,7 +30,7 @@ function Studio() {
   const list = useMemo(() => JALI_DESIGNS.filter((d) => (series === "All" || d.series === series) && d.name.toLowerCase().includes(q.trim().toLowerCase())), [q, series]);
   return (
     <>
-      <PageHero eyebrow="Terracotta Studio" title="Terracotta jali designs for light, air and character." intro="An architectural catalogue of 19 jali designs. Availability of each design must be confirmed with us — ask for actual photos on WhatsApp." image={jali.url} />
+      <PageHero eyebrow="Terracotta Studio" title="Terracotta jali designs for light, air and character." intro="An architectural catalogue of 19 jali designs. Illustrative design previews. Confirm the actual pattern, colour and availability with us on WhatsApp." image={jali.url} />
       <section className="py-16 md:py-24">
         <div className="container-site">
           <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Terracotta Studio" }]} />
@@ -49,8 +49,11 @@ function Studio() {
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {list.map((d, i) => (
               <article key={d.slug} className="flex flex-col border border-border bg-card">
-                <Link to="/terracotta-studio/$design" params={{ design: d.slug }} className={cn("grid aspect-square place-items-center p-6 text-center", d.series === "White" ? "bg-secondary text-foreground" : "bg-primary text-primary-foreground")}>
-                  <span><span className="block text-xs uppercase tracking-widest opacity-70">Design {String(JALI_DESIGNS.indexOf(d) + 1).padStart(2, "0")}</span><span className="mt-2 block font-display text-3xl font-bold">{d.name}</span><span className="mt-3 block text-xs opacity-70">Photo on request</span></span>
+                <Link to="/terracotta-studio/$design" params={{ design: d.slug }} className="grid aspect-square place-items-center overflow-hidden bg-card p-3 text-center">
+                  {d.images[0] && <img src={d.images[0].src} alt={d.images[0].alt} loading="lazy" className="h-full w-full object-contain" />}
+                </Link>
+                <div className="px-4 pt-4"><h2 className="text-xl font-bold">{d.name}</h2><p className="mt-1 text-xs text-muted-foreground">AI-generated illustration · 8 x 8 x 2.5 inches</p></div>
+                <Link to="/terracotta-studio/$design" params={{ design: d.slug }} className="sr-only">{d.name} details
                 </Link>
                 <div className="flex flex-wrap gap-x-4 gap-y-2 p-4 text-sm font-semibold">
                   <Link to="/terracotta-studio/$design" params={{ design: d.slug }} className="hover:text-primary">View Design</Link>

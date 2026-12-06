@@ -12,4 +12,4 @@
 - [ ] Central admin-editable WhatsApp settings and enquiry records (blocked by connection).
 - [ ] Storage uploads, replacement, deletion and ordering (blocked by connection).
 - [ ] Authenticated CRUD, upload and permission verification (blocked by connection).
-- [ ] Add 19 AI-generated illustrative jali design images using the existing terracotta stock photograph; user authorized discretionary design interpretation, not verified product matching.
+- [x] Add 19 AI-generated illustrative jali design images using existing material references; each is labelled illustrative, not verified stock photography.
