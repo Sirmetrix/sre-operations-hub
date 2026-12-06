@@ -14,13 +14,360 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      categories: {
+        Row: {
+          category_type: string
+          created_at: string
+          description_en: string | null
+          description_hi: string | null
+          id: string
+          is_active: boolean
+          name_en: string
+          name_hi: string
+          slug: string
+          sort_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category_type?: string
+          created_at?: string
+          description_en?: string | null
+          description_hi?: string | null
+          id?: string
+          is_active?: boolean
+          name_en: string
+          name_hi?: string
+          slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          category_type?: string
+          created_at?: string
+          description_en?: string | null
+          description_hi?: string | null
+          id?: string
+          is_active?: boolean
+          name_en?: string
+          name_hi?: string
+          slug?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      faqs: {
+        Row: {
+          answer_en: string
+          answer_hi: string | null
+          created_at: string
+          id: string
+          is_published: boolean
+          question_en: string
+          question_hi: string | null
+          sort_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer_en: string
+          answer_hi?: string | null
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          question_en: string
+          question_hi?: string | null
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          answer_en?: string
+          answer_hi?: string | null
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          question_en?: string
+          question_hi?: string | null
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      gallery: {
+        Row: {
+          alt_en: string | null
+          alt_hi: string | null
+          created_at: string
+          gallery_type: string | null
+          id: string
+          image_url: string
+          is_published: boolean
+          sort_order: number
+          title_en: string | null
+          title_hi: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          alt_en?: string | null
+          alt_hi?: string | null
+          created_at?: string
+          gallery_type?: string | null
+          id?: string
+          image_url: string
+          is_published?: boolean
+          sort_order?: number
+          title_en?: string | null
+          title_hi?: string | null
+        }
+        Update: {
+          alt_en?: string | null
+          alt_hi?: string | null
+          created_at?: string
+          gallery_type?: string | null
+          id?: string
+          image_url?: string
+          is_published?: boolean
+          sort_order?: number
+          title_en?: string | null
+          title_hi?: string | null
+        }
+        Relationships: []
+      }
+      products: {
+        Row: {
+          category_id: string | null
+          created_at: string
+          description_en: string | null
+          description_hi: string | null
+          gallery_urls: string[]
+          id: string
+          image_url: string | null
+          is_published: boolean
+          name_en: string
+          name_hi: string
+          slug: string
+          sort_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category_id?: string | null
+          created_at?: string
+          description_en?: string | null
+          description_hi?: string | null
+          gallery_urls?: string[]
+          id?: string
+          image_url?: string | null
+          is_published?: boolean
+          name_en: string
+          name_hi?: string
+          slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          category_id?: string | null
+          created_at?: string
+          description_en?: string | null
+          description_hi?: string | null
+          gallery_urls?: string[]
+          id?: string
+          image_url?: string | null
+          is_published?: boolean
+          name_en?: string
+          name_hi?: string
+          slug?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      projects: {
+        Row: {
+          category_id: string | null
+          client_name: string | null
+          completion_date: string | null
+          cover_image: string | null
+          created_at: string
+          description_en: string | null
+          description_hi: string | null
+          gallery_urls: string[]
+          id: string
+          is_published: boolean
+          is_verified: boolean
+          location: string | null
+          project_status: string
+          slug: string
+          sort_order: number
+          title_en: string
+          title_hi: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category_id?: string | null
+          client_name?: string | null
+          completion_date?: string | null
+          cover_image?: string | null
+          created_at?: string
+          description_en?: string | null
+          description_hi?: string | null
+          gallery_urls?: string[]
+          id?: string
+          is_published?: boolean
+          is_verified?: boolean
+          location?: string | null
+          project_status?: string
+          slug: string
+          sort_order?: number
+          title_en: string
+          title_hi?: string
+          updated_at?: string
+        }
+        Update: {
+          category_id?: string | null
+          client_name?: string | null
+          completion_date?: string | null
+          cover_image?: string | null
+          created_at?: string
+          description_en?: string | null
+          description_hi?: string | null
+          gallery_urls?: string[]
+          id?: string
+          is_published?: boolean
+          is_verified?: boolean
+          location?: string | null
+          project_status?: string
+          slug?: string
+          sort_order?: number
+          title_en?: string
+          title_hi?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "projects_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reviews: {
+        Row: {
+          created_at: string
+          id: string
+          is_published: boolean
+          is_verified: boolean
+          rating: number
+          review_date: string | null
+          review_en: string
+          review_hi: string | null
+          reviewer_name: string
+          sort_order: number
+          source: string | null
+          source_url: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          is_verified?: boolean
+          rating: number
+          review_date?: string | null
+          review_en: string
+          review_hi?: string | null
+          reviewer_name: string
+          sort_order?: number
+          source?: string | null
+          source_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          is_verified?: boolean
+          rating?: number
+          review_date?: string | null
+          review_en?: string
+          review_hi?: string | null
+          reviewer_name?: string
+          sort_order?: number
+          source?: string | null
+          source_url?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_content: {
+        Row: {
+          content_key: string
+          id: string
+          is_published: boolean
+          updated_at: string
+          value_en: string | null
+          value_hi: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          content_key: string
+          id?: string
+          is_published?: boolean
+          updated_at?: string
+          value_en?: string | null
+          value_hi?: string | null
+        }
+        Update: {
+          content_key?: string
+          id?: string
+          is_published?: boolean
+          updated_at?: string
+          value_en?: string | null
+          value_hi?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          role?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
