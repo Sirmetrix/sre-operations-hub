@@ -6,11 +6,18 @@ import { WA, waLink } from "@/lib/site";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { useServerFn } from "@tanstack/react-start";
+import { submitEnquiry } from "@/lib/admin/functions";
+import { useContent, useSiteProducts } from "@/lib/site-data";
+import { SITE } from "@/lib/site";
 
 type Kind = "quote" | "visit" | "contact";
 const field = "w-full border border-input bg-card px-4 py-3 text-base outline-hidden transition focus:border-primary focus:ring-2 focus:ring-primary/20";
 
 export function EnquiryForm({ kind, defaultProduct, dark = false }: { kind: Kind; defaultProduct?: string; dark?: boolean }) {
+  const saveEnquiry = useServerFn(submitEnquiry);
+  const products = useSiteProducts();
+  const number = useContent("whatsapp_number", SITE.whatsappNumber);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
 
@@ -41,8 +48,11 @@ export function EnquiryForm({ kind, defaultProduct, dark = false }: { kind: Kind
       data.message ?? "Please share the price and further details.",
       `Page: ${window.location.href}`,
     ].filter(Boolean).join("\n");
-    window.open(waLink(message), "_blank", "noopener,noreferrer");
-    setStatus("ok");
+    try {
+      await saveEnquiry({ data: { customer_name: data.full_name, phone: data.phone, ...(data.product ? { product_name: data.product } : {}), message, page_url: window.location.href } });
+      window.open(`https://wa.me/${number.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+      setStatus("ok");
+    } catch { setStatus("error"); }
   }
 
   const label = cn("mb-1.5 block text-sm font-medium", dark ? "text-ink-foreground" : "text-foreground");
@@ -72,7 +82,7 @@ export function EnquiryForm({ kind, defaultProduct, dark = false }: { kind: Kind
           <label htmlFor={`${kind}-product`} className={label}>Interested Product{kind === "quote" ? " *" : ""}</label>
           <select id={`${kind}-product`} name="product" defaultValue={defaultProduct ?? ""} className={field}>
             <option value="">Select a product</option>
-            {PRODUCTS.map((p) => <option key={p.slug} value={p.name}>{p.name}</option>)}
+            {products.map((p) => <option key={p.slug} value={p.name}>{p.name}</option>)}
             <option value="Multiple products">Multiple products</option>
           </select>
           {err("product")}

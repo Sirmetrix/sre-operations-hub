@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { aggregates as hero } from "@/lib/images";
-import { STUDIO_CATEGORIES, STUDIO_PRODUCTS, filterStudio } from "@/lib/product-studio";
+import { useSiteData, useSiteProducts } from "@/lib/site-data";
 import { PageHero } from "@/components/site/PageHero";
 import { ProductCard } from "@/components/site/ProductCard";
 import { QuickActions } from "@/components/site/Sections";
@@ -32,7 +32,10 @@ function Products() {
   const { category } = Route.useSearch();
   const navigate = Route.useNavigate();
   const cat = category ?? "All";
-  const list = useMemo(() => filterStudio(q, cat), [q, cat]);
+  const data = useSiteData();
+  const products = useSiteProducts();
+  const categories = data?.categories.filter(c => c.category_type === "product").map(c => c.name_en) ?? [];
+  const list = useMemo(() => products.filter(p => (cat === "All" || p.category === cat) && `${p.name} ${p.description}`.toLowerCase().includes(q.trim().toLowerCase())), [products, q, cat]);
   return (
     <>
       <PageHero eyebrow="Construction materials" title="Product Studio" intro="AAC, cover, paver, footing, round, terracotta and roofing products — explore the complete range." image={hero.url} />
@@ -40,8 +43,8 @@ function Products() {
         <div className="container-site">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap gap-2">
-              {["All", ...STUDIO_CATEGORIES].map((c) => (
-                <Button key={c} onClick={() => navigate({ search: c === "All" ? {} : { category: c }, replace: true })} aria-pressed={c === cat} variant={c === cat ? "default" : "outline"} className="h-auto whitespace-normal py-2.5">{c} <span className="text-xs opacity-70">{c === "All" ? STUDIO_PRODUCTS.length : STUDIO_PRODUCTS.filter(p => p.category === c).length}</span></Button>
+              {["All", ...categories].map((c) => (
+                <Button key={c} onClick={() => navigate({ search: c === "All" ? {} : { category: c }, replace: true })} aria-pressed={c === cat} variant={c === cat ? "default" : "outline"} className="h-auto whitespace-normal py-2.5">{c} <span className="text-xs opacity-70">{c === "All" ? products.length : products.filter(p => p.category === c).length}</span></Button>
               ))}
             </div>
             <label className="relative block w-full lg:w-80">
@@ -51,7 +54,7 @@ function Products() {
             </label>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {list.map((p) => <ProductCard key={p.slug} product={p} index={STUDIO_PRODUCTS.indexOf(p)} />)}
+            {list.map((p) => <ProductCard key={p.slug} product={p} index={products.indexOf(p)} />)}
           </div>
           {list.length === 0 && <p className="py-16 text-center text-muted-foreground">No products match your search. Try another word or ask us on WhatsApp.</p>}
           <div className="mt-16"><QuickActions /></div>

@@ -19,6 +19,8 @@ import { Header } from "../components/site/Header";
 import { Footer } from "../components/site/Footer";
 import { WhatsAppFloat } from "../components/site/WhatsAppFloat";
 import { LanguageProvider } from "../lib/i18n";
+import { SiteDataProvider } from "@/lib/site-data";
+import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
   return (
@@ -162,7 +164,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <LanguageProvider>
+      <SiteDataProvider><LanguageProvider>
         <MotionConfig reducedMotion="user">
           {!isAdminRoute && <Header />}
 
@@ -177,7 +179,7 @@ function RootComponent() {
             </>
           )}
         </MotionConfig>
-      </LanguageProvider>
+      </LanguageProvider><Toaster /></SiteDataProvider>
     </QueryClientProvider>
   );
 }

@@ -1,0 +1,11 @@
+import { createContext, useContext, type ReactNode } from 'react';
+import { useQuery, queryOptions } from '@tanstack/react-query';
+import { readPublic } from './admin/functions';
+import type { Product } from './products';
+export const publicQuery = queryOptions({queryKey:['public-site'],queryFn:()=>readPublic(),staleTime:0,refetchInterval:15000,refetchOnWindowFocus:true});
+type SiteData = Awaited<ReturnType<typeof readPublic>>;
+const Context=createContext<SiteData|null>(null);
+export function SiteDataProvider({children}:{children:ReactNode}) { const {data}=useQuery(publicQuery);return <Context.Provider value={data??null}>{children}</Context.Provider>; }
+export function useSiteData(){return useContext(Context);}
+export function useContent(key:string,fallback=''){const data=useSiteData();return data?.content.find(c=>c.content_key===key)?.value_en??fallback;}
+export function useSiteProducts():Product[]{const data=useSiteData();return (data?.products??[]).map(p=>({slug:p.slug,name:p.name_en,category:data?.categories.find(c=>c.id===p.category_id)?.name_en??'Other Products',short:p.description_en?.split('\n')[0]??'',description:p.description_en??'',images:[p.image_url,...p.gallery_urls].filter((v):v is string=>Boolean(v)).map(src=>({src,alt:p.name_en})),variants:p.sizes.map(label=>({label})),grades:p.variants,applications:[],features:[],availability:'Enquire for current availability',specifications:Array.isArray(p.specifications)?p.specifications.filter((v):v is {label:string;value:string}=>typeof v==='object'&&v!==null&&!Array.isArray(v)&&typeof v['label']==='string'&&typeof v['value']==='string').map(v=>({label:v.label,value:v.value})):[]}));}

@@ -6,16 +6,21 @@ import { NAV } from "./Header";
 import { PRODUCTS } from "@/lib/products";
 import { SITE, WA } from "@/lib/site";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+import { useContent, useSiteProducts } from "@/lib/site-data";
 
 export function Footer() {
   const { t } = useLanguage();
+  const products = useSiteProducts();
+  const footer = useContent("footer_content", "Premium construction materials supplier in Rau, Indore.");
+  const phone = useContent("contact_phone", SITE.phoneRaw);
+  const address = useContent("contact_address", SITE.fullAddress);
   return (
     <footer className="bg-ink text-ink-muted">
       <div className="container-site grid gap-12 py-20 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
         <div>
           <Logo size="lg" />
           <p className="mt-6 max-w-sm text-sm leading-relaxed">
-            Premium construction materials supplier in Rau, Indore — backed by {SITE.years}+ years of experience and {SITE.sites}+ completed sites. Wholesale, retail and expert installation.
+            {footer}
           </p>
         </div>
         <div>
@@ -27,16 +32,16 @@ export function Footer() {
         <div>
           <h3 className="eyebrow text-gold">Products</h3>
           <ul className="mt-5 space-y-2.5 text-sm">
-            {PRODUCTS.slice(0, 10).map((p) => <li key={p.slug}><Link to="/products/$slug" params={{ slug: p.slug }} className="hover:text-ink-foreground">{p.name}</Link></li>)}
+            {products.slice(0, 10).map((p) => <li key={p.slug}><Link to="/products/$slug" params={{ slug: p.slug }} className="hover:text-ink-foreground">{p.name}</Link></li>)}
           </ul>
         </div>
         <div>
           <h3 className="eyebrow text-gold">Contact</h3>
           <ul className="mt-5 space-y-4 text-sm">
-            <li><a href={`tel:${SITE.phoneRaw}`} className="flex gap-3 hover:text-ink-foreground"><Phone className="mt-0.5 size-4 shrink-0" />{SITE.phone}</a></li>
+            <li><a href={`tel:${phone}`} className="flex gap-3 hover:text-ink-foreground"><Phone className="mt-0.5 size-4 shrink-0" />{phone}</a></li>
             <li><a href={`tel:${SITE.altPhoneRaw}`} className="flex gap-3 hover:text-ink-foreground"><Phone className="mt-0.5 size-4 shrink-0" />{SITE.altPhone}</a></li>
             <li><a href={WA.general} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-ink-foreground"><WhatsAppIcon className="mt-0.5 size-4 shrink-0" />WhatsApp us</a></li>
-            <li><a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-ink-foreground"><MapPin className="mt-0.5 size-4 shrink-0" />{SITE.fullAddress}</a></li>
+            <li><a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-ink-foreground"><MapPin className="mt-0.5 size-4 shrink-0" />{address}</a></li>
           </ul>
         </div>
       </div>

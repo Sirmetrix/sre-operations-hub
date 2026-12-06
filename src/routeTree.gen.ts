@@ -15,6 +15,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DisplayYardRouteImport } from './routes/display-yard'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as RoofingTilesStudioRouteImport } from './routes/roofing-tiles-studio'
 import { Route as WhyChooseUsRouteImport } from './routes/why-choose-us'
 import { Route as AdminCategoriesRouteImport } from './routes/admin.categories'
@@ -51,6 +52,11 @@ const DisplayYardRoute = DisplayYardRouteImport.update({
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RoofingTilesStudioRoute = RoofingTilesStudioRouteImport.update({
@@ -96,6 +102,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/display-yard': typeof DisplayYardRoute
   '/projects': typeof ProjectsRoute
+  '/reviews': typeof ReviewsRoute
   '/roofing-tiles-studio': typeof RoofingTilesStudioRoute
   '/why-choose-us': typeof WhyChooseUsRoute
   '/admin/categories': typeof AdminCategoriesRoute
@@ -111,6 +118,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/display-yard': typeof DisplayYardRoute
   '/projects': typeof ProjectsRoute
+  '/reviews': typeof ReviewsRoute
   '/roofing-tiles-studio': typeof RoofingTilesStudioRoute
   '/why-choose-us': typeof WhyChooseUsRoute
   '/admin/categories': typeof AdminCategoriesRoute
@@ -127,6 +135,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/display-yard': typeof DisplayYardRoute
   '/projects': typeof ProjectsRoute
+  '/reviews': typeof ReviewsRoute
   '/roofing-tiles-studio': typeof RoofingTilesStudioRoute
   '/why-choose-us': typeof WhyChooseUsRoute
   '/admin/categories': typeof AdminCategoriesRoute
@@ -144,6 +153,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/display-yard'
     | '/projects'
+    | '/reviews'
     | '/roofing-tiles-studio'
     | '/why-choose-us'
     | '/admin/categories'
@@ -159,6 +169,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/display-yard'
     | '/projects'
+    | '/reviews'
     | '/roofing-tiles-studio'
     | '/why-choose-us'
     | '/admin/categories'
@@ -174,6 +185,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/display-yard'
     | '/projects'
+    | '/reviews'
     | '/roofing-tiles-studio'
     | '/why-choose-us'
     | '/admin/categories'
@@ -190,6 +202,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DisplayYardRoute: typeof DisplayYardRoute
   ProjectsRoute: typeof ProjectsRoute
+  ReviewsRoute: typeof ReviewsRoute
   RoofingTilesStudioRoute: typeof RoofingTilesStudioRoute
   WhyChooseUsRoute: typeof WhyChooseUsRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
@@ -240,6 +253,13 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/roofing-tiles-studio': {
@@ -311,6 +331,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DisplayYardRoute: DisplayYardRoute,
   ProjectsRoute: ProjectsRoute,
+  ReviewsRoute: ReviewsRoute,
   RoofingTilesStudioRoute: RoofingTilesStudioRoute,
   WhyChooseUsRoute: WhyChooseUsRoute,
   ProductsSlugRoute: ProductsSlugRoute,
