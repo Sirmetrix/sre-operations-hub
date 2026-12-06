@@ -39,7 +39,7 @@
     "source": "references and source assets",
     "outcome": "import",
     "status": "imported",
-    "next_action": "4 reference photos and 28 PDF product images imported; 19 jali design references needed"
+    "next_action": "4 supplied block photographs, 28 original PDF product images and 19 labelled illustrative jali images imported; storage migration awaits existing backend"
   },
   {
     "capability": "external providers",
@@ -95,6 +95,6 @@
     "source": "browser and tests",
     "outcome": "verify",
     "status": "partially_verified",
-    "next_action": "17 tests passed; catalogue size/grade selections, WhatsApp links and navigation verified; authenticated CRUD and storage blocked by connection"
+    "next_action": "17 tests passed; desktop/phone product variants, WhatsApp links, navigation and 19 jali images verified; authenticated CRUD and storage await existing backend connection"
   }
 ]
