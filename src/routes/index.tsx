@@ -255,7 +255,7 @@ function Index() {
           </div>
 
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {PRODUCTS.map((product, i) => (
+            {PRODUCTS.slice(0, 10).map((product, i) => (
               <Reveal
                 key={product.slug}
                 delay={(i % 4) * 0.06}

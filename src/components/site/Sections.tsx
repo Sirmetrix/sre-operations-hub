@@ -201,9 +201,9 @@ export function QuickActions() {
   const { t } = useLanguage();
 
   const actions = [
-    { ...t.shared.quickActions[0], href: SITE.catalogueUrl },
-    { ...t.shared.quickActions[1], href: WA.price },
-    { ...t.shared.quickActions[2], href: WA.visit },
+    { ...(t.shared.quickActions[0] ?? { title: "Catalogue", description: "Product catalogue" }), href: SITE.catalogueUrl },
+    { ...(t.shared.quickActions[1] ?? { title: "Price", description: "Request a quotation" }), href: WA.price },
+    { ...(t.shared.quickActions[2] ?? { title: "Visit", description: "Visit our display yard" }), href: WA.visit },
   ];
 
   return (
