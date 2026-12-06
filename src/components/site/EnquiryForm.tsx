@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { CheckCircle2, Loader2, AlertCircle } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { enquirySchema } from "@/lib/enquiry";
 import { PRODUCTS } from "@/lib/products";
-import { WA } from "@/lib/site";
+import { WA, waLink } from "@/lib/site";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { cn } from "@/lib/utils";
 
@@ -30,17 +29,19 @@ export function EnquiryForm({ kind, defaultProduct, dark = false }: { kind: Kind
     }
     setErrors({});
     setStatus("sending");
-    const { error } = await supabase.from("enquiries").insert({
-      ...parsed.data,
-      product: parsed.data.product ?? null,
-      quantity: parsed.data.quantity ?? null,
-      location: parsed.data.location ?? null,
-      preferred_date: parsed.data.preferred_date ?? null,
-      message: parsed.data.message ?? null,
-    });
-    if (error) { setStatus("error"); return; }
+    const data = parsed.data;
+    const message = [
+      `Hello, my name is ${data.full_name}.`,
+      data.product ? `I am interested in ${data.product}.` : "I would like to enquire about your materials.",
+      `Phone: ${data.phone}`,
+      data.quantity ? `Quantity: ${data.quantity}` : "",
+      data.location ? `Project location: ${data.location}` : "",
+      data.preferred_date ? `Preferred visit date: ${data.preferred_date}` : "",
+      data.message ?? "Please share the price and further details.",
+      `Page: ${window.location.href}`,
+    ].filter(Boolean).join("\n");
+    window.open(waLink(message), "_blank", "noopener,noreferrer");
     setStatus("ok");
-    e.currentTarget?.reset?.();
   }
 
   const label = cn("mb-1.5 block text-sm font-medium", dark ? "text-ink-foreground" : "text-foreground");
@@ -50,8 +51,8 @@ export function EnquiryForm({ kind, defaultProduct, dark = false }: { kind: Kind
     return (
       <div className={cn("border p-8 text-center", dark ? "border-ink-foreground/20 text-ink-foreground" : "border-border bg-card")} role="status">
         <CheckCircle2 className="mx-auto size-12 text-whatsapp" />
-        <h3 className="mt-4 text-2xl font-bold">Thank you — request received.</h3>
-        <p className={cn("mt-2", dark ? "text-ink-muted" : "text-muted-foreground")}>Our team will call you back shortly. For a faster reply, message us on WhatsApp.</p>
+        <h3 className="mt-4 text-2xl font-bold">Your WhatsApp enquiry is ready.</h3>
+        <p className={cn("mt-2", dark ? "text-ink-muted" : "text-muted-foreground")}>Send the prepared message in WhatsApp to contact our team.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <a href={WA.general} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-whatsapp px-5 py-3 font-semibold text-primary-foreground"><WhatsAppIcon className="size-4" /> WhatsApp Us</a>
           <button onClick={() => setStatus("idle")} className="border border-current px-5 py-3 font-semibold">Send another</button>
@@ -60,7 +61,7 @@ export function EnquiryForm({ kind, defaultProduct, dark = false }: { kind: Kind
     );
   }
 
-  const submitLabel = kind === "quote" ? "Request My Quotation" : kind === "visit" ? "Schedule My Visit" : "Send Enquiry";
+  const submitLabel = "Enquire on WhatsApp";
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
       <div><label htmlFor={`${kind}-name`} className={label}>Full Name *</label><input id={`${kind}-name`} name="full_name" autoComplete="name" maxLength={100} className={field} />{err("full_name")}</div>
@@ -82,7 +83,7 @@ export function EnquiryForm({ kind, defaultProduct, dark = false }: { kind: Kind
       {kind === "quote" && (
         <>
           <div><label htmlFor="quote-qty" className={label}>Approximate Quantity</label><input id="quote-qty" name="quantity" maxLength={100} placeholder="e.g. 5,000 pieces" className={field} />{err("quantity")}</div>
-          <div><label htmlFor="quote-loc" className={label}>Delivery Location</label><input id="quote-loc" name="location" maxLength={200} placeholder="Area, city" className={field} />{err("location")}</div>
+          <div><label htmlFor="quote-loc" className={label}>Project Location</label><input id="quote-loc" name="location" maxLength={200} placeholder="Area, city" className={field} />{err("location")}</div>
         </>
       )}
       <div className="sm:col-span-2">
