@@ -2,12 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { aggregates as hero } from "@/lib/images";
-import { CATEGORIES, PRODUCTS } from "@/lib/products";
+import { CATEGORIES, CATALOGUE_PRODUCTS, searchCatalogue } from "@/lib/products";
 import { PageHero } from "@/components/site/PageHero";
 import { ProductCard } from "@/components/site/ProductCard";
 import { QuickActions } from "@/components/site/Sections";
 import { FinalCta } from "@/components/site/FinalCta";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/products/")({
   head: () => ({
@@ -28,9 +28,7 @@ export const Route = createFileRoute("/products/")({
 function Products() {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<string>("All");
-  const list = useMemo(() => PRODUCTS.filter((p) =>
-    (cat === "All" || p.category === cat) &&
-    (p.name + p.short + p.description).toLowerCase().includes(q.trim().toLowerCase())), [q, cat]);
+  const list = useMemo(() => searchCatalogue(q, cat), [q, cat]);
   return (
     <>
       <PageHero eyebrow="Product catalogue" title="Materials for every stage of your build." intro="Explore our range. Prices change with market rates and quantity — tap any product to request the latest price on WhatsApp." image={hero.url} />
@@ -39,7 +37,7 @@ function Products() {
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap gap-2">
               {["All", ...CATEGORIES].map((c) => (
-                <button key={c} onClick={() => setCat(c)} className={cn("border px-4 py-2 text-sm font-semibold transition", c === cat ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-foreground")}>{c}</button>
+                <Button key={c} onClick={() => setCat(c)} variant={c === cat ? "default" : "outline"}>{c}</Button>
               ))}
             </div>
             <label className="relative block w-full lg:w-80">
@@ -49,7 +47,7 @@ function Products() {
             </label>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {list.map((p) => <ProductCard key={p.slug} product={p} index={PRODUCTS.indexOf(p)} />)}
+            {list.map((p) => <ProductCard key={p.slug} product={p} index={CATALOGUE_PRODUCTS.indexOf(p)} />)}
           </div>
           {list.length === 0 && <p className="py-16 text-center text-muted-foreground">No products match your search. Try another word or ask us on WhatsApp.</p>}
           <div className="mt-16"><QuickActions /></div>

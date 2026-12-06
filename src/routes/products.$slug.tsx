@@ -146,6 +146,7 @@ function ProductPage() {
                   Explore all 19 designs in Terracotta Studio <ArrowRight className="size-5 shrink-0" />
                 </Link>
               )}
+              {p.category === "Roofing" && <Link to="/roofing-tiles-studio" className="mt-6 flex items-center justify-between gap-4 bg-primary p-5 font-semibold text-primary-foreground">Explore Roofing Tiles Studio <ArrowRight className="size-5 shrink-0" /></Link>}
             </Reveal>
           </div>
         </div>

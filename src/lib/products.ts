@@ -211,6 +211,16 @@ PRODUCTS.push(
 
 export const CATEGORIES: Category[] = ["Blocks & Bricks", "Architectural", "Landscaping", "Roofing", "Site Essentials"];
 
+/** Roofing designs belong inside one studio, not the main catalogue or navigation. */
+export const ROOFING_PRODUCTS = PRODUCTS.filter(p => p.category === "Roofing");
+export const CATALOGUE_PRODUCTS = PRODUCTS.filter(p => p.category !== "Roofing" || p.slug === "roofing-tiles");
+
+export function searchCatalogue(query: string, category = "All") {
+  const term = query.trim().toLowerCase();
+  return CATALOGUE_PRODUCTS.filter(p => (category === "All" || p.category === category) &&
+    (p.slug === "roofing-tiles" ? ["Roofing Tiles Studio", ...ROOFING_PRODUCTS.map(r => `${r.name} ${r.short} ${r.description}`)].join(" ") : `${p.name} ${p.short} ${p.description}`).toLowerCase().includes(term));
+}
+
 /** Old URLs that must keep working. */
 export const LEGACY_SLUGS: Record<string, string> = { "roofing-tiles-kavelu": "roofing-tiles" };
 
