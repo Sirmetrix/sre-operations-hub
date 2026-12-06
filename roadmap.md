@@ -12,4 +12,4 @@
 - [ ] Central admin-editable WhatsApp settings and enquiry records (blocked by connection).
 - [ ] Storage uploads, replacement, deletion and ordering (blocked by connection).
 - [ ] Authenticated CRUD, upload and permission verification (blocked by connection).
-- [ ] Restore 19 Terracotta Studio design photos (waiting for labelled actual design references; names alone do not identify shapes).
+- [ ] Add 19 AI-generated illustrative jali design images using the existing terracotta stock photograph; user authorized discretionary design interpretation, not verified product matching.
