@@ -1,3 +1,4 @@
+import { useConfiguredWhatsApp } from "@/hooks/use-configured-whatsapp";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import type { Product } from "@/lib/products";
@@ -6,6 +7,7 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 import { cn } from "@/lib/utils";
 
 export function ProductCard({ product, index, tall = false }: { product: Product; index: number; tall?: boolean }) {
+  const wa = useConfiguredWhatsApp();
   const img = product.images[0];
   const destination = product.designSlug ? "/terracotta-studio/$design" : "/products/$slug";
   const params = product.designSlug ? { design: product.designSlug } : { slug: product.slug };
@@ -26,7 +28,7 @@ export function ProductCard({ product, index, tall = false }: { product: Product
           <Link to={destination} params={params} className="inline-flex items-center gap-1.5 text-foreground hover:text-primary">
             View Details <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
-          <a href={WA.product(product.name)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-whatsapp hover:underline">
+          <a href={wa.product(product.name)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-whatsapp hover:underline">
             <WhatsAppIcon className="size-4" /> Enquire
           </a>
         </div>

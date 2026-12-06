@@ -1,3 +1,5 @@
+import { useContent } from "@/lib/site-data";
+import { useConfiguredWhatsApp } from "@/hooks/use-configured-whatsapp";
 import { createFileRoute } from "@tanstack/react-router";
 import { MapPin, Navigation, Phone } from "lucide-react";
 import { redBricks as hero } from "@/lib/images";
@@ -25,10 +27,13 @@ export const Route = createFileRoute("/contact")({
 });
 
 function Contact() {
+  const wa = useConfiguredWhatsApp();
+  const phone = useContent("contact_phone", SITE.phoneRaw);
+  const address = useContent("contact_address", SITE.fullAddress);
   const cards = [
-    { icon: Phone, t: "Call us", v: SITE.phone, sub: SITE.altPhone, href: `tel:${SITE.phoneRaw}` },
-    { icon: WhatsAppIcon, t: "WhatsApp", v: SITE.phone, sub: "Fastest response", href: WA.general },
-    { icon: MapPin, t: "Visit us", v: SITE.addressLine, sub: `${SITE.city} ${SITE.postalCode}`, href: SITE.mapsUrl },
+    { icon: Phone, t: "Call us", v: phone, sub: SITE.altPhone, href: `tel:${phone}` },
+    { icon: WhatsAppIcon, t: "WhatsApp", v: phone, sub: "Fastest response", href: wa.general },
+    { icon: MapPin, t: "Visit us", v: address, sub: `${SITE.city} ${SITE.postalCode}`, href: SITE.mapsUrl },
   ];
   return (
     <>

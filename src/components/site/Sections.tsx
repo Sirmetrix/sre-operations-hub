@@ -1,3 +1,4 @@
+import { useConfiguredWhatsApp } from "@/hooks/use-configured-whatsapp";
 
 import { motion } from "framer-motion";
 import {
@@ -119,6 +120,7 @@ export function WhyChoose({ asH1 = false }: { asH1?: boolean }) {
 }
 
 export function DisplayYard({ withForm = true }: { withForm?: boolean }) {
+  const wa = useConfiguredWhatsApp();
   const { t } = useLanguage();
 
   return (
@@ -161,7 +163,7 @@ export function DisplayYard({ withForm = true }: { withForm?: boolean }) {
             </a>
 
             <a
-              href={WA.visit}
+              href={wa.visit}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 border border-foreground px-6 py-3.5 font-semibold hover:bg-foreground hover:text-background"
@@ -199,12 +201,13 @@ export function DisplayYard({ withForm = true }: { withForm?: boolean }) {
 }
 
 export function QuickActions() {
+  const wa = useConfiguredWhatsApp();
   const { t } = useLanguage();
 
   const actions = [
-    { ...(t.shared.quickActions[0] ?? { title: "Catalogue", description: "Product catalogue" }), href: SITE.catalogueUrl },
-    { ...(t.shared.quickActions[1] ?? { title: "Price", description: "Request a quotation" }), href: WA.price },
-    { ...(t.shared.quickActions[2] ?? { title: "Visit", description: "Visit our display yard" }), href: WA.visit },
+    { ...(t.shared.quickActions[0] ?? { title: "Catalogue", description: "Product catalogue" }), href: `https://wa.me/c/${wa.number}` },
+    { ...(t.shared.quickActions[1] ?? { title: "Price", description: "Request a quotation" }), href: wa.price },
+    { ...(t.shared.quickActions[2] ?? { title: "Visit", description: "Visit our display yard" }), href: wa.visit },
   ];
 
   return (

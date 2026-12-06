@@ -21,6 +21,7 @@ import { WhatsAppFloat } from "../components/site/WhatsAppFloat";
 import { LanguageProvider } from "../lib/i18n";
 import { SiteDataProvider } from "@/lib/site-data";
 import { Toaster } from "@/components/ui/sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 function NotFoundComponent() {
   return (
@@ -161,6 +162,8 @@ function RootComponent() {
   });
 
   const isAdminRoute = pathname.startsWith("/admin");
+  const router = useRouter();
+  useEffect(() => { const {data:{subscription}} = supabase.auth.onAuthStateChange(event => { if (!["SIGNED_IN","SIGNED_OUT","USER_UPDATED"].includes(event)) return; void router.invalidate(); if (event !== "SIGNED_OUT") void queryClient.invalidateQueries(); }); return () => subscription.unsubscribe(); }, [router,queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>
