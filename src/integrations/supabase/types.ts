@@ -14,6 +14,34 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_activity: {
+        Row: {
+          actor_id: string | null
+          created_at: string
+          id: string
+          operation: string
+          record_id: string | null
+          table_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          operation: string
+          record_id?: string | null
+          table_name: string
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string
+          id?: string
+          operation?: string
+          record_id?: string | null
+          table_name?: string
+        }
+        Relationships: []
+      }
       categories: {
         Row: {
           category_type: string
@@ -21,6 +49,7 @@ export type Database = {
           description_en: string | null
           description_hi: string | null
           id: string
+          image_url: string | null
           is_active: boolean
           name_en: string
           name_hi: string
@@ -35,6 +64,7 @@ export type Database = {
           description_en?: string | null
           description_hi?: string | null
           id?: string
+          image_url?: string | null
           is_active?: boolean
           name_en: string
           name_hi?: string
@@ -48,11 +78,55 @@ export type Database = {
           description_en?: string | null
           description_hi?: string | null
           id?: string
+          image_url?: string | null
           is_active?: boolean
           name_en?: string
           name_hi?: string
           slug?: string
           sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      enquiries: {
+        Row: {
+          created_at: string
+          customer_name: string | null
+          id: string
+          message: string
+          page_url: string | null
+          phone: string | null
+          product_name: string | null
+          selected_size: string | null
+          selected_variant: string | null
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          customer_name?: string | null
+          id?: string
+          message: string
+          page_url?: string | null
+          phone?: string | null
+          product_name?: string | null
+          selected_size?: string | null
+          selected_variant?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          customer_name?: string | null
+          id?: string
+          message?: string
+          page_url?: string | null
+          phone?: string | null
+          product_name?: string | null
+          selected_size?: string | null
+          selected_variant?: string | null
+          status?: string
           updated_at?: string
         }
         Relationships: []
@@ -134,6 +208,43 @@ export type Database = {
         }
         Relationships: []
       }
+      media_library: {
+        Row: {
+          created_at: string
+          folder: string
+          id: string
+          mime_type: string
+          name: string
+          size_bytes: number
+          storage_path: string
+          updated_at: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          folder: string
+          id?: string
+          mime_type: string
+          name: string
+          size_bytes: number
+          storage_path: string
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          folder?: string
+          id?: string
+          mime_type?: string
+          name?: string
+          size_bytes?: number
+          storage_path?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           category_id: string | null
@@ -143,12 +254,16 @@ export type Database = {
           gallery_urls: string[]
           id: string
           image_url: string | null
+          is_featured: boolean
           is_published: boolean
           name_en: string
           name_hi: string
+          sizes: string[]
           slug: string
           sort_order: number
+          specifications: NonNullable<Json>
           updated_at: string
+          variants: string[]
         }
         ComputedFields: never
         Insert: {
@@ -159,12 +274,16 @@ export type Database = {
           gallery_urls?: string[]
           id?: string
           image_url?: string | null
+          is_featured?: boolean
           is_published?: boolean
           name_en: string
           name_hi?: string
+          sizes?: string[]
           slug: string
           sort_order?: number
+          specifications?: NonNullable<Json>
           updated_at?: string
+          variants?: string[]
         }
         Update: {
           category_id?: string | null
@@ -174,12 +293,16 @@ export type Database = {
           gallery_urls?: string[]
           id?: string
           image_url?: string | null
+          is_featured?: boolean
           is_published?: boolean
           name_en?: string
           name_hi?: string
+          sizes?: string[]
           slug?: string
           sort_order?: number
+          specifications?: NonNullable<Json>
           updated_at?: string
+          variants?: string[]
         }
         Relationships: [
           {
@@ -202,6 +325,7 @@ export type Database = {
           description_hi: string | null
           gallery_urls: string[]
           id: string
+          is_featured: boolean
           is_published: boolean
           is_verified: boolean
           location: string | null
@@ -223,6 +347,7 @@ export type Database = {
           description_hi?: string | null
           gallery_urls?: string[]
           id?: string
+          is_featured?: boolean
           is_published?: boolean
           is_verified?: boolean
           location?: string | null
@@ -243,6 +368,7 @@ export type Database = {
           description_hi?: string | null
           gallery_urls?: string[]
           id?: string
+          is_featured?: boolean
           is_published?: boolean
           is_verified?: boolean
           location?: string | null
@@ -269,6 +395,10 @@ export type Database = {
           id: string
           is_published: boolean
           is_verified: boolean
+          moderation_status: string
+          photo_paths: string[]
+          product_name: string | null
+          purchase_details: string | null
           rating: number
           review_date: string | null
           review_en: string
@@ -285,6 +415,10 @@ export type Database = {
           id?: string
           is_published?: boolean
           is_verified?: boolean
+          moderation_status?: string
+          photo_paths?: string[]
+          product_name?: string | null
+          purchase_details?: string | null
           rating: number
           review_date?: string | null
           review_en: string
@@ -300,6 +434,10 @@ export type Database = {
           id?: string
           is_published?: boolean
           is_verified?: boolean
+          moderation_status?: string
+          photo_paths?: string[]
+          product_name?: string | null
+          purchase_details?: string | null
           rating?: number
           review_date?: string | null
           review_en?: string
