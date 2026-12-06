@@ -1,4 +1,5 @@
 # SRE website upgrade
+- [x] Group roofing tiles into one studio entry in the main catalogue and navigation, retaining all PDF designs inside the studio.
 - [x] Import existing source, branding and public routes without source credentials.
 - [x] Add supplied product photographs and exact size/grade selectors.
 - [x] Extract 28 distinct products, original specifications and images from all six PDF pages.

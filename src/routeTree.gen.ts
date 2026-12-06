@@ -15,6 +15,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DisplayYardRouteImport } from './routes/display-yard'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as RoofingTilesStudioRouteImport } from './routes/roofing-tiles-studio'
 import { Route as WhyChooseUsRouteImport } from './routes/why-choose-us'
 import { Route as AdminCategoriesRouteImport } from './routes/admin.categories'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
@@ -50,6 +51,11 @@ const DisplayYardRoute = DisplayYardRouteImport.update({
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoofingTilesStudioRoute = RoofingTilesStudioRouteImport.update({
+  id: '/roofing-tiles-studio',
+  path: '/roofing-tiles-studio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WhyChooseUsRoute = WhyChooseUsRouteImport.update({
@@ -90,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/display-yard': typeof DisplayYardRoute
   '/projects': typeof ProjectsRoute
+  '/roofing-tiles-studio': typeof RoofingTilesStudioRoute
   '/why-choose-us': typeof WhyChooseUsRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/products/$slug': typeof ProductsSlugRoute
@@ -104,6 +111,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/display-yard': typeof DisplayYardRoute
   '/projects': typeof ProjectsRoute
+  '/roofing-tiles-studio': typeof RoofingTilesStudioRoute
   '/why-choose-us': typeof WhyChooseUsRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/products/$slug': typeof ProductsSlugRoute
@@ -119,6 +127,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/display-yard': typeof DisplayYardRoute
   '/projects': typeof ProjectsRoute
+  '/roofing-tiles-studio': typeof RoofingTilesStudioRoute
   '/why-choose-us': typeof WhyChooseUsRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/products/$slug': typeof ProductsSlugRoute
@@ -135,6 +144,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/display-yard'
     | '/projects'
+    | '/roofing-tiles-studio'
     | '/why-choose-us'
     | '/admin/categories'
     | '/products/$slug'
@@ -149,6 +159,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/display-yard'
     | '/projects'
+    | '/roofing-tiles-studio'
     | '/why-choose-us'
     | '/admin/categories'
     | '/products/$slug'
@@ -163,6 +174,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/display-yard'
     | '/projects'
+    | '/roofing-tiles-studio'
     | '/why-choose-us'
     | '/admin/categories'
     | '/products/$slug'
@@ -178,6 +190,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DisplayYardRoute: typeof DisplayYardRoute
   ProjectsRoute: typeof ProjectsRoute
+  RoofingTilesStudioRoute: typeof RoofingTilesStudioRoute
   WhyChooseUsRoute: typeof WhyChooseUsRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   TerracottaStudioDesignRoute: typeof TerracottaStudioDesignRoute
@@ -227,6 +240,13 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roofing-tiles-studio': {
+      id: '/roofing-tiles-studio'
+      path: '/roofing-tiles-studio'
+      fullPath: '/roofing-tiles-studio'
+      preLoaderRoute: typeof RoofingTilesStudioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/why-choose-us': {
@@ -291,6 +311,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DisplayYardRoute: DisplayYardRoute,
   ProjectsRoute: ProjectsRoute,
+  RoofingTilesStudioRoute: RoofingTilesStudioRoute,
   WhyChooseUsRoute: WhyChooseUsRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   TerracottaStudioDesignRoute: TerracottaStudioDesignRoute,

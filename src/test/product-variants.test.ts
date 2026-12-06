@@ -1,8 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { getProduct } from "@/lib/products";
+import { getProduct, CATALOGUE_PRODUCTS, ROOFING_PRODUCTS, searchCatalogue } from "@/lib/products";
 import { ROOFING_CATALOGUE } from "@/lib/roofing-catalogue";
 
 describe("Supplied product dimensions", () => {
+  it("groups roofing into one main catalogue entry while retaining all 28 studio designs", () => {
+    expect(CATALOGUE_PRODUCTS.filter(p => p.category === "Roofing").map(p => p.slug)).toEqual(["roofing-tiles"]);
+    expect(ROOFING_PRODUCTS.filter(p => p.slug !== "roofing-tiles").map(p => p.slug)).toEqual(ROOFING_CATALOGUE.map(p => p.slug));
+    expect(ROOFING_CATALOGUE).toHaveLength(28);
+  });
+  it("finds the roofing studio when searching for an individual roofing design", () => {
+    expect(searchCatalogue("Double Bamboo").map(p => p.slug)).toEqual(["roofing-tiles"]);
+  });
   it("offers the three specified AAC block sizes", () => {
     expect(getProduct("aac-blocks")?.variants?.map(v => v.label)).toEqual(["24 x 8 x 4 inches", "24 x 8 x 6 inches", "24 x 8 x 8 inches"]);
   });

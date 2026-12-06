@@ -5,7 +5,7 @@ import { ChevronDown, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { SITE } from "@/lib/site";
-import { PRODUCTS } from "@/lib/products";
+import { CATALOGUE_PRODUCTS } from "@/lib/products";
 import { cn } from "@/lib/utils";
 import { useLanguage, type Language } from "@/lib/i18n";
 
@@ -175,16 +175,16 @@ export function Header() {
                 {menu && (
                   <div className="absolute left-1/2 top-full z-50 w-[560px] -translate-x-1/2 pt-4">
                     <div className="grid grid-cols-2 gap-1 border border-border bg-background p-3 shadow-elegant">
-                      {PRODUCTS.map((p) => (
+                      {CATALOGUE_PRODUCTS.map((p) => (
                         <Link
                           key={p.slug}
-                          to="/products/$slug"
+                          to={p.slug === "roofing-tiles" ? "/roofing-tiles-studio" : "/products/$slug"}
                           params={{ slug: p.slug }}
                           onClick={() => setMenu(false)}
                           className="block px-3 py-2.5 hover:bg-secondary"
                         >
                           <span className="block text-sm font-semibold">
-                            {p.name}
+                            {p.slug === "roofing-tiles" ? "Roofing Tiles Studio" : p.name}
                           </span>
                           <span className="block text-xs text-muted-foreground">
                             {p.category}
@@ -334,15 +334,15 @@ export function Header() {
 
                   {n.to === "/products" && mobileProducts && (
                     <div className="grid gap-1 pb-4 pl-3">
-                      {PRODUCTS.map((p) => (
+                      {CATALOGUE_PRODUCTS.map((p) => (
                         <Link
                           key={p.slug}
-                          to="/products/$slug"
+                          to={p.slug === "roofing-tiles" ? "/roofing-tiles-studio" : "/products/$slug"}
                           params={{ slug: p.slug }}
                           onClick={() => setOpen(false)}
                           className="py-2 text-base text-ink-muted hover:text-ink-foreground"
                         >
-                          {p.name}
+                          {p.slug === "roofing-tiles" ? "Roofing Tiles Studio" : p.name}
                         </Link>
                       ))}
                     </div>
