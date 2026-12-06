@@ -1,0 +1,13 @@
+# SRE website upgrade
+- [ ] Import existing source, branding, routes and working features.
+- [ ] Resolve existing database connection before schema changes (waiting for user).
+- [ ] Inspect existing schema, authentication and permissions after connection.
+- [ ] Dynamic admin modules and all public content.
+- [ ] Product catalogue, exact sizes and variants; map supplied photographs.
+- [ ] Extract every roofing catalogue product and specification from six-page PDF.
+- [ ] Restore Terracotta Studio images using actual references.
+- [ ] Projects with filters, details and image management.
+- [ ] Moderated photo reviews; admin-only verified status.
+- [ ] Central WhatsApp settings; remove delivery/shipping workflows.
+- [ ] Storage upload, replacement, deletion and ordering.
+- [ ] Test CRUD, uploads, permissions, mobile layouts and existing flows.
