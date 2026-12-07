@@ -34,3 +34,6 @@ use the editor.
 - Keep target runtime configuration, pinned TanStack versions and generated connection files when importing source; source credentials must never replace the project connection.
 - Hold database mutations until the existing backend connection is resolved; this avoids populating or altering the wrong database.
 - Use one Product Studio at /products with category search parameters; legacy category studio URLs redirect there while product detail URLs remain valid, avoiding disconnected catalogues.
+- Review uploads use a dedicated FormData server function and private storage; only approved public reads or authorized admin reads issue short-lived image links, preventing pending photos from becoming public.
+- Validate administrator access against the database role and fresh Auth metadata before management calls; flagged password changes are completed through Supabase Auth, preserving existing accounts.
+- Keep category search values in English while localizing displayed names and descriptions; this preserves bookmarked category filters across languages.
