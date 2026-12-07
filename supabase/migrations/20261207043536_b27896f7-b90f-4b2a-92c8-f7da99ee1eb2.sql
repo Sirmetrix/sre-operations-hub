@@ -1,0 +1,1 @@
+CREATE POLICY "Admin manage private review photos" ON storage.objects FOR ALL TO authenticated USING (bucket_id = 'review-photos' AND (SELECT public.is_admin())) WITH CHECK (bucket_id = 'review-photos' AND (SELECT public.is_admin()));
