@@ -75,7 +75,9 @@ function productFaqs(p: Product) {
 }
 
 function ProductPage() {
-  const { product: p } = Route.useLoaderData();
+  const { product: loadedProduct } = Route.useLoaderData();
+  const translatedProducts = useSiteProducts();
+  const p = translatedProducts.find(product => product.slug === loadedProduct.slug) ?? loadedProduct;
   const [active, setActive] = useState(0);
   const [variant, setVariant] = useState<string | undefined>(p.variants?.[0]?.label);
   const [grade, setGrade] = useState(p.grades?.[0] ?? "");

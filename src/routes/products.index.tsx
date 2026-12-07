@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useLanguage } from '@/lib/i18n';
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { aggregates as hero } from "@/lib/images";
@@ -29,6 +30,8 @@ export const Route = createFileRoute("/products/")({
 
 function Products() {
   const [q, setQ] = useState("");
+  const {language}=useLanguage();
+  const categoryLabel=(name:string)=>language==='hi'?(data?.categories.find(c=>c.name_en===name)?.name_hi||name):name;
   const { category } = Route.useSearch();
   const navigate = Route.useNavigate();
   const cat = category ?? "All";
@@ -44,7 +47,7 @@ function Products() {
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap gap-2">
               {["All", ...categories].map((c) => (
-                <Button key={c} onClick={() => navigate({ search: c === "All" ? {} : { category: c }, replace: true })} aria-pressed={c === cat} variant={c === cat ? "default" : "outline"} className="h-auto whitespace-normal py-2.5">{c} <span className="text-xs opacity-70">{c === "All" ? products.length : products.filter(p => p.category === c).length}</span></Button>
+                <Button key={c} onClick={() => navigate({ search: c === "All" ? {} : { category: c }, replace: true })} aria-pressed={c === cat} variant={c === cat ? "default" : "outline"} className="h-auto whitespace-normal py-2.5">{c==='All'?(language==='hi'?'सभी':'All'):categoryLabel(c)} <span className="text-xs opacity-70">{c === "All" ? products.length : products.filter(p => p.category === c).length}</span></Button>
               ))}
             </div>
             <label className="relative block w-full lg:w-80">
