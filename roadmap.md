@@ -1,4 +1,10 @@
 # SRE website upgrade
+- [ ] Add private review photo submission (maximum three), admin moderation previews and approved public photos; verify real submission/read-back.
+- [ ] Enforce password change for flagged existing administrators without changing unflagged accounts.
+- [x] Owner alerts intentionally remain off, as selected for this request; preserve enquiry recording.
+- [ ] Complete missing Hindi database translations and make translated fields editable/displayable.
+- [ ] Audit content-route metadata and sharing images; sitemap waits for the public website address.
+- [ ] Run targeted rules tests and desktop/mobile browser checks; report any unverified authenticated operations.
 - [ ] Complete latest admin, project photo portfolio, moderated photo reviews, media library and dynamic content request on confirmed current backend.
 - [ ] Resolve latest brief naming Cloud versus newly connected external database before any schema, storage or account mutations.
 - [ ] Preserve all three new project screenshots exactly; keep unknown names, locations and dates blank/editable.
