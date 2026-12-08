@@ -29,8 +29,8 @@ export const Route = createFileRoute("/sitemap.xml")({
               return fetch(input, { ...init, headers });
             } },
           });
-          const products = await readAllPublishedProducts((from, to) =>
-            supabase.from("products").select("slug,updated_at").eq("is_published", true).order("id").range(from, to),
+          const products = await readAllPublishedProducts(async (from, to) =>
+            await supabase.from("products").select("slug,updated_at").eq("is_published", true).order("id").range(from, to),
           );
           for (const product of products) {
             const location = router.buildLocation({
