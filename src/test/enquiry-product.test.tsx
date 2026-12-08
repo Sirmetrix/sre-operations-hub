@@ -5,7 +5,7 @@ import { EnquiryForm } from "@/components/site/EnquiryForm";
 let products: { slug: string; name: string }[] = [];
 vi.mock("@/lib/site-data", () => ({ useSiteProducts: () => products }));
 vi.mock("@/hooks/use-configured-whatsapp", () => ({ useConfiguredWhatsApp: () => ({ number: "919993518555", general: "https://wa.me/919993518555", price: "https://wa.me/919993518555", visit: "https://wa.me/919993518555" }) }));
-vi.mock("@tanstack/react-start", () => ({ useServerFn: () => vi.fn() }));
+vi.mock("@tanstack/react-start", async importOriginal => ({ ...await importOriginal(), useServerFn: () => vi.fn() }));
 
 describe("Product enquiry selection", () => {
   beforeEach(() => { products = []; });
