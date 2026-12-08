@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2, Loader2, AlertCircle } from "lucide-react";
 import { enquirySchema } from "@/lib/enquiry";
 import { useConfiguredWhatsApp } from "@/hooks/use-configured-whatsapp";
@@ -20,6 +20,8 @@ export function EnquiryForm({ kind, defaultProduct, dark = false }: { kind: Kind
   const number = wa.number;
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
+  const [selectedProduct, setSelectedProduct] = useState(defaultProduct ?? "");
+  useEffect(() => { setSelectedProduct(defaultProduct ?? ""); }, [defaultProduct]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -80,7 +82,7 @@ export function EnquiryForm({ kind, defaultProduct, dark = false }: { kind: Kind
       {kind !== "contact" && (
         <div className={kind === "visit" ? "" : "sm:col-span-2"}>
           <label htmlFor={`${kind}-product`} className={label}>Interested Product{kind === "quote" ? " *" : ""}</label>
-          <select id={`${kind}-product`} name="product" defaultValue={defaultProduct ?? ""} className={field}>
+          <select id={`${kind}-product`} name="product" value={selectedProduct} onChange={event => setSelectedProduct(event.target.value)} className={field}>
             <option value="">Select a product</option>
             {products.map((p) => <option key={p.slug} value={p.name}>{p.name}</option>)}
             <option value="Multiple products">Multiple products</option>
