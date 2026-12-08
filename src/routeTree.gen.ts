@@ -17,6 +17,7 @@ import { Route as DisplayYardRouteImport } from './routes/display-yard'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as RoofingTilesStudioRouteImport } from './routes/roofing-tiles-studio'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WhyChooseUsRouteImport } from './routes/why-choose-us'
 import { Route as AdminCategoriesRouteImport } from './routes/admin.categories'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
@@ -64,6 +65,11 @@ const RoofingTilesStudioRoute = RoofingTilesStudioRouteImport.update({
   path: '/roofing-tiles-studio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WhyChooseUsRoute = WhyChooseUsRouteImport.update({
   id: '/why-choose-us',
   path: '/why-choose-us',
@@ -104,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/projects': typeof ProjectsRoute
   '/reviews': typeof ReviewsRoute
   '/roofing-tiles-studio': typeof RoofingTilesStudioRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/why-choose-us': typeof WhyChooseUsRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/products/$slug': typeof ProductsSlugRoute
@@ -120,6 +127,7 @@ export interface FileRoutesByTo {
   '/projects': typeof ProjectsRoute
   '/reviews': typeof ReviewsRoute
   '/roofing-tiles-studio': typeof RoofingTilesStudioRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/why-choose-us': typeof WhyChooseUsRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/products/$slug': typeof ProductsSlugRoute
@@ -137,6 +145,7 @@ export interface FileRoutesById {
   '/projects': typeof ProjectsRoute
   '/reviews': typeof ReviewsRoute
   '/roofing-tiles-studio': typeof RoofingTilesStudioRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/why-choose-us': typeof WhyChooseUsRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/products/$slug': typeof ProductsSlugRoute
@@ -155,6 +164,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/reviews'
     | '/roofing-tiles-studio'
+    | '/sitemap.xml'
     | '/why-choose-us'
     | '/admin/categories'
     | '/products/$slug'
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/reviews'
     | '/roofing-tiles-studio'
+    | '/sitemap.xml'
     | '/why-choose-us'
     | '/admin/categories'
     | '/products/$slug'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/reviews'
     | '/roofing-tiles-studio'
+    | '/sitemap.xml'
     | '/why-choose-us'
     | '/admin/categories'
     | '/products/$slug'
@@ -204,6 +216,7 @@ export interface RootRouteChildren {
   ProjectsRoute: typeof ProjectsRoute
   ReviewsRoute: typeof ReviewsRoute
   RoofingTilesStudioRoute: typeof RoofingTilesStudioRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WhyChooseUsRoute: typeof WhyChooseUsRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   TerracottaStudioDesignRoute: typeof TerracottaStudioDesignRoute
@@ -267,6 +280,13 @@ declare module '@tanstack/react-router' {
       path: '/roofing-tiles-studio'
       fullPath: '/roofing-tiles-studio'
       preLoaderRoute: typeof RoofingTilesStudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/why-choose-us': {
@@ -333,6 +353,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsRoute: ProjectsRoute,
   ReviewsRoute: ReviewsRoute,
   RoofingTilesStudioRoute: RoofingTilesStudioRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   WhyChooseUsRoute: WhyChooseUsRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   TerracottaStudioDesignRoute: TerracottaStudioDesignRoute,

@@ -5,6 +5,7 @@ import { DisplayYard } from "@/components/site/Sections";
 import { FinalCta } from "@/components/site/FinalCta";
 
 export const Route = createFileRoute("/display-yard")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Display Yard in Rau, Indore | SHRII RAM ENTERPRISESZ" },

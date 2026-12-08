@@ -1,14 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2, Loader2, AlertCircle } from "lucide-react";
 import { enquirySchema } from "@/lib/enquiry";
-import { PRODUCTS } from "@/lib/products";
-import { WA, waLink } from "@/lib/site";
+import { useConfiguredWhatsApp } from "@/hooks/use-configured-whatsapp";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useServerFn } from "@tanstack/react-start";
 import { submitEnquiry } from "@/lib/admin/functions";
-import { useContent, useSiteProducts } from "@/lib/site-data";
+import { useSiteProducts } from "@/lib/site-data";
 import { SITE } from "@/lib/site";
 
 type Kind = "quote" | "visit" | "contact";
@@ -17,9 +16,12 @@ const field = "w-full border border-input bg-card px-4 py-3 text-base outline-hi
 export function EnquiryForm({ kind, defaultProduct, dark = false }: { kind: Kind; defaultProduct?: string; dark?: boolean }) {
   const saveEnquiry = useServerFn(submitEnquiry);
   const products = useSiteProducts();
-  const number = useContent("whatsapp_number", SITE.whatsappNumber);
+  const wa = useConfiguredWhatsApp();
+  const number = wa.number;
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
+  const [selectedProduct, setSelectedProduct] = useState(defaultProduct ?? "");
+  useEffect(() => { setSelectedProduct(defaultProduct ?? ""); }, [defaultProduct]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -65,7 +67,7 @@ export function EnquiryForm({ kind, defaultProduct, dark = false }: { kind: Kind
         <h3 className="mt-4 text-2xl font-bold">Your WhatsApp enquiry is ready.</h3>
         <p className={cn("mt-2", dark ? "text-ink-muted" : "text-muted-foreground")}>Send the prepared message in WhatsApp to contact our team.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <a href={WA.general} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-whatsapp px-5 py-3 font-semibold text-primary-foreground"><WhatsAppIcon className="size-4" /> WhatsApp Us</a>
+          <a href={wa.general} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-whatsapp px-5 py-3 font-semibold text-primary-foreground"><WhatsAppIcon className="size-4" /> WhatsApp Us</a>
           <Button variant="outline" onClick={() => setStatus("idle")} className="h-auto px-5 py-3 font-semibold">Send another</Button>
         </div>
       </div>
@@ -80,7 +82,7 @@ export function EnquiryForm({ kind, defaultProduct, dark = false }: { kind: Kind
       {kind !== "contact" && (
         <div className={kind === "visit" ? "" : "sm:col-span-2"}>
           <label htmlFor={`${kind}-product`} className={label}>Interested Product{kind === "quote" ? " *" : ""}</label>
-          <select id={`${kind}-product`} name="product" defaultValue={defaultProduct ?? ""} className={field}>
+          <select id={`${kind}-product`} name="product" value={selectedProduct} onChange={event => setSelectedProduct(event.target.value)} className={field}>
             <option value="">Select a product</option>
             {products.map((p) => <option key={p.slug} value={p.name}>{p.name}</option>)}
             <option value="Multiple products">Multiple products</option>
@@ -108,7 +110,7 @@ export function EnquiryForm({ kind, defaultProduct, dark = false }: { kind: Kind
         <Button type="submit" disabled={status === "sending"} className="h-auto inline-flex items-center gap-2 bg-primary px-7 py-3.5 font-semibold text-primary-foreground transition hover:bg-ink active:scale-[0.98] disabled:opacity-70">
           {status === "sending" && <Loader2 className="size-4 animate-spin" />}{submitLabel}
         </Button>
-        <a href={kind === "visit" ? WA.visit : WA.price} target="_blank" rel="noopener noreferrer" className={cn("inline-flex items-center gap-2 text-sm font-semibold", dark ? "text-ink-foreground" : "text-foreground")}>
+        <a href={kind === "visit" ? wa.visit : wa.price} target="_blank" rel="noopener noreferrer" className={cn("inline-flex items-center gap-2 text-sm font-semibold", dark ? "text-ink-foreground" : "text-foreground")}>
           <WhatsAppIcon className="size-4 text-whatsapp" /> or enquire on WhatsApp
         </a>
       </div>

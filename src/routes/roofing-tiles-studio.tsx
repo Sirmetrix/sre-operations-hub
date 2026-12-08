@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/roofing-tiles-studio")({
+  staticData: { sitemap: false },
   beforeLoad: () => { throw redirect({ to: "/products", search: { category: "Roofing Tiles" }, statusCode: 301 }); },
   head: () => ({ meta: [
     { title: "Roofing Collection — Product Studio | SHRII RAM ENTERPRISESZ" },

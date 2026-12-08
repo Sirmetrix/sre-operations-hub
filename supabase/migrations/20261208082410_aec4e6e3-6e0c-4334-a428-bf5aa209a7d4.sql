@@ -1,0 +1,1 @@
+DELETE FROM public.reviews WHERE id = '953378f2-869a-4746-b330-092270b1a097' AND reviewer_name = 'SRE connection check 2026-12-08 0821' AND moderation_status = 'pending' AND is_verified = false AND is_published = false;

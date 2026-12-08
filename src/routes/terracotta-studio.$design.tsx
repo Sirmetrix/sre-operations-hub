@@ -6,6 +6,7 @@ import { WaEnquiryButton } from "@/components/site/WaEnquiryButton";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/terracotta-studio/$design")({
+  staticData: { sitemap: false },
   beforeLoad: ({ params }) => { throw redirect({to:"/products/$slug",params:{slug:`jali-${params.design}`},statusCode:301}); },
   loader: ({ params }) => {
     const design = getDesign(params.design);

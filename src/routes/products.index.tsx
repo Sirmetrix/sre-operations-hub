@@ -11,6 +11,7 @@ import { FinalCta } from "@/components/site/FinalCta";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/products/")({
+  staticData: { sitemap: true },
   validateSearch: (search: Record<string, unknown>): { category?: string } => typeof search['category'] === "string" ? { category: search['category'] } : {},
   head: () => ({
     meta: [

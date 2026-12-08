@@ -25,6 +25,7 @@ import { useContent, useSiteProducts, useSiteData } from "@/lib/site-data";
 import { ProjectPortfolio } from "@/components/site/ProjectPortfolio";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Construction Materials Supplier in Indore | SHRII RAM ENTERPRISESZ" },

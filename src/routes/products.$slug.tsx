@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { publicQuery, mapSiteProducts, useSiteProducts } from "@/lib/site-data";
 
 export const Route = createFileRoute("/products/$slug")({
+  staticData: { sitemap: true },
   loader: async ({ params, context }) => {
     const legacy = LEGACY_SLUGS[params.slug];
     if (legacy) throw redirect({ to: "/products/$slug", params: { slug: legacy }, statusCode: 301 });

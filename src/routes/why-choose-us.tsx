@@ -5,6 +5,7 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { FinalCta } from "@/components/site/FinalCta";
 
 export const Route = createFileRoute("/why-choose-us")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Why Choose Us | SHRII RAM ENTERPRISESZ, Indore" },

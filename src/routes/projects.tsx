@@ -9,6 +9,7 @@ import { FinalCta } from "@/components/site/FinalCta";
 import { ProjectPortfolio } from "@/components/site/ProjectPortfolio";
 
 export const Route = createFileRoute("/projects")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Projects & Gallery | SHRII RAM ENTERPRISESZ, Indore" },
