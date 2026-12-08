@@ -1,30 +1,13 @@
-# SRE website upgrade
-- [ ] Add private review photo submission (maximum three), admin moderation previews and approved public photos; verify real submission/read-back.
-- [ ] Enforce password change for flagged existing administrators without changing unflagged accounts.
-- [x] Owner alerts intentionally remain off, as selected for this request; preserve enquiry recording.
-- [x] Filled missing Hindi names/descriptions for all 60 products and existing category/homepage content; added Hindi editing/display (browser verification remains).
-- [ ] Audit content-route metadata and sharing images; sitemap waits for the public website address.
-- [ ] Finish desktop/mobile and real review upload checks once credits are available; 29 targeted rule/catalogue tests passed, authenticated checks unavailable for this external backend session.
-- [ ] Complete latest admin, project photo portfolio, moderated photo reviews, media library and dynamic content request on confirmed current backend.
-- [ ] Resolve latest brief naming Cloud versus newly connected external database before any schema, storage or account mutations.
-- [ ] Preserve all three new project screenshots exactly; keep unknown names, locations and dates blank/editable.
-- [x] Inventory Cloud: zero public application tables, zero auth accounts, zero storage buckets and zero storage objects.
-- [ ] Preserve Cloud configuration/export as needed, connect existing external database with management access, verify app and admin, then remove Cloud through user-only settings action (no application records or storage files currently exist to migrate).
-- [x] Unify all eight requested categories, existing roofing catalogue and terracotta designs in one Product Studio; desktop/phone filters and legacy redirects verified.
-- [ ] Provision requested admin securely with mandatory first-login password change (blocked by database destination and verified original database connection).
-- [ ] Complete functional admin overview, CRUD, activity, moderation, enquiries and public read-back verification (blocked by database destination).
-- [x] Replace separate roofing/terracotta studio listings with one Product Studio; retain product detail URLs.
-- [x] Import existing source, branding and public routes without source credentials.
-- [x] Add supplied product photographs and exact size/grade selectors.
-- [x] Extract 28 distinct products, original specifications and images from all six PDF pages.
-- [x] Route useful enquiry forms to WhatsApp; remove delivery wording.
-- [x] Verify 17 existing/new tests, catalogue selections and desktop/phone navigation.
-- [ ] Connect management access to the original database identified by the user: public products/categories/projects/reviews/user_roles endpoints exist, but public reads returned no visible catalogue rows; schema/admin tools still target the separate empty Cloud database.
-- [ ] Inspect original schema and permissions through authenticated management access (blocked: public key cannot expose full schema).
-- [ ] Dynamic secure admin modules, products and homepage content (blocked by connection).
-- [ ] Projects, details and image management (blocked by connection).
-- [ ] Moderated photo reviews with admin-only verified status (blocked by connection).
-- [ ] Central admin-editable WhatsApp settings and enquiry records (blocked by connection).
-- [ ] Storage uploads, replacement, deletion and ordering (blocked by connection).
-- [ ] Authenticated CRUD, upload and permission verification (blocked by connection).
-- [x] Add 19 AI-generated illustrative jali design images using existing material references; each is labelled illustrative, not verified stock photography.
+# SRE website completion
+- [x] Refresh and verify the currently connected external Supabase configuration; preserve its account and credentials.
+- [x] Submit a real private photo review and confirm it remains pending and hidden publicly.
+- [ ] Remove the temporary review and its private test photograph after read-back verification.
+- [ ] Add a dynamic sitemap using the current host so both the Netlify trial address and shriiramenterprisesz.com work without changing code.
+- [ ] Audit content-route metadata and sharing images.
+- [ ] Verify the unified Product Studio, project portfolio, WhatsApp enquiries, Hindi content and desktop/mobile navigation.
+- [ ] Run all project tests and inspect the final build result.
+- [ ] Signed-in administrator CRUD and moderation remain unverified because this user-managed Supabase project does not support sandbox sign-in; do not request credentials.
+- [x] Keep owner alerts off and preserve enquiry recording.
+- [x] Keep one Product Studio with all requested categories, variants and legacy redirects.
+- [x] Preserve supplied project photographs exactly and leave unknown project details editable.
+- [x] Keep review verification and approval administrator-only.
