@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/terracotta-studio/")({
+  staticData: { sitemap: false },
   beforeLoad: () => { throw redirect({ to: "/products", search: { category: "Terracotta Products" }, statusCode: 301 }); },
   head: () => ({ meta: [
     { title: "Terracotta Collection — Product Studio | SHRII RAM ENTERPRISESZ" },

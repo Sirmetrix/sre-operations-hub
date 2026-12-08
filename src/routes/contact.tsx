@@ -10,6 +10,7 @@ import { QuickActions } from "@/components/site/Sections";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 
 export const Route = createFileRoute("/contact")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Contact & Quotation | SHRII RAM ENTERPRISESZ, Rau, Indore" },

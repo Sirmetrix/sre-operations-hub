@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/lib/i18n';
 
 export const Route = createFileRoute('/reviews')({
+  staticData: { sitemap: true },
   head: () => ({ meta: [
     { title: 'Customer Reviews | SHRII RAM ENTERPRISESZ' },
     { name: 'description', content: 'Genuine customer experiences with SRE materials. Submit your review and installation photographs for administrator approval.' },

@@ -9,6 +9,7 @@ import { Stats, WhyChoose } from "@/components/site/Sections";
 import { FinalCta } from "@/components/site/FinalCta";
 
 export const Route = createFileRoute("/about")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "About Us | SHRII RAM ENTERPRISESZ, Rau, Indore" },
