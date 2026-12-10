@@ -19,8 +19,8 @@ describe('admin review creation', () => {
 
   it('creates an actual entered review as pending, unpublished and unverified', async () => {
     render(<AdminWorkspace email="admin@example.test" onLogout={async () => {}} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Customer Reviews', exact: true }));
-    fireEvent.click(screen.getByRole('button', { name: 'Add review', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: /^Customer Reviews$/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Add review$/ }));
     const dialog = within(screen.getByRole('dialog'));
     fireEvent.change(dialog.getByLabelText('reviewer name'), { target: { value: 'Test customer' } });
     fireEvent.change(dialog.getByLabelText('Written review'), { target: { value: 'Materials were supplied as requested.' } });
@@ -33,7 +33,7 @@ describe('admin review creation', () => {
 
   it('allows explicit admin approval and publication without automatic verification', async () => {
     render(<AdminWorkspace email="admin@example.test" onLogout={async () => {}} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Add review', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: /^Add review$/ }));
     const dialog = within(screen.getByRole('dialog'));
     fireEvent.change(dialog.getByLabelText('reviewer name'), { target: { value: 'Test customer' } });
     fireEvent.change(dialog.getByLabelText('Written review'), { target: { value: 'Good quality paver blocks.' } });
