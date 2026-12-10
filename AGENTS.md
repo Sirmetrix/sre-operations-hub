@@ -37,3 +37,6 @@ use the editor.
 - Review uploads use a dedicated FormData server function and private storage; only approved public reads or authorized admin reads issue short-lived image links, preventing pending photos from becoming public.
 - Validate administrator access against the database role and fresh Auth metadata before management calls; flagged password changes are completed through Supabase Auth, preserving existing accounts.
 - Keep category search values in English while localizing displayed names and descriptions; this preserves bookmarked category filters across languages.
+
+- Resolve exact legacy public image URLs through the local-image registry on public/admin reads; this makes bundled originals portable without overriding new admin uploads or exposing private reviews.
+- Keep the live site-data provider empty through initial hydration and enable its query afterward; this prevents unsynchronized server/client query results from changing the shared shell during hydration.
