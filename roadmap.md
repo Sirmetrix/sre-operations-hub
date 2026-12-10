@@ -19,5 +19,5 @@
 
 ## Admin review creation
 - [x] Add review creation in Customer Reviews and a dashboard shortcut, with pending/unverified/unpublished defaults.
-- [ ] Test review creation and explicit approval/publication through the editor.
+- [x] Editor interaction tests cover creation and explicit approval/publication; live signed-in save remains unverified without an admin session.
 - [ ] Add 1–2 genuine reviews only after the user supplies customer names, ratings and review text.
