@@ -1,8 +1,4 @@
 import { ROOFING_CATALOGUE } from "@/lib/roofing-catalogue";
-import footing from "@/assets/footing-block-reference.asset.json";
-import footingStudio from "@/assets/footing-block-studio.asset.json";
-import round from "@/assets/round-cover-block.asset.json";
-import grades from "@/assets/cover-block-grades.asset.json";
 import { aacBlocks as aac } from "@/lib/images";
 import { terracottaJaliStock as jali } from "@/lib/images";
 import { claddingBricks as cladding } from "@/lib/images";
@@ -14,6 +10,10 @@ import { aggregates as aggregates } from "@/lib/images";
 import { constructionAdhesives as adhesive } from "@/lib/images";
 import { commercialJaliFacade as jaliFacade } from "@/lib/images";
 import { heroFacade as hero } from "@/lib/images";
+const footing = { url: "/images/products/concrete-blocks/footing-block-reference.jpeg" };
+const footingStudio = { url: "/images/products/concrete-blocks/footing-block-studio.jpeg" };
+const round = { url: "/images/products/concrete-blocks/round-cover-block.jpeg" };
+const grades = { url: "/images/products/concrete-blocks/cover-block-grades.jpeg" };
 
 export type Category = string;
 

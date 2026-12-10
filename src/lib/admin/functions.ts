@@ -1,3 +1,4 @@
+import { localizeWebsiteImages } from '@/lib/local-images';
 import { createServerFn } from '@tanstack/react-start';
 import { createClient } from '@supabase/supabase-js';
 import { z } from 'zod';
@@ -20,7 +21,7 @@ export const readPublic = createServerFn({method:'GET'}).handler(async () => {
  for(const result of [products,categories,projects,reviews,content])if(result.error)throw new Error(result.error.message);
   const {reviewPhotoUrls}=await import('./review-photos.server');
   const approvedReviews=await Promise.all((reviews.data??[]).map(async review=>({...review,photo_urls:await reviewPhotoUrls(review.photo_paths)})));
-  return {products:products.data??[],categories:categories.data??[],projects:projects.data??[],reviews:approvedReviews,content:content.data??[]};
+  return localizeWebsiteImages({products:products.data??[],categories:categories.data??[],projects:projects.data??[],reviews:approvedReviews,content:content.data??[]});
 });
 export const adminRead = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async ({context})=>{
  const {assertAdminAccess}=await import('./access.server');await assertAdminAccess(context.supabase);
@@ -29,7 +30,7 @@ export const adminRead = createServerFn({method:'GET'}).middleware([requireSupab
  for(const r of [products,categories,projects,reviews,enquiries,content,media,activity])if(r.error)throw new Error(r.error.message);
  const {reviewPhotoUrls}=await import('./review-photos.server');
  const adminReviews=await Promise.all((reviews.data??[]).map(async review=>({...review,photo_urls:await reviewPhotoUrls(review.photo_paths)})));
- return {products:products.data??[],categories:categories.data??[],projects:projects.data??[],reviews:adminReviews,enquiries:enquiries.data??[],site_content:content.data??[],media_library:media.data??[],activity:activity.data??[]};
+ return localizeWebsiteImages({products:products.data??[],categories:categories.data??[],projects:projects.data??[],reviews:adminReviews,enquiries:enquiries.data??[],site_content:content.data??[],media_library:media.data??[],activity:activity.data??[]});
 });
 export const adminSave = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>z.object({table:tableName,record:z.unknown()}).parse(v)).handler(async({context,data})=>{
  const {assertAdminAccess}=await import('./access.server');await assertAdminAccess(context.supabase);

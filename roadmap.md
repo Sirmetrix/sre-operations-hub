@@ -11,3 +11,8 @@
 - [x] Keep one Product Studio with all requested categories, variants and legacy redirects.
 - [x] Preserve supplied project photographs exactly and leave unknown project details editable.
 - [x] Keep review verification and approval administrator-only.
+
+## Netlify image portability
+- [x] Save all existing cloud-hosted public website originals into public/images and replace catalogue references.
+- [x] Translate legacy database image URLs to local originals without database mutations or overriding future uploads.
+- [ ] Verify local image files, Product Studio, project gallery and regression tests.
