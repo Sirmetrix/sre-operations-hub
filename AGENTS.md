@@ -39,3 +39,4 @@ use the editor.
 - Keep category search values in English while localizing displayed names and descriptions; this preserves bookmarked category filters across languages.
 
 - Resolve exact legacy public image URLs through the local-image registry on public/admin reads; this makes bundled originals portable without overriding new admin uploads or exposing private reviews.
+- Keep the live site-data provider empty through initial hydration and enable its query afterward; this prevents unsynchronized server/client query results from changing the shared shell during hydration.

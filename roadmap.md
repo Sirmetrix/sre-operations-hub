@@ -15,4 +15,4 @@
 ## Netlify image portability
 - [x] Save all existing cloud-hosted public website originals into public/images and replace catalogue references.
 - [x] Translate legacy database image URLs to local originals without database mutations or overriding future uploads.
-- [ ] Verify local image files, Product Studio, project gallery and regression tests.
+- [x] Verify all 78 local image files; desktop/mobile studio and project galleries loaded with cloud image requests blocked; 46 tests passed and build OK.
