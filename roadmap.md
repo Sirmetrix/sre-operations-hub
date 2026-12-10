@@ -16,3 +16,8 @@
 - [x] Save all existing cloud-hosted public website originals into public/images and replace catalogue references.
 - [x] Translate legacy database image URLs to local originals without database mutations or overriding future uploads.
 - [x] Verify all 78 local image files; desktop/mobile studio and project galleries loaded with cloud image requests blocked; 46 tests passed and build OK.
+
+## Admin review creation
+- [x] Add review creation in Customer Reviews and a dashboard shortcut, with pending/unverified/unpublished defaults.
+- [x] Editor interaction tests cover creation and explicit approval/publication; live signed-in save remains unverified without an admin session.
+- [ ] Add 1–2 genuine reviews only after the user supplies customer names, ratings and review text.
