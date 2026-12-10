@@ -20,4 +20,4 @@
 ## Admin review creation
 - [x] Add review creation in Customer Reviews and a dashboard shortcut, with pending/unverified/unpublished defaults.
 - [x] Editor interaction tests cover creation and explicit approval/publication; live signed-in save remains unverified without an admin session.
-- [ ] Add 1–2 genuine reviews only after the user supplies customer names, ratings and review text.
+- [x] Add the one genuine review supplied in the Google screenshot (Krishna Choudhary, 5 stars); confirm it displays on homepage and /reviews without a verified badge.
