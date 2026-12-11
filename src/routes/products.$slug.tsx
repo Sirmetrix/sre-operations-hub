@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowRight, Check, Info, Phone, Plus } from "lucide-react";
 import { useState } from "react";
-import { getProduct, LEGACY_SLUGS, PRODUCTS, type Product } from "@/lib/products";
+import { LEGACY_SLUGS, type Product } from "@/lib/products";
 import { SITE } from "@/lib/site";
 import { ProductCard } from "@/components/site/ProductCard";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
@@ -147,9 +147,9 @@ function ProductPage() {
                 <WaEnquiryButton product={p.name} {...(variant ? { choice: [variant, grade].filter(Boolean).join(" · ") } : {})} />
                 <a href={`tel:${SITE.phoneRaw}`} className="inline-flex items-center gap-2 border border-foreground px-6 py-3.5 font-semibold hover:bg-foreground hover:text-background"><Phone className="size-4" /> Call {SITE.phone}</a>
               </div>
-              {p.slug === "terracotta-jali" && (
-                <Link to="/products" search={{ category: "Terracotta Products" }} className="mt-6 flex items-center justify-between gap-4 bg-primary p-5 font-semibold text-primary-foreground hover:bg-ink">
-                  Explore terracotta designs in Product Studio <ArrowRight className="size-5 shrink-0" />
+              {["Terracotta Products", "Paver Blocks", "Cover Blocks", "Cladding Bricks", "Roofing Tiles"].includes(p.category) && (
+                <Link to="/products" search={{ category: p.category }} className="mt-6 flex items-center justify-between gap-4 bg-primary p-5 font-semibold text-primary-foreground hover:bg-ink">
+                  Explore {p.category} in Product Studio <ArrowRight className="size-5 shrink-0" />
                 </Link>
               )}
               {p.category === "Roofing" && <Link to="/products" search={{ category: "Roofing Tiles" }} className="mt-6 flex items-center justify-between gap-4 bg-primary p-5 font-semibold text-primary-foreground">Explore roofing tiles in Product Studio <ArrowRight className="size-5 shrink-0" /></Link>}
