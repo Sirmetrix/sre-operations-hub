@@ -23,7 +23,7 @@
 - [x] Add the one genuine review supplied in the Google screenshot (Krishna Choudhary, 5 stars); confirm it displays on homepage and /reviews without a verified badge.
 
 ## Uploaded catalogue correction
-- [ ] Crop original photographs from all 37 PDF pages; no generated replacements.
-- [ ] Keep only PDF-listed catalogue products public, retaining removed records as admin drafts.
-- [ ] Show category tiles first; tapping Paver, Cover, Cladding or Terracotta opens its designs within /products.
-- [ ] Verify category navigation, product images, PDF specifications and tests on desktop/mobile.
+- [x] Crop original photographs from all 37 PDF pages; no generated replacements. Fixed clipped Square/Lotus crops after visual inspection.
+- [x] Keep only PDF-listed catalogue products public, retaining removed records as admin drafts; 35 published products in seven families confirmed.
+- [x] Show category tiles first; tapping Paver, Cover, Cladding or Terracotta opens its designs within /products.
+- [x] Verify category navigation, product images, PDF specifications and tests on desktop/mobile; all 48 tests passed and build OK. Netlify redeployment remains the owner's action.

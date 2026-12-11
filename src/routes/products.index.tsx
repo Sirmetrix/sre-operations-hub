@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useLanguage } from '@/lib/i18n';
-import { Search } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { aggregates as hero } from "@/lib/images";
 import { useSiteData, useSiteProducts } from "@/lib/site-data";
@@ -9,6 +9,7 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { QuickActions } from "@/components/site/Sections";
 import { FinalCta } from "@/components/site/FinalCta";
 import { Button } from "@/components/ui/button";
+import { studioGroups } from "@/lib/product-studio";
 
 export const Route = createFileRoute("/products/")({
   staticData: { sitemap: true },
@@ -16,9 +17,9 @@ export const Route = createFileRoute("/products/")({
   head: () => ({
     meta: [
       { title: "Product Studio — Blocks, Terracotta & Roofing | SHRII RAM ENTERPRISESZ" },
-      { name: "description", content: "Browse AAC blocks, terracotta jali, cladding bricks, paver blocks, red bricks, fly ash bricks, cover blocks, kavelu, aggregates and adhesives in Indore." },
+      { name: "description", content: "Explore original catalogue photographs of AAC, cover and paver blocks, cladding bricks, terracotta jali, Kavelu and fly ash bricks in Indore." },
       { property: "og:title", content: "Product Studio — SHRII RAM ENTERPRISESZ" },
-      { property: "og:description", content: "AAC, cover, paver, footing, round, terracotta and roofing products together in one catalogue." },
+      { property: "og:description", content: "Original catalogue designs grouped by product family in one Product Studio." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/products" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -39,10 +40,12 @@ function Products() {
   const data = useSiteData();
   const products = useSiteProducts();
   const categories = data?.categories.filter(c => c.category_type === "product").map(c => c.name_en) ?? [];
+  const groups = studioGroups(products);
+  const showGroups = cat === "All" && !q.trim();
   const list = useMemo(() => products.filter(p => (cat === "All" || p.category === cat) && `${p.name} ${p.description}`.toLowerCase().includes(q.trim().toLowerCase())), [products, q, cat]);
   return (
     <>
-      <PageHero eyebrow="Construction materials" title="Product Studio" intro="AAC, cover, paver, footing, round, terracotta and roofing products — explore the complete range." image={hero.url} />
+      <PageHero eyebrow="Construction materials" title="Product Studio" intro="AAC blocks, cover blocks, pavers, cladding bricks, terracotta jali and roofing tiles." image={hero.url} />
       <section className="py-16 md:py-24">
         <div className="container-site">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
@@ -57,8 +60,17 @@ function Products() {
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search products" className="w-full border border-input bg-card py-3 pl-11 pr-4 outline-hidden focus:border-primary" />
             </label>
           </div>
+          {cat !== "All" && <div className="mt-8 flex flex-wrap items-center gap-4"><Button variant="ghost" onClick={() => navigate({search: {}, replace: true})}><ArrowLeft className="size-4" />{language === 'hi' ? 'सभी श्रेणियाँ' : 'All categories'}</Button><h2 className="text-2xl font-bold">{categoryLabel(cat)}</h2></div>}
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {list.map((p) => <ProductCard key={p.slug} product={p} index={products.indexOf(p)} />)}
+            {showGroups ? groups.map(group => {
+              const image = data?.categories.find(c => c.name_en === group.category)?.image_url || group.products[0]?.images[0]?.src;
+              return <article key={group.category} className="overflow-hidden border border-border bg-card">
+                <Button variant="ghost" className="h-auto w-full flex-col items-stretch gap-0 rounded-none p-0 text-left" onClick={() => navigate({search: {category: group.category}, replace: true})} aria-label={categoryLabel(group.category)}>
+                  <div className="aspect-[4/3] w-full bg-muted">{image && <img src={image} alt={categoryLabel(group.category)} loading="lazy" className="h-full w-full object-contain" />}</div>
+                  <span className="flex w-full items-center justify-between gap-4 whitespace-normal p-6"><span><span className="block text-xl font-bold">{categoryLabel(group.category)}</span><span className="mt-2 block text-sm text-muted-foreground">{group.products.length} {language === 'hi' ? 'कैटलॉग विकल्प' : 'catalogue options'}</span></span><ArrowUpRight className="size-5 shrink-0 text-primary" /></span>
+                </Button>
+              </article>;
+            }) : list.map((p) => <ProductCard key={p.slug} product={p} index={products.indexOf(p)} />)}
           </div>
           {list.length === 0 && <p className="py-16 text-center text-muted-foreground">No products match your search. Try another word or ask us on WhatsApp.</p>}
           <div className="mt-16"><QuickActions /></div>

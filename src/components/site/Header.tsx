@@ -5,7 +5,7 @@ import { ChevronDown, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { SITE } from "@/lib/site";
-import { CATALOGUE_PRODUCTS } from "@/lib/products";
+import { PDF_CATEGORIES } from "@/lib/pdf-catalogue";
 import { cn } from "@/lib/utils";
 import { useLanguage, type Language } from "@/lib/i18n";
 
@@ -174,11 +174,11 @@ export function Header() {
                 {menu && (
                   <div className="absolute left-1/2 top-full z-50 w-[560px] -translate-x-1/2 pt-4">
                     <div className="grid grid-cols-2 gap-1 border border-border bg-background p-3 shadow-elegant">
-                      {CATALOGUE_PRODUCTS.map((p) => (
+                      {PDF_CATEGORIES.map((p) => (
                         <Link
                           key={p.slug}
-                          to="/products/$slug"
-                          params={{ slug: p.slug }}
+                          to="/products"
+                          search={{ category: p.name }}
                           onClick={() => setMenu(false)}
                           className="block px-3 py-2.5 hover:bg-secondary"
                         >
@@ -186,7 +186,7 @@ export function Header() {
                             {p.name}
                           </span>
                           <span className="block text-xs text-muted-foreground">
-                            {p.category}
+                            {language === 'hi' ? p.nameHi : p.name}
                           </span>
                         </Link>
                       ))}
@@ -333,11 +333,11 @@ export function Header() {
 
                   {n.to === "/products" && mobileProducts && (
                     <div className="grid gap-1 pb-4 pl-3">
-                      {CATALOGUE_PRODUCTS.map((p) => (
+                      {PDF_CATEGORIES.map((p) => (
                         <Link
                           key={p.slug}
-                          to="/products/$slug"
-                          params={{ slug: p.slug }}
+                          to="/products"
+                          search={{ category: p.name }}
                           onClick={() => setOpen(false)}
                           className="py-2 text-base text-ink-muted hover:text-ink-foreground"
                         >

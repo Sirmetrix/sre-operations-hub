@@ -40,3 +40,6 @@ use the editor.
 
 - Resolve exact legacy public image URLs through the local-image registry on public/admin reads; this makes bundled originals portable without overriding new admin uploads or exposing private reviews.
 - Keep the live site-data provider empty through initial hydration and enable its query afterward; this prevents unsynchronized server/client query results from changing the shared shell during hydration.
+
+- Keep the bundled PDF catalogue manifest as the source reference for original crops and transcribed specifications, while public/admin catalogue reads remain database-backed; this preserves editable records and Netlify-portable photographs.
+- Show category tiles before individual designs in the unified Product Studio and use category search parameters for navigation; this keeps all product families in one catalogue.

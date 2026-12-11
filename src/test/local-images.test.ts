@@ -14,8 +14,8 @@ describe('portable website images', () => {
     }
   });
 
-  it('uses local originals for all 19 jali and 28 roofing designs', () => {
-    expect(JALI_DESIGNS).toHaveLength(19);
+  it('uses local originals for the nine PDF jali and original roofing reference images', () => {
+    expect(JALI_DESIGNS).toHaveLength(9);
     expect(ROOFING_CATALOGUE).toHaveLength(28);
     for (const url of [
       ...JALI_DESIGNS.flatMap(design => design.images.map(image => image.src)),

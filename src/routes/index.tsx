@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "AAC blocks, terracotta jali, cladding bricks, paver blocks, red & fly ash bricks and more in Rau, Indore. 12+ years, 180+ sites. Wholesale, retail & installation.",
+          "AAC blocks, terracotta jali, cladding bricks, paver blocks, cover blocks, fly ash bricks and Kavelu in Rau, Indore. 12+ years, 180+ sites. Wholesale, retail & installation.",
       },
       { property: "og:title", content: "SHRII RAM ENTERPRISESZ — Quality You Can Trust" },
       {
