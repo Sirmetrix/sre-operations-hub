@@ -125,7 +125,7 @@ function ProductPage() {
               <h2 className="mt-5 text-2xl font-bold">About {p.name}</h2>
               <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{p.description}</p>
 
-              {p.variants && (
+              {p.variants && p.variants.length > 0 && (
                 <div className="mt-8">
                   <h3 className="text-sm font-bold uppercase tracking-wider">Choose size / thickness</h3>
                   <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Size">
@@ -138,7 +138,7 @@ function ProductPage() {
                 </div>
               )}
 
-              {p.grades && <div className="mt-6"><h3 className="text-sm font-bold uppercase">Choose grade</h3><div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Grade">{p.grades.map(g => <Button key={g} role="radio" aria-checked={grade === g} variant={grade === g ? "default" : "outline"} onClick={() => setGrade(g)}>{g}</Button>)}</div></div>}
+              {p.grades && p.grades.length > 0 && <div className="mt-6"><h3 className="text-sm font-bold uppercase">Choose grade</h3><div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Grade">{p.grades.map(g => <Button key={g} role="radio" aria-checked={grade === g} variant={grade === g ? "default" : "outline"} onClick={() => setGrade(g)}>{g}</Button>)}</div></div>}
               <div className="mt-8 border border-border bg-secondary p-5">
                 <p className="font-display text-xl font-bold">Request Best Price</p>
                 <p className="mt-1 text-sm text-muted-foreground">Rates depend on availability, quantity and project location. A WhatsApp enquiry is not a confirmed order.</p>
