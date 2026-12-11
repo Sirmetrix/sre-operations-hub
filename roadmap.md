@@ -21,3 +21,9 @@
 - [x] Add review creation in Customer Reviews and a dashboard shortcut, with pending/unverified/unpublished defaults.
 - [x] Editor interaction tests cover creation and explicit approval/publication; live signed-in save remains unverified without an admin session.
 - [x] Add the one genuine review supplied in the Google screenshot (Krishna Choudhary, 5 stars); confirm it displays on homepage and /reviews without a verified badge.
+
+## Uploaded catalogue correction
+- [ ] Crop original photographs from all 37 PDF pages; no generated replacements.
+- [ ] Keep only PDF-listed catalogue products public, retaining removed records as admin drafts.
+- [ ] Show category tiles first; tapping Paver, Cover, Cladding or Terracotta opens its designs within /products.
+- [ ] Verify category navigation, product images, PDF specifications and tests on desktop/mobile.
