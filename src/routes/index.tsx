@@ -5,6 +5,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 import { useRef } from "react";
 import { heroFacade as hero, claddingBricks as cladding } from "@/lib/images";
 import { PRODUCTS } from "@/lib/products";
+import { PDF_CATEGORIES } from "@/lib/pdf-catalogue";
 import { SITE, localBusinessJsonLd } from "@/lib/site";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal, ImageReveal } from "@/components/site/Reveal";

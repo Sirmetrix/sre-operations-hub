@@ -6,9 +6,10 @@ import { WA } from "@/lib/site";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { cn } from "@/lib/utils";
 
-export function ProductCard({ product, index, tall = false }: { product: Product; index: number; tall?: boolean }) {
+export function ProductCard({ product, index, tall = false, coverImage }: { product: Product; index: number; tall?: boolean; coverImage?: string }) {
   const wa = useConfiguredWhatsApp();
-  const img = product.images[0];
+  const rawImage = product.images[0];
+  const img = coverImage && rawImage ? { ...rawImage, src: coverImage } : rawImage;
   const destination = product.designSlug ? "/terracotta-studio/$design" : "/products/$slug";
   const params = product.designSlug ? { design: product.designSlug } : { slug: product.slug };
   const name = product.name;

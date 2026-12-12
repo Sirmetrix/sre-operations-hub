@@ -10,6 +10,7 @@ import { QuickActions } from "@/components/site/Sections";
 import { FinalCta } from "@/components/site/FinalCta";
 import { Button } from "@/components/ui/button";
 import { studioGroups } from "@/lib/product-studio";
+import { PDF_CATEGORIES } from "@/lib/pdf-catalogue";
 
 export const Route = createFileRoute("/products/")({
   staticData: { sitemap: true },
