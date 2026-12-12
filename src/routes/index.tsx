@@ -271,7 +271,7 @@ function Index() {
                 delay={(i % 4) * 0.06}
                 className={i === 0 || i === 1 ? "lg:col-span-2" : ""}
               >
-                <ProductCard product={product} index={i} coverImage={PDF_CATEGORIES.find(category => category.name === product.category)?.cover} />
+                <ProductCard product={product} index={i} {...(PDF_CATEGORIES.find(category => category.name === product.category)?.cover ? { coverImage: PDF_CATEGORIES.find(category => category.name === product.category)?.cover ?? '' } : {})} />
               </Reveal>
             ))}
           </div>
@@ -283,6 +283,8 @@ function Index() {
       </section>
 
       <WhyChoose />
+
+      <Testimonials />
 
       {/* Applications */}
       <section className="py-24 md:py-32">
@@ -350,7 +352,6 @@ function Index() {
       </section>
 
       <DisplayYard />
-      <Testimonials />
 
       {/* FAQ */}
       <section className="py-24 md:py-32">

@@ -239,5 +239,5 @@ export const TESTIMONIALS: { quote: string; name: string; place: string }[] = []
 
 export function Testimonials() {
  const { t } = useLanguage();
- return <section className="bg-secondary py-24 md:py-28"><div className="container-site"><SectionHeading center eyebrow={t.shared.clientVoices} title={t.shared.trustTitle}/><div className="mt-12"><ReviewList /></div></div></section>;
+ return <section id="customer-reviews" className="bg-secondary py-24 md:py-28"><div className="container-site"><SectionHeading center eyebrow={t.shared.clientVoices} title={t.shared.trustTitle}/><div className="mt-12"><ReviewList /></div></div></section>;
 }
