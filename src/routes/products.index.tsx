@@ -64,7 +64,7 @@ function Products() {
           {cat !== "All" && <div className="mt-8 flex flex-wrap items-center gap-4"><Button variant="ghost" onClick={() => navigate({search: {}, replace: true})}><ArrowLeft className="size-4" />{language === 'hi' ? 'सभी श्रेणियाँ' : 'All categories'}</Button><h2 className="text-2xl font-bold">{categoryLabel(cat)}</h2></div>}
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {showGroups ? groups.map(group => {
-              const image = data?.categories.find(c => c.name_en === group.category)?.image_url || group.products[0]?.images[0]?.src;
+              const image = PDF_CATEGORIES.find(c => c.name === group.category)?.cover || data?.categories.find(c => c.name_en === group.category)?.image_url || group.products[0]?.images[0]?.src;
               return <article key={group.category} className="overflow-hidden border border-border bg-card">
                 <Button variant="ghost" className="h-auto w-full flex-col items-stretch gap-0 rounded-none p-0 text-left" onClick={() => navigate({search: {category: group.category}, replace: true})} aria-label={categoryLabel(group.category)}>
                   <div className="aspect-[4/3] w-full bg-muted">{image && <img src={image} alt={categoryLabel(group.category)} loading="lazy" className="h-full w-full object-contain" />}</div>

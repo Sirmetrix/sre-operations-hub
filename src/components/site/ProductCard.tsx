@@ -6,7 +6,7 @@ import { WA } from "@/lib/site";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { cn } from "@/lib/utils";
 
-export function ProductCard({ product, index, tall = false, coverImage }: { product: Product; index: number; tall?: boolean; coverImage?: string }) {
+export function ProductCard({ product, tall = false, coverImage }: { product: Product; index: number; tall?: boolean; coverImage?: string }) {
   const wa = useConfiguredWhatsApp();
   const rawImage = product.images[0];
   const img = coverImage && rawImage ? { ...rawImage, src: coverImage } : rawImage;

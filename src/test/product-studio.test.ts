@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { STUDIO_CATEGORIES, filterStudio, studioGroups, STUDIO_PRODUCTS } from "@/lib/product-studio";
-import { PDF_CATALOGUE } from "@/lib/pdf-catalogue";
+import { PDF_CATALOGUE, PDF_CATEGORIES } from "@/lib/pdf-catalogue";
 describe("PDF Product Studio", () => {
   it("shows only the seven PDF product families", () => {
     expect(STUDIO_CATEGORIES).toEqual(["AAC Blocks", "Cover Blocks", "Paver Blocks", "Cladding Bricks", "Terracotta Products", "Roofing Tiles", "Fly Ash Bricks"]);
