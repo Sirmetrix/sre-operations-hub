@@ -271,7 +271,7 @@ function Index() {
                 delay={(i % 4) * 0.06}
                 className={i === 0 || i === 1 ? "lg:col-span-2" : ""}
               >
-                <ProductCard product={product} index={i} />
+                <ProductCard product={product} index={i} coverImage={PDF_CATEGORIES.find(category => category.name === product.category)?.cover} />
               </Reveal>
             ))}
           </div>

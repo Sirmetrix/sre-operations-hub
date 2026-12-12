@@ -16,8 +16,7 @@ export function ProductCard({ product, tall = false, coverImage }: { product: Pr
   return (
     <article className="group flex h-full flex-col border border-border bg-card transition-shadow duration-500 hover:shadow-elegant">
       <Link to={destination} params={params} className={cn("relative block overflow-hidden", tall ? "aspect-[4/5]" : "aspect-[4/3]")}>
-        {img && <img src={img.src} alt={img.alt} loading="lazy" decoding="async" className={cn("h-full w-full transition-transform duration-[1.2s] ease-out group-hover:scale-105", product.specifications ? "object-contain bg-card p-5" : "object-cover")} />}
-        <span className="absolute left-4 top-4 bg-background/90 px-2.5 py-1 font-display text-xs font-semibold">{String(index + 1).padStart(2, "0")}</span>
+        {img && <img src={img.src} alt={img.alt} loading="lazy" decoding="async" className={cn("h-full w-full transition-transform duration-[1.2s] ease-out group-hover:scale-105", coverImage ? "object-cover" : product.specifications ? "object-contain bg-card p-5" : "object-cover")} />}
       </Link>
       <div className="flex flex-1 flex-col p-6">
         <p className="eyebrow text-muted-foreground">{product.category}</p>
