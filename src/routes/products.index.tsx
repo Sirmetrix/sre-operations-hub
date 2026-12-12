@@ -10,6 +10,7 @@ import { QuickActions } from "@/components/site/Sections";
 import { FinalCta } from "@/components/site/FinalCta";
 import { Button } from "@/components/ui/button";
 import { studioGroups } from "@/lib/product-studio";
+import { PDF_CATEGORIES } from "@/lib/pdf-catalogue";
 
 export const Route = createFileRoute("/products/")({
   staticData: { sitemap: true },
@@ -63,10 +64,10 @@ function Products() {
           {cat !== "All" && <div className="mt-8 flex flex-wrap items-center gap-4"><Button variant="ghost" onClick={() => navigate({search: {}, replace: true})}><ArrowLeft className="size-4" />{language === 'hi' ? 'सभी श्रेणियाँ' : 'All categories'}</Button><h2 className="text-2xl font-bold">{categoryLabel(cat)}</h2></div>}
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {showGroups ? groups.map(group => {
-              const image = data?.categories.find(c => c.name_en === group.category)?.image_url || group.products[0]?.images[0]?.src;
+              const image = PDF_CATEGORIES.find(c => c.name === group.category)?.cover || data?.categories.find(c => c.name_en === group.category)?.image_url || group.products[0]?.images[0]?.src;
               return <article key={group.category} className="overflow-hidden border border-border bg-card">
-                <Button variant="ghost" className="h-auto w-full flex-col items-stretch gap-0 rounded-none p-0 text-left" onClick={() => navigate({search: {category: group.category}, replace: true})} aria-label={categoryLabel(group.category)}>
-                  <div className="aspect-[4/3] w-full bg-muted">{image && <img src={image} alt={categoryLabel(group.category)} loading="lazy" className="h-full w-full object-contain" />}</div>
+<Button variant="ghost" className="group h-auto w-full flex-col items-stretch gap-0 rounded-none p-0 text-left" onClick={() => navigate({search: {category: group.category}, replace: true})} aria-label={categoryLabel(group.category)}>
+                   <div className="aspect-[4/3] w-full overflow-hidden bg-muted">{image && <img src={image} alt={categoryLabel(group.category)} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}</div>
                   <span className="flex w-full items-center justify-between gap-4 whitespace-normal p-6"><span><span className="block text-xl font-bold">{categoryLabel(group.category)}</span><span className="mt-2 block text-sm text-muted-foreground">{group.products.length} {language === 'hi' ? 'कैटलॉग विकल्प' : 'catalogue options'}</span></span><ArrowUpRight className="size-5 shrink-0 text-primary" /></span>
                 </Button>
               </article>;

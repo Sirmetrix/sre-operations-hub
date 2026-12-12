@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, MapPin } from "lucide-react";
 import { useRef } from "react";
 import { heroFacade as hero, claddingBricks as cladding } from "@/lib/images";
-import { PRODUCTS } from "@/lib/products";
+import { PDF_CATEGORIES } from "@/lib/pdf-catalogue";
 import { SITE, localBusinessJsonLd } from "@/lib/site";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal, ImageReveal } from "@/components/site/Reveal";
@@ -271,7 +271,7 @@ function Index() {
                 delay={(i % 4) * 0.06}
                 className={i === 0 || i === 1 ? "lg:col-span-2" : ""}
               >
-                <ProductCard product={product} index={i} />
+                <ProductCard product={product} index={i} coverImage={PDF_CATEGORIES.find(category => category.name === product.category)?.cover} />
               </Reveal>
             ))}
           </div>

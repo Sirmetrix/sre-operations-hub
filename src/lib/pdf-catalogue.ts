@@ -1,5 +1,5 @@
 /** Original product photos and specifications transcribed from IMG_1441.pdf. */
-export const PDF_CATEGORIES = [{"name": "AAC Blocks", "nameHi": "एएसी ब्लॉक्स", "slug": "aac-blocks", "image": "/images/products/pdf-catalogue/page-09.jpg"}, {"name": "Cover Blocks", "nameHi": "कवर ब्लॉक्स", "slug": "cover-blocks", "image": "/images/products/pdf-catalogue/page-16.jpg"}, {"name": "Paver Blocks", "nameHi": "पेवर ब्लॉक्स", "slug": "paver-blocks", "image": "/images/products/pdf-catalogue/page-17.jpg"}, {"name": "Cladding Bricks", "nameHi": "क्लैडिंग ब्रिक्स", "slug": "cladding-bricks", "image": "/images/products/pdf-catalogue/page-24.jpg"}, {"name": "Terracotta Products", "nameHi": "टेराकोटा उत्पाद", "slug": "terracotta-products", "image": "/images/products/pdf-catalogue/page-29.jpg"}, {"name": "Roofing Tiles", "nameHi": "छत की टाइलें", "slug": "roofing-tiles", "image": "/images/products/pdf-catalogue/page-01.jpg"}, {"name": "Fly Ash Bricks", "nameHi": "फ्लाई ऐश ब्रिक्स", "slug": "fly-ash-bricks", "image": "/images/products/pdf-catalogue/page-14.jpg"}] as const;
+export const PDF_CATEGORIES = [{"name": "AAC Blocks", "cover": "/images/products/aac-blocks/aac-blocks.jpg", "nameHi": "एएसी ब्लॉक्स", "slug": "aac-blocks", "image": "/images/products/pdf-catalogue/page-09.jpg"}, {"name": "Cover Blocks", "cover": "/images/products/cover-blocks/cover-blocks.jpg", "nameHi": "कवर ब्लॉक्स", "slug": "cover-blocks", "image": "/images/products/pdf-catalogue/page-16.jpg"}, {"name": "Paver Blocks", "cover": "/images/products/paver-blocks/paver-blocks-laid.jpg", "nameHi": "पेवर ब्लॉक्स", "slug": "paver-blocks", "image": "/images/products/pdf-catalogue/page-17.jpg"}, {"name": "Cladding Bricks", "cover": "/images/products/cladding-bricks/cladding-bricks.jpg", "nameHi": "क्लैडिंग ब्रिक्स", "slug": "cladding-bricks", "image": "/images/products/pdf-catalogue/page-24.jpg"}, {"name": "Terracotta Products", "cover": "/images/products/terracotta-jali/terracotta-jali-stock.jpg", "nameHi": "टेराकोटा उत्पाद", "slug": "terracotta-products", "image": "/images/products/pdf-catalogue/page-29.jpg"}, {"name": "Roofing Tiles", "cover": "/images/products/roofing-tiles/roofing-tiles-kavelu.jpg", "nameHi": "छत की टाइलें", "slug": "roofing-tiles", "image": "/images/products/pdf-catalogue/page-01.jpg"}, {"name": "Fly Ash Bricks", "cover": "/images/products/fly-ash-bricks/fly-ash-bricks.jpg", "nameHi": "फ्लाई ऐश ब्रिक्स", "slug": "fly-ash-bricks", "image": "/images/products/pdf-catalogue/page-14.jpg"}] as const;
 export interface PdfCatalogueItem { slug: string; name: string; nameHi: string; category: string; sourcePages: number[]; images: string[]; sizes: string[]; variants: string[]; specifications: {label: string; value: string}[]; description: string; descriptionHi: string; }
 export const PDF_CATALOGUE: PdfCatalogueItem[] = [
   {
@@ -117,8 +117,8 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
   },
   {
     "slug": "paver-blocks",
-    "name": "Paver Blocks — 01",
-    "nameHi": "पेवर ब्लॉक्स — 01",
+    "name": "Zigzag Unipaver Block",
+    "nameHi": "ज़िगज़ैग यूनिपेवर ब्लॉक",
     "category": "Paver Blocks",
     "sourcePages": [
       17
@@ -131,13 +131,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     ],
     "variants": [],
     "specifications": [],
-    "description": "Paver Blocks — 01 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया पेवर ब्लॉक्स — 01। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Zigzag Unipaver Block for outdoor paving and landscape work. Ask on WhatsApp for available colours, sizes and the latest price.",
+    "descriptionHi": "ज़िगज़ैग यूनिपेवर ब्लॉक बाहरी पेविंग और लैंडस्केप कार्य के लिए। उपलब्ध रंगों, साइज़ और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "paver-design-02",
-    "name": "Paver Blocks — 02",
-    "nameHi": "पेवर ब्लॉक्स — 02",
+    "name": "Hexagon Paver Block",
+    "nameHi": "हेक्सागन पेवर ब्लॉक",
     "category": "Paver Blocks",
     "sourcePages": [
       18
@@ -148,13 +148,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Paver Blocks — 02 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया पेवर ब्लॉक्स — 02। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Hexagon Paver Block for outdoor paving and landscape work. Ask on WhatsApp for available colours, sizes and the latest price.",
+    "descriptionHi": "हेक्सागन पेवर ब्लॉक बाहरी पेविंग और लैंडस्केप कार्य के लिए। उपलब्ध रंगों, साइज़ और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "paver-design-03",
-    "name": "Paver Blocks — 03",
-    "nameHi": "पेवर ब्लॉक्स — 03",
+    "name": "Stone-Texture Rectangular Paver",
+    "nameHi": "स्टोन टेक्स्चर रेक्टेंग्युलर पेवर",
     "category": "Paver Blocks",
     "sourcePages": [
       19
@@ -165,13 +165,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Paver Blocks — 03 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया पेवर ब्लॉक्स — 03। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Stone-Texture Rectangular Paver for outdoor paving and landscape work. Ask on WhatsApp for available colours, sizes and the latest price.",
+    "descriptionHi": "स्टोन टेक्स्चर रेक्टेंग्युलर पेवर बाहरी पेविंग और लैंडस्केप कार्य के लिए। उपलब्ध रंगों, साइज़ और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "paver-design-04",
-    "name": "Paver Blocks — 04",
-    "nameHi": "पेवर ब्लॉक्स — 04",
+    "name": "Designer Paver Sample Collection",
+    "nameHi": "डिज़ाइनर पेवर सैंपल संग्रह",
     "category": "Paver Blocks",
     "sourcePages": [
       20
@@ -182,13 +182,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Paver Blocks — 04 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया पेवर ब्लॉक्स — 04। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Designer Paver Sample Collection for outdoor paving and landscape work. Ask on WhatsApp for available colours, sizes and the latest price.",
+    "descriptionHi": "डिज़ाइनर पेवर सैंपल संग्रह बाहरी पेविंग और लैंडस्केप कार्य के लिए। उपलब्ध रंगों, साइज़ और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "paver-design-05",
-    "name": "Paver Blocks — 05",
-    "nameHi": "पेवर ब्लॉक्स — 05",
+    "name": "Interlocking Paver Design Collection",
+    "nameHi": "इंटरलॉकिंग पेवर डिज़ाइन संग्रह",
     "category": "Paver Blocks",
     "sourcePages": [
       21
@@ -199,13 +199,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Paver Blocks — 05 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया पेवर ब्लॉक्स — 05। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Interlocking Paver Design Collection for outdoor paving and landscape work. Ask on WhatsApp for available colours, sizes and the latest price.",
+    "descriptionHi": "इंटरलॉकिंग पेवर डिज़ाइन संग्रह बाहरी पेविंग और लैंडस्केप कार्य के लिए। उपलब्ध रंगों, साइज़ और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "paver-design-06",
-    "name": "Paver Blocks — 06",
-    "nameHi": "पेवर ब्लॉक्स — 06",
+    "name": "Square & Rectangular Paver Blocks",
+    "nameHi": "स्क्वायर व रेक्टेंग्युलर पेवर ब्लॉक्स",
     "category": "Paver Blocks",
     "sourcePages": [
       22
@@ -216,13 +216,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Paver Blocks — 06 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया पेवर ब्लॉक्स — 06। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Square & Rectangular Paver Blocks for outdoor paving and landscape work. Ask on WhatsApp for available colours, sizes and the latest price.",
+    "descriptionHi": "स्क्वायर व रेक्टेंग्युलर पेवर ब्लॉक्स बाहरी पेविंग और लैंडस्केप कार्य के लिए। उपलब्ध रंगों, साइज़ और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "paver-design-07",
-    "name": "Paver Blocks — 07",
-    "nameHi": "पेवर ब्लॉक्स — 07",
+    "name": "Cosmic Paver Block",
+    "nameHi": "कॉस्मिक पेवर ब्लॉक",
     "category": "Paver Blocks",
     "sourcePages": [
       23
@@ -233,13 +233,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Paver Blocks — 07 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया पेवर ब्लॉक्स — 07। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Cosmic Paver Block for outdoor paving and landscape work. Ask on WhatsApp for available colours, sizes and the latest price.",
+    "descriptionHi": "कॉस्मिक पेवर ब्लॉक बाहरी पेविंग और लैंडस्केप कार्य के लिए। उपलब्ध रंगों, साइज़ और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "cladding-bricks",
-    "name": "Cladding Bricks — 01",
-    "nameHi": "क्लैडिंग ब्रिक्स — 01",
+    "name": "Wirecut Clay Cladding Brick",
+    "nameHi": "वायरकट क्ले क्लैडिंग ब्रिक",
     "category": "Cladding Bricks",
     "sourcePages": [
       24
@@ -250,13 +250,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Cladding Bricks — 01 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया क्लैडिंग ब्रिक्स — 01। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Wirecut Clay Cladding Brick with the surface texture shown in the product photograph. Ask on WhatsApp for availability and the latest price.",
+    "descriptionHi": "उत्पाद की फोटो में दिखाई देने वाली सतह वाली वायरकट क्ले क्लैडिंग ब्रिक। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "cladding-design-02",
-    "name": "Cladding Bricks — 02",
-    "nameHi": "क्लैडिंग ब्रिक्स — 02",
+    "name": "Rockface Clay Cladding Brick",
+    "nameHi": "रॉकफेस क्ले क्लैडिंग ब्रिक",
     "category": "Cladding Bricks",
     "sourcePages": [
       25
@@ -267,13 +267,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Cladding Bricks — 02 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया क्लैडिंग ब्रिक्स — 02। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Rockface Clay Cladding Brick with the surface texture shown in the product photograph. Ask on WhatsApp for availability and the latest price.",
+    "descriptionHi": "उत्पाद की फोटो में दिखाई देने वाली सतह वाली रॉकफेस क्ले क्लैडिंग ब्रिक। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "cladding-design-03",
-    "name": "Cladding Bricks — 03",
-    "nameHi": "क्लैडिंग ब्रिक्स — 03",
+    "name": "Rustic Textured Clay Cladding Brick",
+    "nameHi": "रस्टिक टेक्स्चर्ड क्ले क्लैडिंग ब्रिक",
     "category": "Cladding Bricks",
     "sourcePages": [
       26
@@ -284,13 +284,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Cladding Bricks — 03 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया क्लैडिंग ब्रिक्स — 03। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Rustic Textured Clay Cladding Brick with the surface texture shown in the product photograph. Ask on WhatsApp for availability and the latest price.",
+    "descriptionHi": "उत्पाद की फोटो में दिखाई देने वाली सतह वाली रस्टिक टेक्स्चर्ड क्ले क्लैडिंग ब्रिक। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "cladding-design-04",
-    "name": "Cladding Bricks — 04",
-    "nameHi": "क्लैडिंग ब्रिक्स — 04",
+    "name": "Wood-Texture Clay Cladding Brick",
+    "nameHi": "वुड टेक्स्चर क्ले क्लैडिंग ब्रिक",
     "category": "Cladding Bricks",
     "sourcePages": [
       27
@@ -301,13 +301,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Cladding Bricks — 04 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया क्लैडिंग ब्रिक्स — 04। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Wood-Texture Clay Cladding Brick with the surface texture shown in the product photograph. Ask on WhatsApp for availability and the latest price.",
+    "descriptionHi": "उत्पाद की फोटो में दिखाई देने वाली सतह वाली वुड टेक्स्चर क्ले क्लैडिंग ब्रिक। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "cladding-design-05",
-    "name": "Cladding Bricks — 05",
-    "nameHi": "क्लैडिंग ब्रिक्स — 05",
+    "name": "Plain Clay Cladding Tile",
+    "nameHi": "प्लेन क्ले क्लैडिंग टाइल",
     "category": "Cladding Bricks",
     "sourcePages": [
       28
@@ -318,13 +318,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Cladding Bricks — 05 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया क्लैडिंग ब्रिक्स — 05। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Plain Clay Cladding Tile with the surface texture shown in the product photograph. Ask on WhatsApp for availability and the latest price.",
+    "descriptionHi": "उत्पाद की फोटो में दिखाई देने वाली सतह वाली प्लेन क्ले क्लैडिंग टाइल। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "jali-camp",
-    "name": "Camp Terracotta Jali",
-    "nameHi": "कैम्प टेराकोटा जाली",
+    "name": "Triangle Terracotta Jali",
+    "nameHi": "त्रिकोणीय टेराकोटा जाली",
     "category": "Terracotta Products",
     "sourcePages": [
       29
@@ -358,13 +358,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
         "value": "2.25"
       }
     ],
-    "description": "Camp Terracotta Jali shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया कैम्प टेराकोटा जाली। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Triangle Terracotta Jali for decorative facades, partitions and ventilation screens. Ask on WhatsApp for availability and the latest price.",
+    "descriptionHi": "सजावटी फसाड, पार्टीशन और वेंटिलेशन स्क्रीन के लिए त्रिकोणीय टेराकोटा जाली। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "jali-four-petal",
-    "name": "Four Petal Terracotta Jali",
-    "nameHi": "फोर पेटल टेराकोटा जाली",
+    "name": "Sunflower Terracotta Jali",
+    "nameHi": "सूरजमुखी टेराकोटा जाली",
     "category": "Terracotta Products",
     "sourcePages": [
       30
@@ -398,13 +398,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
         "value": "2.25"
       }
     ],
-    "description": "Four Petal Terracotta Jali shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया फोर पेटल टेराकोटा जाली। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Sunflower Terracotta Jali for decorative facades, partitions and ventilation screens. Ask on WhatsApp for availability and the latest price.",
+    "descriptionHi": "सजावटी फसाड, पार्टीशन और वेंटिलेशन स्क्रीन के लिए सूरजमुखी टेराकोटा जाली। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "jali-amber",
-    "name": "Amber Terracotta Jali",
-    "nameHi": "एम्बर टेराकोटा जाली",
+    "name": "Starflower Terracotta Jali",
+    "nameHi": "स्टारफ्लावर टेराकोटा जाली",
     "category": "Terracotta Products",
     "sourcePages": [
       31
@@ -438,13 +438,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
         "value": "2.25"
       }
     ],
-    "description": "Amber Terracotta Jali shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया एम्बर टेराकोटा जाली। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Starflower Terracotta Jali for decorative facades, partitions and ventilation screens. Ask on WhatsApp for availability and the latest price.",
+    "descriptionHi": "सजावटी फसाड, पार्टीशन और वेंटिलेशन स्क्रीन के लिए स्टारफ्लावर टेराकोटा जाली। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "jali-opel",
-    "name": "Opel Terracotta Jali",
-    "nameHi": "ओपेल टेराकोटा जाली",
+    "name": "Circle Petal Terracotta Jali",
+    "nameHi": "सर्कल पेटल टेराकोटा जाली",
     "category": "Terracotta Products",
     "sourcePages": [
       32
@@ -478,13 +478,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
         "value": "2.25"
       }
     ],
-    "description": "Opel Terracotta Jali shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया ओपेल टेराकोटा जाली। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Circle Petal Terracotta Jali for decorative facades, partitions and ventilation screens. Ask on WhatsApp for availability and the latest price.",
+    "descriptionHi": "सजावटी फसाड, पार्टीशन और वेंटिलेशन स्क्रीन के लिए सर्कल पेटल टेराकोटा जाली। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "jali-zebra",
-    "name": "Zibra Terracotta Jali",
-    "nameHi": "ज़िब्रा टेराकोटा जाली",
+    "name": "Diagonal Stripe Terracotta Jali",
+    "nameHi": "तिरछी पट्टी टेराकोटा जाली",
     "category": "Terracotta Products",
     "sourcePages": [
       33
@@ -518,13 +518,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
         "value": "2.25"
       }
     ],
-    "description": "Zibra Terracotta Jali shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया ज़िब्रा टेराकोटा जाली। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Diagonal Stripe Terracotta Jali for decorative facades, partitions and ventilation screens. Ask on WhatsApp for availability and the latest price.",
+    "descriptionHi": "सजावटी फसाड, पार्टीशन और वेंटिलेशन स्क्रीन के लिए तिरछी पट्टी टेराकोटा जाली। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "jali-square",
-    "name": "Square Terracotta Jali",
-    "nameHi": "स्क्वायर टेराकोटा जाली",
+    "name": "Square Grid Terracotta Jali",
+    "nameHi": "स्क्वायर ग्रिड टेराकोटा जाली",
     "category": "Terracotta Products",
     "sourcePages": [
       34
@@ -558,13 +558,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
         "value": "2.25"
       }
     ],
-    "description": "Square Terracotta Jali shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया स्क्वायर टेराकोटा जाली। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Square Grid Terracotta Jali for decorative facades, partitions and ventilation screens. Ask on WhatsApp for availability and the latest price.",
+    "descriptionHi": "सजावटी फसाड, पार्टीशन और वेंटिलेशन स्क्रीन के लिए स्क्वायर ग्रिड टेराकोटा जाली। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "jali-pearl",
-    "name": "Pearl Terracotta Jali",
-    "nameHi": "पर्ल टेराकोटा जाली",
+    "name": "Geometric Maze Terracotta Jali",
+    "nameHi": "ज्यामितीय भूलभुलैया टेराकोटा जाली",
     "category": "Terracotta Products",
     "sourcePages": [
       35
@@ -598,13 +598,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
         "value": "2.25"
       }
     ],
-    "description": "Pearl Terracotta Jali shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया पर्ल टेराकोटा जाली। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Geometric Maze Terracotta Jali for decorative facades, partitions and ventilation screens. Ask on WhatsApp for availability and the latest price.",
+    "descriptionHi": "सजावटी फसाड, पार्टीशन और वेंटिलेशन स्क्रीन के लिए ज्यामितीय भूलभुलैया टेराकोटा जाली। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "jali-lotus",
-    "name": "Lotus Terracotta Jali",
-    "nameHi": "लोटस टेराकोटा जाली",
+    "name": "Crescent Arch Terracotta Jali",
+    "nameHi": "क्रिसेंट आर्च टेराकोटा जाली",
     "category": "Terracotta Products",
     "sourcePages": [
       36
@@ -638,13 +638,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
         "value": "2.25"
       }
     ],
-    "description": "Lotus Terracotta Jali shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया लोटस टेराकोटा जाली। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Crescent Arch Terracotta Jali for decorative facades, partitions and ventilation screens. Ask on WhatsApp for availability and the latest price.",
+    "descriptionHi": "सजावटी फसाड, पार्टीशन और वेंटिलेशन स्क्रीन के लिए क्रिसेंट आर्च टेराकोटा जाली। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "jali-w",
-    "name": "W Terracotta Jali",
-    "nameHi": "डब्ल्यू टेराकोटा जाली",
+    "name": "Vertical Triangle Terracotta Jali",
+    "nameHi": "वर्टिकल ट्रायंगल टेराकोटा जाली",
     "category": "Terracotta Products",
     "sourcePages": [
       37
@@ -678,13 +678,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
         "value": "1.5"
       }
     ],
-    "description": "W Terracotta Jali shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया डब्ल्यू टेराकोटा जाली। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Vertical Triangle Terracotta Jali for decorative facades, partitions and ventilation screens. Ask on WhatsApp for availability and the latest price.",
+    "descriptionHi": "सजावटी फसाड, पार्टीशन और वेंटिलेशन स्क्रीन के लिए वर्टिकल ट्रायंगल टेराकोटा जाली। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "roofing-tiles",
-    "name": "Kavelu Roofing Tile — 01",
-    "nameHi": "कवेलू रूफिंग टाइल — 01",
+    "name": "Double-Groove Mangalore Tile",
+    "nameHi": "डबल-ग्रूव मंगलोर टाइल",
     "category": "Roofing Tiles",
     "sourcePages": [
       1
@@ -695,13 +695,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Kavelu Roofing Tile — 01 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया कवेलू रूफिंग टाइल — 01। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Double-Groove Mangalore Tile with the profile shown in the product photograph. Ask on WhatsApp for available sizes and the latest price.",
+    "descriptionHi": "उत्पाद की फोटो में दिखाई देने वाली प्रोफ़ाइल वाली डबल-ग्रूव मंगलोर टाइल। उपलब्ध साइज़ और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "kavelu-design-02",
-    "name": "Kavelu Roofing Tile — 02",
-    "nameHi": "कवेलू रूफिंग टाइल — 02",
+    "name": "Double-Channel Kavelu Tile",
+    "nameHi": "डबल-चैनल कवेलू टाइल",
     "category": "Roofing Tiles",
     "sourcePages": [
       2
@@ -712,13 +712,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Kavelu Roofing Tile — 02 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया कवेलू रूफिंग टाइल — 02। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Double-Channel Kavelu Tile with the profile shown in the product photograph. Ask on WhatsApp for available sizes and the latest price.",
+    "descriptionHi": "उत्पाद की फोटो में दिखाई देने वाली प्रोफ़ाइल वाली डबल-चैनल कवेलू टाइल। उपलब्ध साइज़ और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "kavelu-design-03",
-    "name": "Kavelu Roofing Tile — 03",
-    "nameHi": "कवेलू रूफिंग टाइल — 03",
+    "name": "Six-Bamboo Clay Roofing Tile",
+    "nameHi": "सिक्स-बैम्बू क्ले रूफिंग टाइल",
     "category": "Roofing Tiles",
     "sourcePages": [
       3
@@ -729,13 +729,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Kavelu Roofing Tile — 03 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया कवेलू रूफिंग टाइल — 03। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Six-Bamboo Clay Roofing Tile with the profile shown in the product photograph. Ask on WhatsApp for available sizes and the latest price.",
+    "descriptionHi": "उत्पाद की फोटो में दिखाई देने वाली प्रोफ़ाइल वाली सिक्स-बैम्बू क्ले रूफिंग टाइल। उपलब्ध साइज़ और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "kavelu-design-04",
-    "name": "Kavelu Roofing Tile — 04",
-    "nameHi": "कवेलू रूफिंग टाइल — 04",
+    "name": "Round Ridge Clay Tile",
+    "nameHi": "राउंड रिज क्ले टाइल",
     "category": "Roofing Tiles",
     "sourcePages": [
       4
@@ -746,13 +746,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Kavelu Roofing Tile — 04 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया कवेलू रूफिंग टाइल — 04। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Round Ridge Clay Tile with the profile shown in the product photograph. Ask on WhatsApp for available sizes and the latest price.",
+    "descriptionHi": "उत्पाद की फोटो में दिखाई देने वाली प्रोफ़ाइल वाली राउंड रिज क्ले टाइल। उपलब्ध साइज़ और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "kavelu-design-05",
-    "name": "Kavelu Roofing Tile — 05",
-    "nameHi": "कवेलू रूफिंग टाइल — 05",
+    "name": "Mission Barrel Clay Roofing Tile",
+    "nameHi": "मिशन बैरल क्ले रूफिंग टाइल",
     "category": "Roofing Tiles",
     "sourcePages": [
       5
@@ -763,13 +763,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Kavelu Roofing Tile — 05 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया कवेलू रूफिंग टाइल — 05। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Mission Barrel Clay Roofing Tile with the profile shown in the product photograph. Ask on WhatsApp for available sizes and the latest price.",
+    "descriptionHi": "उत्पाद की फोटो में दिखाई देने वाली प्रोफ़ाइल वाली मिशन बैरल क्ले रूफिंग टाइल। उपलब्ध साइज़ और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "kavelu-design-06",
-    "name": "Kavelu Roofing Tile — 06",
-    "nameHi": "कवेलू रूफिंग टाइल — 06",
+    "name": "Double-Bamboo Clay Roofing Tile",
+    "nameHi": "डबल-बैम्बू क्ले रूफिंग टाइल",
     "category": "Roofing Tiles",
     "sourcePages": [
       6
@@ -780,13 +780,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Kavelu Roofing Tile — 06 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया कवेलू रूफिंग टाइल — 06। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Double-Bamboo Clay Roofing Tile with the profile shown in the product photograph. Ask on WhatsApp for available sizes and the latest price.",
+    "descriptionHi": "उत्पाद की फोटो में दिखाई देने वाली प्रोफ़ाइल वाली डबल-बैम्बू क्ले रूफिंग टाइल। उपलब्ध साइज़ और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "kavelu-design-07",
-    "name": "Kavelu Roofing Tile — 07",
-    "nameHi": "कवेलू रूफिंग टाइल — 07",
+    "name": "Four-Bamboo Clay Roofing Tile",
+    "nameHi": "फोर-बैम्बू क्ले रूफिंग टाइल",
     "category": "Roofing Tiles",
     "sourcePages": [
       7
@@ -797,13 +797,13 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Kavelu Roofing Tile — 07 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया कवेलू रूफिंग टाइल — 07। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "Four-Bamboo Clay Roofing Tile with the profile shown in the product photograph. Ask on WhatsApp for available sizes and the latest price.",
+    "descriptionHi": "उत्पाद की फोटो में दिखाई देने वाली प्रोफ़ाइल वाली फोर-बैम्बू क्ले रूफिंग टाइल। उपलब्ध साइज़ और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "kavelu-design-08",
-    "name": "Kavelu Roofing Tile — 08",
-    "nameHi": "कवेलू रूफिंग टाइल — 08",
+    "name": "M-Channel Clay Roofing Tile",
+    "nameHi": "एम-चैनल क्ले रूफिंग टाइल",
     "category": "Roofing Tiles",
     "sourcePages": [
       8
@@ -814,8 +814,8 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "sizes": [],
     "variants": [],
     "specifications": [],
-    "description": "Kavelu Roofing Tile — 08 shown in the supplied catalogue. Enquire for current availability and further details.",
-    "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया कवेलू रूफिंग टाइल — 08। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+    "description": "M-Channel Clay Roofing Tile with the profile shown in the product photograph. Ask on WhatsApp for available sizes and the latest price.",
+    "descriptionHi": "उत्पाद की फोटो में दिखाई देने वाली प्रोफ़ाइल वाली एम-चैनल क्ले रूफिंग टाइल। उपलब्ध साइज़ और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
     "slug": "fly-ash-bricks",

@@ -22,6 +22,12 @@
 - [x] Editor interaction tests cover creation and explicit approval/publication; live signed-in save remains unverified without an admin session.
 - [x] Add the one genuine review supplied in the Google screenshot (Krishna Choudhary, 5 stars); confirm it displays on homepage and /reviews without a verified badge.
 
+## Final catalogue and homepage polish
+- [ ] Replace numbered paver/cladding labels and unclear jali names with accurate shape-based product names; preserve catalogue specifications and original studio photos.
+- [ ] Improve homepage/category cover presentation separately from the raw in-studio photographs.
+- [ ] Restore and verify the approved customer review on the homepage and Reviews page.
+- [ ] Verify the renamed catalogue, covers, reviews, WhatsApp flow, mobile navigation, tests and final build.
+
 ## Uploaded catalogue correction
 - [x] Crop original photographs from all 37 PDF pages; no generated replacements. Fixed clipped Square/Lotus crops after visual inspection.
 - [x] Keep only PDF-listed catalogue products public, retaining removed records as admin drafts; 35 published products in seven families confirmed.
