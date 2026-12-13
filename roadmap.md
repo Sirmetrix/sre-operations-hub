@@ -33,3 +33,9 @@
 - [x] Keep only PDF-listed catalogue products public, retaining removed records as admin drafts; 35 published products in seven families confirmed.
 - [x] Show category tiles first; tapping Paver, Cover, Cladding or Terracotta opens its designs within /products.
 - [x] Verify category navigation, product images, PDF specifications and tests on desktop/mobile; all 48 tests passed and build OK. Netlify redeployment remains the owner's action.
+
+## Ten main product families
+- [ ] Show all ten requested families on homepage, navigation and Product Studio.
+- [ ] Generate ten local AI cover photos, preserving original design galleries.
+- [ ] Update connected database categories and existing product assignments for admin/public consistency.
+- [ ] Test family counts, original photos and desktop/mobile category navigation.
