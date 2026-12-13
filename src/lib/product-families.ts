@@ -1,0 +1,26 @@
+/** Stable search names keep existing category bookmarks compatible. */
+export const PRODUCT_FAMILIES = [
+  { name: 'AAC Blocks', label: 'AAC Blocks', nameHi: 'एएसी ब्लॉक्स', slug: 'aac-blocks' },
+  { name: 'Terracotta Products', label: 'Terracotta Jali', nameHi: 'टेराकोटा जाली', slug: 'terracotta-products' },
+  { name: 'Cladding Bricks', label: 'Cladding Bricks', nameHi: 'क्लैडिंग ब्रिक्स', slug: 'cladding-bricks' },
+  { name: 'Paver Blocks', label: 'Paver Blocks', nameHi: 'पेवर ब्लॉक्स', slug: 'paver-blocks' },
+  { name: 'Red Bricks', label: 'Red Bricks', nameHi: 'लाल ईंटें', slug: 'red-bricks' },
+  { name: 'Fly Ash Bricks', label: 'Fly Ash Bricks', nameHi: 'फ्लाई ऐश ब्रिक्स', slug: 'fly-ash-bricks' },
+  { name: 'Cover Blocks', label: 'Cover Blocks', nameHi: 'कवर ब्लॉक्स', slug: 'cover-blocks' },
+  { name: 'Roofing Tiles', label: 'Roofing Tiles (Kavelu)', nameHi: 'रूफिंग टाइल्स (कवेलू)', slug: 'roofing-tiles' },
+  { name: 'Aggregates', label: 'Aggregates', nameHi: 'एग्रीगेट्स', slug: 'aggregates' },
+  { name: 'Construction Adhesives', label: 'Construction Adhesives', nameHi: 'निर्माण एडहेसिव', slug: 'construction-adhesives' },
+] as const;
+
+export function familyLabel(name: string) {
+  return PRODUCT_FAMILIES.find(family => family.name === name)?.label ?? name;
+}
+
+export function familyCover(name: string) {
+  const family = PRODUCT_FAMILIES.find(item => item.name === name);
+  return family ? `/images/products/category-covers/${family.slug}.jpg` : undefined;
+}
+
+export function normalizeFamily(name: string) {
+  return PRODUCT_FAMILIES.find(family => family.label === name || family.slug === name)?.name ?? name;
+}
