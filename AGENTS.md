@@ -44,3 +44,6 @@ use the editor.
 - Keep the bundled PDF catalogue manifest as the source reference for original crops and transcribed specifications, while public/admin catalogue reads remain database-backed; this preserves editable records and Netlify-portable photographs.
 - Show category tiles before individual designs in the unified Product Studio and use category search parameters for navigation; this keeps all product families in one catalogue.
 - Keep product-family cover images separate from catalogue galleries so homepage presentation changes never replace original studio photographs.
+
+- Use the shared database-backed product-family tiles on homepage and Product Studio; category records own covers and ordering so admin edits apply consistently.
+- Keep family display labels separate from stable search names; legacy category bookmarks must continue opening the same original designs.

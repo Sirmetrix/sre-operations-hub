@@ -4,9 +4,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, MapPin } from "lucide-react";
 import { useRef } from "react";
 import { heroFacade as hero, claddingBricks as cladding } from "@/lib/images";
-import { PDF_CATEGORIES } from "@/lib/pdf-catalogue";
+import { ProductFamilyCards } from "@/components/site/ProductFamilyCards";
 import { SITE, localBusinessJsonLd } from "@/lib/site";
-import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal, ImageReveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import {
@@ -21,7 +20,7 @@ import { Gallery } from "@/components/site/Gallery";
 import { Faq, FAQS } from "@/components/site/Faq";
 import { FinalCta } from "@/components/site/FinalCta";
 import { useLanguage } from "@/lib/i18n";
-import { useContent, useSiteProducts, useSiteData } from "@/lib/site-data";
+import { useContent } from "@/lib/site-data";
 import { ProjectPortfolio } from "@/components/site/ProjectPortfolio";
 
 export const Route = createFileRoute("/")({
@@ -178,8 +177,6 @@ function Hero() {
 
 function Index() {
   const { t } = useLanguage();
-  const products = useSiteProducts();
-  const data = useSiteData();
   const about = useContent("about_description", t.home.aboutDescription);
   const aboutTitle = useContent("about_heading", t.home.aboutTitle);
 
@@ -264,17 +261,7 @@ function Index() {
             </Link>
           </div>
 
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {products.filter(p => data?.products.find(r => r.slug === p.slug)?.is_featured).slice(0, 10).map((product, i) => (
-              <Reveal
-                key={product.slug}
-                delay={(i % 4) * 0.06}
-                className={i === 0 || i === 1 ? "lg:col-span-2" : ""}
-              >
-                <ProductCard product={product} index={i} {...(PDF_CATEGORIES.find(category => category.name === product.category)?.cover ? { coverImage: PDF_CATEGORIES.find(category => category.name === product.category)?.cover ?? '' } : {})} />
-              </Reveal>
-            ))}
-          </div>
+          <div className="mt-14"><ProductFamilyCards /></div>
 
           <div className="mt-14">
             <QuickActions />

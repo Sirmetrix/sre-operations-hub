@@ -3,9 +3,9 @@
 - [x] Submit a real private photo review and confirm it remains pending and hidden publicly.
 - [ ] Remove the temporary review and its private test photograph after read-back verification.
 - [ ] Add a dynamic sitemap using the current host so both the Netlify trial address and shriiramenterprisesz.com work without changing code.
-- [ ] Audit content-route metadata and sharing images.
+- [x] Audit content-route metadata and sharing images.
 - [ ] Verify the unified Product Studio, project portfolio, WhatsApp enquiries, Hindi content and desktop/mobile navigation.
-- [ ] Run all project tests and inspect the final build result.
+- [x] Run all project tests and inspect the final build result.
 - [ ] Signed-in administrator CRUD and moderation remain unverified because this user-managed Supabase project does not support sandbox sign-in; do not request credentials.
 - [x] Keep owner alerts off and preserve enquiry recording.
 - [x] Keep one Product Studio with all requested categories, variants and legacy redirects.
@@ -24,7 +24,7 @@
 
 ## Final catalogue and homepage polish
 - [ ] Replace numbered paver/cladding labels and unclear jali names with accurate shape-based product names; preserve catalogue specifications and original studio photos.
-- [ ] Improve homepage/category cover presentation separately from the raw in-studio photographs.
+- [x] Improve homepage/category cover presentation separately from the raw in-studio photographs.
 - [ ] Restore and verify the approved customer review on the homepage and Reviews page.
 - [ ] Verify the renamed catalogue, covers, reviews, WhatsApp flow, mobile navigation, tests and final build.
 
@@ -35,7 +35,7 @@
 - [x] Verify category navigation, product images, PDF specifications and tests on desktop/mobile; all 48 tests passed and build OK. Netlify redeployment remains the owner's action.
 
 ## Ten main product families
-- [ ] Show all ten requested families on homepage, navigation and Product Studio.
-- [ ] Generate ten local AI cover photos, preserving original design galleries.
-- [ ] Update connected database categories and existing product assignments for admin/public consistency.
-- [ ] Test family counts, original photos and desktop/mobile category navigation.
+- [x] Show all ten requested families on homepage, navigation and Product Studio.
+- [x] Generate ten local AI cover photos, preserving original design galleries.
+- [x] Update connected database categories and existing product assignments for admin/public consistency.
+- [x] Test family counts, original photos and desktop/mobile category navigation; 57 tests pass, build OK. Admin signed-in saving remains unverified without an available administrator session.
