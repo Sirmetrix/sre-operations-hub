@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { tableName, validateRecord, reviewSubmission } from './schemas';
 import type { Database } from '@/integrations/supabase/types';
-import { matchesImageType, pendingReviewState, reviewPhotosSchema } from './review-photos';
+import { assertReviewPhotoTotal, matchesImageType, pendingReviewState, reviewPhotosSchema } from './review-photos';
 
 export const readPublic = createServerFn({method:'GET'}).handler(async () => {
  const url = 'https://jtreixtzgpteaiihoulm.supabase.co';
@@ -41,6 +41,42 @@ export const adminSave = createServerFn({method:'POST'}).middleware([requireSupa
 export const adminDelete = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>z.object({table:tableName,id:z.string().uuid()}).parse(v)).handler(async({context,data})=>{
  const {assertAdminAccess}=await import('./access.server');await assertAdminAccess(context.supabase);
  const {error}=await context.supabase.from(data.table).delete().eq('id',data.id);if(error)throw new Error(error.message);return {ok:true};
+});
+export const adminSaveReview = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((value:unknown)=>{
+ if(!(value instanceof FormData))throw new Error('Invalid review submission');
+ for(const key of value.keys())if(!['record','photos'].includes(key))throw new Error('Unsupported review field');
+ const raw=value.get('record');if(typeof raw!=='string')throw new Error('Missing review');
+ let input:unknown;try{input=JSON.parse(raw);}catch{throw new Error('Invalid review');}
+ const record=validateRecord('reviews',input);
+ const photos=value.getAll('photos');
+ if(photos.some(photo=>!(photo instanceof File)))throw new Error('Invalid photograph');
+ const files=photos.filter((photo):photo is File=>photo instanceof File);
+ reviewPhotosSchema.parse(files.map(file=>({type:file.type,size:file.size})));
+ assertReviewPhotoTotal(record.photo_paths.length,files.length);
+ return {record,files};
+}).handler(async({context,data})=>{
+ const {assertAdminAccess}=await import('./access.server');await assertAdminAccess(context.supabase);
+ const buffers=await Promise.all(data.files.map(async file=>{const bytes=new Uint8Array(await file.arrayBuffer());if(!matchesImageType(bytes,file.type))throw new Error('Photograph contents do not match the image type');return bytes;}));
+ const isNew=!data.record.id;
+ const {data:saved,error}=await context.supabase.from('reviews').upsert(data.record).select('id').single();
+ if(error)throw new Error(error.message);
+ const reviewId=saved?.id;if(!reviewId)throw new Error('Unable to save review');
+ const paths:string[]=[];
+ try{
+  for(const [index,file] of data.files.entries()){
+   const bytes=buffers[index];if(!bytes)throw new Error('Missing photograph');
+   const extension=file.type==='image/jpeg'?'jpg':file.type==='image/png'?'png':'webp';
+   const path=`reviews/${reviewId}/${crypto.randomUUID()}.${extension}`;
+   const result=await context.supabase.storage.from('review-photos').upload(path,bytes,{contentType:file.type,upsert:false});
+   if(result.error)throw new Error(result.error.message);paths.push(path);
+  }
+  if(paths.length){const {error:updateError}=await context.supabase.from('reviews').update({photo_paths:[...data.record.photo_paths,...paths]}).eq('id',reviewId);if(updateError)throw new Error(updateError.message);}
+  return {ok:true,id:reviewId};
+ }catch(error){
+  if(paths.length)await context.supabase.storage.from('review-photos').remove(paths);
+  if(isNew)await context.supabase.from('reviews').delete().eq('id',reviewId);
+  throw error;
+ }
 });
 export const submitReview = createServerFn({method:'POST'}).inputValidator((v:unknown)=>reviewSubmission.parse(v)).handler(async({data})=>{
  const {supabaseAdmin}=await import('@/integrations/supabase/client.server');

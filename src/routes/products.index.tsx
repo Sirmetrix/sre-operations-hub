@@ -62,7 +62,7 @@ function Products() {
           </div>
           {cat !== "All" && <div className="mt-8 flex flex-wrap items-center gap-4"><Button variant="ghost" onClick={() => navigate({search: {}, replace: true})}><ArrowLeft className="size-4" />{language === 'hi' ? 'सभी श्रेणियाँ' : 'All categories'}</Button><h2 className="text-2xl font-bold">{categoryLabel(cat)}</h2></div>}
           <div className="mt-10">
-            {showGroups ? <ProductFamilyCards /> : <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{list.map(p => <ProductCard key={p.slug} product={p} index={products.indexOf(p)} />)}</div>}
+            {showGroups ? <ProductFamilyCards eager /> : <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{list.map(p => <ProductCard key={p.slug} product={p} index={products.indexOf(p)} />)}</div>}
           </div>
           {!showGroups && list.length === 0 && <p className="py-16 text-center text-muted-foreground">No products match your search. Try another word or ask us on WhatsApp.</p>}
           <div className="mt-16"><QuickActions /></div>
