@@ -1,5 +1,6 @@
 import {describe,it,expect} from 'vitest';
 import {reviewSubmission,validateRecord} from '@/lib/admin/schemas';
+import {assertReviewPhotoTotal} from '@/lib/admin/review-photos';
 describe('Review and content safeguards',()=>{
  it('public reviews reject caller-supplied approval and verified flags',()=>{expect(reviewSubmission.safeParse({reviewer_name:'Customer',rating:5,review_en:'Actual experience',product_name:'AAC Blocks',is_verified:true,moderation_status:'approved'}).success).toBe(false);});
  it('review ratings allow only integers from one to five',()=>{const base={reviewer_name:'Customer',review_en:'Actual experience',product_name:'AAC Blocks'};for(const rating of [0,6,2.5])expect(reviewSubmission.safeParse({...base,rating}).success).toBe(false);for(const rating of [1,5])expect(reviewSubmission.safeParse({...base,rating}).success).toBe(true);});
