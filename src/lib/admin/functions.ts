@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { tableName, validateRecord, reviewSubmission } from './schemas';
 import type { Database } from '@/integrations/supabase/types';
-import { matchesImageType, pendingReviewState, reviewPhotosSchema } from './review-photos';
+import { assertReviewPhotoTotal, matchesImageType, pendingReviewState, reviewPhotosSchema } from './review-photos';
 
 export const readPublic = createServerFn({method:'GET'}).handler(async () => {
  const url = 'https://jtreixtzgpteaiihoulm.supabase.co';

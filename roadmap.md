@@ -1,4 +1,12 @@
 # SRE website completion
+
+## Current request
+- [ ] Reduce local Netlify image weight, cache repeat visits and make Product Studio category photos load immediately.
+- [ ] Verify product/category/project add, edit, delete and photo controls; add admin customer-review photo uploads.
+- [ ] Run focused admin/photo tests, all project tests, build and desktop/mobile browser checks.
+- [ ] Live signed-in admin verification waits for an available administrator session; do not request or change credentials.
+- [ ] Netlify redeployment remains the owner's action after the updated project is synced.
+
 - [x] Refresh and verify the currently connected external Supabase configuration; preserve its account and credentials.
 - [x] Submit a real private photo review and confirm it remains pending and hidden publicly.
 - [ ] Remove the temporary review and its private test photograph after read-back verification.

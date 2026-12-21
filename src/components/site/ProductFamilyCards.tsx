@@ -4,7 +4,7 @@ import { useSiteData, useSiteProducts } from '@/lib/site-data';
 import { useLanguage } from '@/lib/i18n';
 import { familyCover, familyLabel } from '@/lib/product-families';
 
-export function ProductFamilyCards() {
+export function ProductFamilyCards({ eager = false }: { eager?: boolean }) {
   const data = useSiteData();
   const products = useSiteProducts();
   const { language } = useLanguage();
