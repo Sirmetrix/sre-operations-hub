@@ -4,6 +4,7 @@ import { AdminWorkspace } from '@/components/site/AdminWorkspace';
 
 const mocks = vi.hoisted(() => ({
   save: vi.fn(async (_input: unknown) => ({ ok: true })),
+  saveReview: vi.fn(async (_input: unknown) => ({ ok: true, id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' })),
   invalidate: vi.fn(async () => {}),
   data: { products: [], categories: [], projects: [], reviews: [] as Record<string, unknown>[], enquiries: [], site_content: [], media_library: [], activity: [] },
 }));
