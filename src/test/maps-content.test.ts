@@ -73,7 +73,7 @@ describe('seeded completed projects', () => {
     expect(adminProjectRows([], deleted)).toHaveLength(SEED_PROJECTS.length - 1);
 
     const edited = content(PROJECT_OVERRIDE_PREFIX, 'cobble-stone-driveway', { title_en: 'New Title' });
-    expect(mergedSeedProjectRows(edited)[0]?.['title_en']).toBe('New Title');
+    expect(mergedSeedProjectRows(edited).find(r => r.slug === 'cobble-stone-driveway')?.['title_en']).toBe('New Title');
 
     const db = [
       { id: 'p1', slug: 'admin-added', title_en: 'Admin Added', sort_order: 50, is_published: true },
