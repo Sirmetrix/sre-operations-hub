@@ -31,7 +31,7 @@ export function ReviewList() {
               ? <span className="border border-primary/40 bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">Google review</span>
               : <span className="border border-border px-2 py-0.5 text-xs font-semibold text-muted-foreground">{hi ? 'वेबसाइट समीक्षा' : 'Website review'}</span>}
           </div>
-          <blockquote className="mt-4 flex-1 text-lg leading-relaxed">“{review.text}”</blockquote>
+          <blockquote className="mt-4 flex-1 text-lg leading-relaxed">{review.text ? <>“{review.text}”</> : <span className="text-muted-foreground">{hi ? 'Google par 5-star rating di' : 'Gave a 5-star rating on Google'}</span>}</blockquote>
           {review.photoUrls.length > 0 && <div className="mt-4 grid grid-cols-3 gap-2">{review.photoUrls.map((url, index) => <a key={url} href={url} target="_blank" rel="noopener noreferrer" aria-label={`Open installation photograph ${index + 1}`}><img src={url} alt={`Installation photograph ${index + 1} by ${review.author}`} loading="lazy" className="aspect-square w-full bg-muted object-contain" /></a>)}</div>}
           <figcaption className="mt-6 flex items-center gap-3 border-t border-border pt-5 font-semibold">
             {review.authorPhotoUrl && <img src={review.authorPhotoUrl} alt="" loading="lazy" referrerPolicy="no-referrer" className="size-9 rounded-full object-cover" />}

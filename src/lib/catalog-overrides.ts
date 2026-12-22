@@ -79,7 +79,7 @@ export function isCatalogueCoverCategoryName(name: unknown): boolean {
 
 export function isInternalContentKey(key: unknown): boolean {
   const value = String(key ?? '');
-  return value.startsWith(OVERRIDE_KEY_PREFIX) || value.startsWith(COVER_KEY_PREFIX) || value === 'google_reviews_cache';
+  return value.startsWith(OVERRIDE_KEY_PREFIX) || value.startsWith(COVER_KEY_PREFIX) || value.startsWith('google_review_override:') || value.startsWith('project_override:') || value === 'google_reviews_cache';
 }
 
 function parseJsonObject(value: string | null | undefined): Row | null {
