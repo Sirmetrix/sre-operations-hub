@@ -3,7 +3,8 @@ export const SITE = {
   shortName: "Shrii Ram Enterprisesz",
   owner: "Rahul Chouhan",
   tagline: "Quality You Can Trust",
-  years: 12,
+  founded: 2024,
+  ownerExperienceYears: 12,
   sites: 180,
   phone: "+91 99935 18555",
   phoneRaw: "+919993518555",
@@ -39,6 +40,7 @@ export const localBusinessJsonLd = {
   name: SITE.name,
   slogan: SITE.tagline,
   founder: SITE.owner,
+  foundingDate: String(SITE.founded),
   telephone: [SITE.phoneRaw, SITE.altPhoneRaw],
   address: {
     "@type": "PostalAddress",

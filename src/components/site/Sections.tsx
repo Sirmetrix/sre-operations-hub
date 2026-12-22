@@ -36,7 +36,7 @@ export function Stats() {
   const { t } = useLanguage();
 
   const items = [
-    { n: <Counter to={SITE.years} suffix="+" />, l: t.shared.yearsExperience },
+    { n: <Counter to={SITE.ownerExperienceYears} suffix="+" />, l: t.shared.yearsExperience },
     { n: <Counter to={SITE.sites} suffix="+" />, l: t.shared.completedSites },
     { n: <Counter to={10} />, l: t.shared.productCategories },
     { n: "W+R", l: t.shared.wholesaleRetail },
@@ -70,7 +70,7 @@ export const FEATURES = [
   { icon: Boxes, t: "Wholesale & Retail Supply", d: "From a single home to large sites — we supply the quantity you need." },
   { icon: Hammer, t: "Expert Installation Services", d: "Skilled installation support so materials perform as intended." },
   { icon: Eye, t: "Live Product Display Yard", d: "See, touch and compare materials in person at Rau, Indore." },
-  { icon: Headset, t: "Experienced Business Support", d: "12+ years of guidance to help you choose the right material." },
+  { icon: Headset, t: "Experienced Business Support", d: "Guidance backed by our owner's 12+ years of industry experience, to help you choose the right material." },
 ];
 
 export function WhyChoose({ asH1 = false }: { asH1?: boolean }) {

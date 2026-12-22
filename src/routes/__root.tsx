@@ -103,7 +103,7 @@ export const Route = createRootRouteWithContext<{
       {
         name: "description",
         content:
-          "Premium construction materials in Rau, Indore: AAC blocks, terracotta jali, cladding bricks, paver blocks and more. 12+ years, 180+ sites.",
+          "Premium construction materials in Rau, Indore: AAC blocks, terracotta jali, cladding bricks, paver blocks and more. Founded in 2024; owner Rahul Chouhan brings 12+ years of industry experience. 180+ sites.",
       },
       { name: "author", content: "SHRII RAM ENTERPRISESZ" },
       {

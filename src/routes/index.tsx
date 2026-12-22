@@ -31,7 +31,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "AAC blocks, terracotta jali, cladding bricks, paver blocks, cover blocks, fly ash bricks and Kavelu in Rau, Indore. 12+ years, 180+ sites. Wholesale, retail & installation.",
+          "AAC blocks, terracotta jali, cladding bricks, paver blocks, cover blocks, fly ash bricks and Kavelu in Rau, Indore. Founded in 2024; owner brings 12+ years of industry experience. 180+ sites. Wholesale, retail & installation.",
       },
       { property: "og:title", content: "SHRII RAM ENTERPRISESZ — Quality You Can Trust" },
       {
@@ -200,7 +200,7 @@ function Index() {
               delay={0.3}
               className="absolute -bottom-8 right-0 bg-primary p-8 text-primary-foreground shadow-elegant lg:right-0"
             >
-              <p className="font-display text-5xl font-extrabold">12+</p>
+              <p className="font-display text-5xl font-extrabold">{SITE.ownerExperienceYears}+</p>
               <p className="mt-1 text-sm uppercase tracking-wider">
                 {t.home.yearsTrust}
               </p>
