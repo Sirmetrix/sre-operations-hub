@@ -1,4 +1,5 @@
 import { TERRACOTTA_JALI_COVER_UPDATE } from './catalog-updates';
+import { CLADDING_BRICKS_COVER } from './cladding-cover';
 import { PAVER_BLOCKS_COVER } from './paver-cover';
 
 /** Stable search names keep existing category bookmarks compatible. */
@@ -24,13 +25,17 @@ export function familyLabel(name: string) {
  * Netlify without a manual Admin database sync. Terracotta uses the real
  * new cover photograph (see src/lib/catalog-updates.ts); Paver Blocks uses
  * a studio product shot matching the other family covers, separate from
- * the catalogue design photographs (embedded in src/lib/paver-cover.ts). */
+ * the catalogue design photographs (embedded in src/lib/paver-cover.ts);
+ * Cladding Bricks uses Madhav's AI-enhanced facade photograph (embedded in
+ * src/lib/cladding-cover.ts). */
 export function familyCover(name: string) {
   // Real new terracotta jali cover photograph from the catalogue update.
   if (name === 'Terracotta Products') return TERRACOTTA_JALI_COVER_UPDATE.image;
   // Paver Blocks cover: studio shot like the other family covers, not a
   // catalogue design photograph from inside the category.
   if (name === 'Paver Blocks') return PAVER_BLOCKS_COVER;
+  // Cladding Bricks cover: Madhav's AI-enhanced brick-cladding facade photo.
+  if (name === 'Cladding Bricks') return CLADDING_BRICKS_COVER;
   const family = PRODUCT_FAMILIES.find(item => item.name === name);
   return family ? `/images/products/category-covers/${family.slug}${['cover-blocks', 'fly-ash-bricks'].includes(family.slug) ? '-photo' : ''}.jpg` : undefined;
 }

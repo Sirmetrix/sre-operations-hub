@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { PRODUCT_FAMILIES, familyCover, familyLabel, normalizeFamily } from '@/lib/product-families';
 import { PDF_CATALOGUE } from '@/lib/pdf-catalogue';
 import { TERRACOTTA_JALI_COVER_UPDATE } from '@/lib/catalog-updates';
+import { CLADDING_BRICKS_COVER } from '@/lib/cladding-cover';
 import { PAVER_BLOCKS_COVER } from '@/lib/paver-cover';
 import { PAVER_IMAGES } from '@/lib/paver-images';
 
@@ -12,7 +13,7 @@ describe('major product families', () => {
     expect(PRODUCT_FAMILIES.map(family => family.label)).toEqual(['AAC Blocks', 'Terracotta Jali', 'Cladding Bricks', 'Paver Blocks', 'Red Bricks', 'Fly Ash Bricks', 'Cover Blocks', 'Roofing Tiles (Kavelu)', 'Aggregates', 'Construction Adhesives']);
   });
 
-  it('provides ten covers; terracotta uses the new catalogue photo, paver a studio cover', () => {
+  it('provides ten covers; terracotta uses the new catalogue photo, paver a studio cover, cladding the enhanced facade photo', () => {
     for (const family of PRODUCT_FAMILIES) {
       const cover = familyCover(family.name);
       if (!cover) throw new Error('Missing family cover');
@@ -27,6 +28,12 @@ describe('major product families', () => {
           expect(cover).not.toBe(design.install);
           expect(cover).not.toBe(design.tile);
         }
+      } else if (family.name === 'Cladding Bricks') {
+        // Madhav's AI-enhanced facade photograph, embedded like the paver
+        // cover; must not reuse a catalogue design photograph.
+        expect(cover).toBe(CLADDING_BRICKS_COVER);
+        expect(cover).toMatch(/^data:image\/webp;base64,/);
+        expect(PDF_CATALOGUE.flatMap(product => product.images)).not.toContain(cover);
       } else {
         expect(cover).toMatch(/^\/images\/products\/category-covers\/.+\.jpg$/);
         expect(existsSync(resolve('public', cover.slice(1)))).toBe(true);
