@@ -2,7 +2,7 @@
 import { CATALOG_UPDATE_ITEMS } from "@/lib/catalog-updates";
 export const PDF_CATEGORIES = [{"name": "AAC Blocks", "cover": "/images/products/aac-blocks/aac-blocks.jpg", "nameHi": "एएसी ब्लॉक्स", "slug": "aac-blocks", "image": "/images/products/pdf-catalogue/page-09.jpg"}, {"name": "Cover Blocks", "cover": "/images/products/cover-blocks/cover-blocks.jpg", "nameHi": "कवर ब्लॉक्स", "slug": "cover-blocks", "image": "/images/products/pdf-catalogue/page-16.jpg"}, {"name": "Paver Blocks", "cover": "/images/products/paver-blocks/paver-blocks-laid.jpg", "nameHi": "पेवर ब्लॉक्स", "slug": "paver-blocks", "image": "/images/products/pdf-catalogue/page-17.jpg"}, {"name": "Cladding Bricks", "cover": "/images/products/cladding-bricks/cladding-bricks.jpg", "nameHi": "क्लैडिंग ब्रिक्स", "slug": "cladding-bricks", "image": "/images/products/pdf-catalogue/page-24.jpg"}, {"name": "Terracotta Products", "cover": "/images/products/terracotta-jali/terracotta-jali-stock.jpg", "nameHi": "टेराकोटा उत्पाद", "slug": "terracotta-products", "image": "/images/products/pdf-catalogue/page-29.jpg"}, {"name": "Roofing Tiles", "cover": "/images/products/roofing-tiles/roofing-tiles-kavelu.jpg", "nameHi": "छत की टाइलें", "slug": "roofing-tiles", "image": "/images/products/pdf-catalogue/page-01.jpg"}, {"name": "Fly Ash Bricks", "cover": "/images/products/fly-ash-bricks/fly-ash-bricks.jpg", "nameHi": "फ्लाई ऐश ब्रिक्स", "slug": "fly-ash-bricks", "image": "/images/products/pdf-catalogue/page-14.jpg"}] as const;
 export interface PdfCatalogueItem { slug: string; name: string; nameHi: string; category: string; sourcePages: number[]; images: string[]; sizes: string[]; variants: string[]; specifications: {label: string; value: string}[]; description: string; descriptionHi: string; }
-export const PDF_CATALOGUE: PdfCatalogueItem[] = [
+const PDF_CATALOGUE_WITH_LEGACY: PdfCatalogueItem[] = [
   {
     "slug": "aac-blocks",
     "name": "AAC Blocks",
@@ -1570,8 +1570,9 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "descriptionHi": "आपकी दी गई फोटो का इंस्टॉलेशन उदाहरण। नाम आकार के अनुसार है; सामग्री, माप और उपलब्धता की पुष्टि करें।"
   },
   // Paver/cladding catalogue update ported from ch7nces/sre-operations-hub.
-  // Existing entries above are preserved; see src/lib/catalog-updates.ts for
-  // why these use local fallback photographs until the new photos are uploaded.
+  // These REPLACE the old Paver Blocks / Cladding Bricks entries above
+  // (filtered out below); see src/lib/catalog-updates.ts for why these use
+  // local fallback photographs until the new photos are uploaded.
   ...CATALOG_UPDATE_ITEMS.map(item => ({
     slug: item.slug,
     name: item.name,
@@ -1586,3 +1587,14 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     descriptionHi: item.descriptionHi,
   })),
 ];
+
+/**
+ * Public catalogue: the new paver/cladding designs replace the old ones.
+ * Legacy Paver Blocks / Cladding Bricks entries stay in the source array
+ * above as the PDF transcription reference but are not published.
+ */
+export const PDF_CATALOGUE: PdfCatalogueItem[] = PDF_CATALOGUE_WITH_LEGACY.filter(
+  item =>
+    (item.category !== "Paver Blocks" && item.category !== "Cladding Bricks") ||
+    CATALOG_UPDATE_ITEMS.some(update => update.slug === item.slug),
+);

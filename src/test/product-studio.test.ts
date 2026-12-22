@@ -7,11 +7,11 @@ describe("PDF Product Studio", () => {
     expect(studioGroups(STUDIO_PRODUCTS).map(group => group.category).sort()).toEqual([...STUDIO_CATEGORIES].sort());
   });
   it("groups all paver photos inside Paver Blocks", () => {
-    expect(filterStudio("", "Paver Blocks")).toHaveLength(31);
-    expect(PDF_CATALOGUE.filter(item => item.category === "Paver Blocks").flatMap(item => item.sourcePages)).toEqual([17,18,19,20,21,22,23]);
+    expect(filterStudio("", "Paver Blocks")).toHaveLength(16);
+    expect(PDF_CATALOGUE.filter(item => item.category === "Paver Blocks").flatMap(item => item.sourcePages)).toEqual([]);
   });
   it("groups all cladding photos inside Cladding Bricks", () => {
-    expect(filterStudio("", "Cladding Bricks")).toHaveLength(12);
+    expect(filterStudio("", "Cladding Bricks")).toHaveLength(7);
   });
   it("keeps round and tapered spacers inside Cover Blocks", () => {
     expect(filterStudio("", "Cover Blocks").map(product => product.slug)).toEqual(["cover-blocks", "round-cover-blocks", "footing-blocks", "cover-block-grades"]);
@@ -20,8 +20,11 @@ describe("PDF Product Studio", () => {
   it("keeps the eight Kavelu photos in one roofing family", () => {
     expect(filterStudio("", "Roofing Tiles")).toHaveLength(8);
   });
-  it("uses recognizable paver shape names instead of design numbers", () => {
-    expect(filterStudio("", "Paver Blocks").slice(0,7).map(product => product.name)).toEqual(["Zigzag Unipaver Block", "Hexagon Paver Block", "Stone-Texture Rectangular Paver", "Designer Paver Sample Collection", "Interlocking Paver Design Collection", "Square & Rectangular Paver Blocks", "Cosmic Paver Block"]);
+  it("shows only the new paver catalogue designs, old ones removed", () => {
+    const names = filterStudio("", "Paver Blocks").map(product => product.name);
+    expect(names).toHaveLength(16);
+    expect(names[0]).toContain("New Catalogue Design A");
+    expect(names).not.toContain("Zigzag Unipaver Block");
   });
   it("uses recognizable clay roofing profile names", () => {
     expect(filterStudio("", "Roofing Tiles").map(product => product.name)).toEqual(["Double-Groove Mangalore Tile", "Double-Channel Kavelu Tile", "Six-Bamboo Clay Roofing Tile", "Round Ridge Clay Tile", "Mission Barrel Clay Roofing Tile", "Double-Bamboo Clay Roofing Tile", "Four-Bamboo Clay Roofing Tile", "M-Channel Clay Roofing Tile"]);

@@ -5,8 +5,9 @@ describe("Supplied product dimensions", () => {
   it("offers the three specified AAC block sizes", () => {
     expect(getProduct("aac-blocks")?.variants?.map(v => v.label)).toEqual(["24 x 8 x 4 inches", "24 x 8 x 6 inches", "24 x 8 x 8 inches"]);
   });
-  it("offers the specified paver size", () => {
-    expect(getProduct("paver-blocks")?.variants?.map(v => v.label)).toEqual(["9 x 3 inches"]);
+  it("old paver design is replaced by the new catalogue designs", () => {
+    expect(getProduct("paver-blocks")).toBeUndefined();
+    expect(getProduct("paver-catalogue-design-a")?.category).toBe("Paver Blocks");
   });
   it("offers the three specified footing block sizes", () => {
     expect(getProduct("footing-blocks")?.variants?.map(v => v.label)).toEqual(["50 mm", "75 mm", "100 mm"]);

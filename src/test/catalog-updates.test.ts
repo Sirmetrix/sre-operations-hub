@@ -32,7 +32,7 @@ describe("paver/cladding catalogue update from ch7nces/sre-operations-hub", () =
     ).toBe(true);
   });
 
-  it("adds the designs to the catalogue without removing existing entries", () => {
+  it("replaces the old paver/cladding designs in the catalogue", () => {
     const slugs = PDF_CATALOGUE.map((item) => item.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const item of [...PAVER_CATALOG_UPDATE, ...CLADDING_CATALOG_UPDATE]) {
@@ -42,10 +42,12 @@ describe("paver/cladding catalogue update from ch7nces/sre-operations-hub", () =
       expect(entry?.nameHi.length).toBeGreaterThan(0);
       expect(entry?.descriptionHi.length).toBeGreaterThan(0);
     }
-    // Pre-existing catalogue entries are preserved.
-    expect(slugs).toContain("paver-blocks");
-    expect(slugs).toContain("cladding-bricks");
-    expect(PDF_CATALOGUE.filter((item) => item.category === "Paver Blocks")).toHaveLength(31);
-    expect(PDF_CATALOGUE.filter((item) => item.category === "Cladding Bricks")).toHaveLength(12);
+    // Old paver/cladding designs are removed; only the new ones remain.
+    expect(slugs).not.toContain("paver-blocks");
+    expect(slugs).not.toContain("cladding-bricks");
+    expect(PDF_CATALOGUE.filter((item) => item.category === "Paver Blocks")).toHaveLength(16);
+    expect(PDF_CATALOGUE.filter((item) => item.category === "Cladding Bricks")).toHaveLength(7);
+    // Other families are untouched.
+    expect(PDF_CATALOGUE.filter((item) => item.category === "Terracotta Products")).toHaveLength(27);
   });
 });

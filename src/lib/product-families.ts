@@ -16,9 +16,12 @@ export function familyLabel(name: string) {
   return PRODUCT_FAMILIES.find(family => family.name === name)?.label ?? name;
 }
 
+/** Code-owned family covers. Terracotta/Paver intentionally differ from the
+ * old database category image_url so the catalogue update is visible on
+ * Netlify without a manual Admin database sync. */
 export function familyCover(name: string) {
   const family = PRODUCT_FAMILIES.find(item => item.name === name);
-  return family ? `/images/products/category-covers/${family.slug}${['cover-blocks', 'terracotta-products', 'paver-blocks', 'fly-ash-bricks'].includes(family.slug) ? '-photo' : ''}.jpg` : undefined;
+  return family ? `/images/products/category-covers/${family.slug}${['cover-blocks', 'fly-ash-bricks'].includes(family.slug) ? '-photo' : ''}.jpg` : undefined;
 }
 
 export function normalizeFamily(name: string) {
