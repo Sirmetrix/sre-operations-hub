@@ -28,7 +28,7 @@ export function catalogUpdateProducts(language: 'en' | 'hi' = 'en'): Product[] {
     category: item.category,
     short: language === 'hi' ? item.descriptionHi : item.description,
     description: language === 'hi' ? item.descriptionHi : item.description,
-    images: [{ src: item.fallbackImage, alt: item.name }],
+    images: [{ src: item.image, alt: item.name }],
     variants: [],
     grades: [],
     applications: [],

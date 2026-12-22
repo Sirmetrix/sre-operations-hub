@@ -1571,15 +1571,15 @@ const PDF_CATALOGUE_WITH_LEGACY: PdfCatalogueItem[] = [
   },
   // Paver/cladding catalogue update ported from ch7nces/sre-operations-hub.
   // These REPLACE the old Paver Blocks / Cladding Bricks entries above
-  // (filtered out below); see src/lib/catalog-updates.ts for why these use
-  // local fallback photographs until the new photos are uploaded.
+  // (filtered out below); see src/lib/catalog-updates.ts — images are the
+  // real new photographs served from the published Lovable project.
   ...CATALOG_UPDATE_ITEMS.map(item => ({
     slug: item.slug,
     name: item.name,
     nameHi: item.nameHi,
     category: item.category,
     sourcePages: [],
-    images: [item.fallbackImage],
+    images: [item.image],
     sizes: [],
     variants: [],
     specifications: [],

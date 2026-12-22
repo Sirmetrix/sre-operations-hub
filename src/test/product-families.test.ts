@@ -3,18 +3,23 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { PRODUCT_FAMILIES, familyCover, familyLabel, normalizeFamily } from '@/lib/product-families';
 import { PDF_CATALOGUE } from '@/lib/pdf-catalogue';
+import { TERRACOTTA_JALI_COVER_UPDATE } from '@/lib/catalog-updates';
 
 describe('major product families', () => {
   it('contains exactly the ten requested major categories in order', () => {
     expect(PRODUCT_FAMILIES.map(family => family.label)).toEqual(['AAC Blocks', 'Terracotta Jali', 'Cladding Bricks', 'Paver Blocks', 'Red Bricks', 'Fly Ash Bricks', 'Cover Blocks', 'Roofing Tiles (Kavelu)', 'Aggregates', 'Construction Adhesives']);
   });
 
-  it('provides ten real local covers separate from original design photos', () => {
+  it('provides ten covers separate from design photos; terracotta is the real new cover', () => {
     for (const family of PRODUCT_FAMILIES) {
       const cover = familyCover(family.name);
-      expect(cover).toMatch(/^\/images\/products\/category-covers\/.+\.jpg$/);
       if (!cover) throw new Error('Missing family cover');
-      expect(existsSync(resolve('public', cover.slice(1)))).toBe(true);
+      if (family.name === 'Terracotta Products') {
+        expect(cover).toBe(TERRACOTTA_JALI_COVER_UPDATE.image);
+      } else {
+        expect(cover).toMatch(/^\/images\/products\/category-covers\/.+\.jpg$/);
+        expect(existsSync(resolve('public', cover.slice(1)))).toBe(true);
+      }
       expect(PDF_CATALOGUE.flatMap(product => product.images)).not.toContain(cover);
     }
   });

@@ -67,9 +67,12 @@ describe("public catalogue override for paver/cladding update", () => {
     expect(cladding.map(p => p.name)).toContain("Heritage Cladding Brick");
     // Untouched families stay database-backed.
     expect(products.filter(p => p.category === "AAC Blocks")).toHaveLength(1);
-    // Every new design has a local image Netlify can serve.
+    // Every new design shows its real photograph from the published
+    // Lovable project, which Netlify pages can load directly.
     for (const item of [...pavers, ...cladding]) {
-      expect(item.images[0]?.src).toMatch(/^\/images\//);
+      expect(item.images[0]?.src).toMatch(
+        /^https:\/\/sre-operations-compass\.lovable\.app\/__l5e\/assets-v1\//,
+      );
     }
   });
 

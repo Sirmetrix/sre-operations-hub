@@ -1,3 +1,5 @@
+import { TERRACOTTA_JALI_COVER_UPDATE } from './catalog-updates';
+
 /** Stable search names keep existing category bookmarks compatible. */
 export const PRODUCT_FAMILIES = [
   { name: 'AAC Blocks', label: 'AAC Blocks', nameHi: 'एएसी ब्लॉक्स', slug: 'aac-blocks' },
@@ -18,8 +20,11 @@ export function familyLabel(name: string) {
 
 /** Code-owned family covers. Terracotta/Paver intentionally differ from the
  * old database category image_url so the catalogue update is visible on
- * Netlify without a manual Admin database sync. */
+ * Netlify without a manual Admin database sync. Terracotta uses the real
+ * new cover photograph (see src/lib/catalog-updates.ts). */
 export function familyCover(name: string) {
+  // Real new terracotta jali cover photograph from the catalogue update.
+  if (name === 'Terracotta Products') return TERRACOTTA_JALI_COVER_UPDATE.image;
   const family = PRODUCT_FAMILIES.find(item => item.name === name);
   return family ? `/images/products/category-covers/${family.slug}${['cover-blocks', 'fly-ash-bricks'].includes(family.slug) ? '-photo' : ''}.jpg` : undefined;
 }

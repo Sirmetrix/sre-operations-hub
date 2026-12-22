@@ -17,19 +17,27 @@ describe("paver/cladding catalogue update from ch7nces/sre-operations-hub", () =
     );
   });
 
-  it("keeps every ported asset reference and a working local fallback photo", () => {
+  it("serves the real new photographs from the published Lovable project", () => {
     for (const item of [...PAVER_CATALOG_UPDATE, ...CLADDING_CATALOG_UPDATE]) {
       const assetPath = resolve("src/assets/catalog", item.assetFile);
       expect(existsSync(assetPath)).toBe(true);
       const asset = JSON.parse(readFileSync(assetPath, "utf8")) as { url: string };
       expect(asset.url).toBe(item.assetUrl);
-      expect(existsSync(resolve("public", item.fallbackImage.slice(1)))).toBe(true);
+      expect(item.image).toBe(
+        `https://sre-operations-compass.lovable.app${item.assetUrl}`,
+      );
+      expect(item.localImage).toBe(
+        `/images/catalog/${item.assetFile.replace(".asset.json", "")}`,
+      );
     }
     const coverPath = resolve("src/assets/catalog", TERRACOTTA_JALI_COVER_UPDATE.assetFile);
     expect(existsSync(coverPath)).toBe(true);
-    expect(
-      existsSync(resolve("public", TERRACOTTA_JALI_COVER_UPDATE.fallbackImage.slice(1))),
-    ).toBe(true);
+    expect(TERRACOTTA_JALI_COVER_UPDATE.image).toBe(
+      `https://sre-operations-compass.lovable.app${TERRACOTTA_JALI_COVER_UPDATE.assetUrl}`,
+    );
+    expect(TERRACOTTA_JALI_COVER_UPDATE.localImage).toBe(
+      "/images/catalog/terracotta-jali-cover.png",
+    );
   });
 
   it("replaces the old paver/cladding designs in the catalogue", () => {
@@ -38,7 +46,7 @@ describe("paver/cladding catalogue update from ch7nces/sre-operations-hub", () =
     for (const item of [...PAVER_CATALOG_UPDATE, ...CLADDING_CATALOG_UPDATE]) {
       const entry = PDF_CATALOGUE.find((product) => product.slug === item.slug);
       expect(entry?.category).toBe(item.category);
-      expect(entry?.images).toEqual([item.fallbackImage]);
+      expect(entry?.images).toEqual([item.image]);
       expect(entry?.nameHi.length).toBeGreaterThan(0);
       expect(entry?.descriptionHi.length).toBeGreaterThan(0);
     }
