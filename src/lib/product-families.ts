@@ -18,7 +18,7 @@ export function familyLabel(name: string) {
 
 export function familyCover(name: string) {
   const family = PRODUCT_FAMILIES.find(item => item.name === name);
-  return family ? `/images/products/category-covers/${family.slug}.jpg` : undefined;
+  return family ? `/images/products/category-covers/${family.slug}${['cover-blocks', 'terracotta-products', 'paver-blocks', 'fly-ash-bricks'].includes(family.slug) ? '-photo' : ''}.jpg` : undefined;
 }
 
 export function normalizeFamily(name: string) {
