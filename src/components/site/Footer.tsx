@@ -1,7 +1,7 @@
 import { useConfiguredWhatsApp } from "@/hooks/use-configured-whatsapp";
 import { useLanguage } from "@/lib/i18n";
 import { Link } from "@tanstack/react-router";
-import { MapPin, Phone } from "lucide-react";
+import { Instagram, MapPin, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 import { NAV } from "./Header";
 import { PRODUCTS } from "@/lib/products";
@@ -43,6 +43,7 @@ export function Footer() {
             <li><a href={`tel:${phone}`} className="flex gap-3 hover:text-ink-foreground"><Phone className="mt-0.5 size-4 shrink-0" />{phone}</a></li>
             <li><a href={`tel:${SITE.altPhoneRaw}`} className="flex gap-3 hover:text-ink-foreground"><Phone className="mt-0.5 size-4 shrink-0" />{SITE.altPhone}</a></li>
             <li><a href={wa.general} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-ink-foreground"><WhatsAppIcon className="mt-0.5 size-4 shrink-0" />WhatsApp us</a></li>
+            <li><a href="https://www.instagram.com/shriiramenterprisesz?dmpr=dHdoZmpjODZsNHpx" target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-ink-foreground"><Instagram className="mt-0.5 size-4 shrink-0" />Instagram</a></li>
             <li><a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-ink-foreground"><MapPin className="mt-0.5 size-4 shrink-0" />{address}</a></li>
           </ul>
         </div>

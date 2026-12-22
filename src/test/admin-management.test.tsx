@@ -36,15 +36,6 @@ function photo(name: string) {
   return new File(['photograph'], name, { type: 'image/jpeg' });
 }
 
-async function uploadAndSave(dialog: ReturnType<typeof within>, section: string, name: string) {
-  const input = dialog.getByLabelText('Upload / replace');
-  fireEvent.change(input, { target: { files: [photo(`${section}.jpg`)] } });
-  await waitFor(() => expect(mocks.upload).toHaveBeenCalledWith(expect.stringMatching(new RegExp(`^${section}/`)), expect.any(File)));
-  await waitFor(() => expect(dialog.getByAltText('Image preview')).toHaveAttribute('src', expect.stringContaining('https://media.example.test/')));
-  fireEvent.click(dialog.getByRole('button', { name: 'Save changes' }));
-  await waitFor(() => expect(mocks.save).toHaveBeenCalledWith({ data: { table: section === 'projects' ? 'projects' : section, record: expect.objectContaining({ name_en: section === 'projects' ? undefined : name }) } }));
-}
-
 describe('administrator catalogue and project management', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -58,8 +49,8 @@ describe('administrator catalogue and project management', () => {
     { section: 'Completed Projects', add: 'Add project', table: 'projects', title: 'Title (English)', value: 'New completed project' },
   ])('adds a valid $table record', async ({ section, add, table, title, value }) => {
     render(<AdminWorkspace email="admin@example.test" onLogout={async () => {}} />);
-    fireEvent.click(screen.getByRole('button', { name: section, exact: true }));
-    fireEvent.click(screen.getByRole('button', { name: add, exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: section }));
+    fireEvent.click(screen.getByRole('button', { name: add }));
     const dialog = within(screen.getByRole('dialog'));
     fireEvent.change(dialog.getByLabelText(title), { target: { value } });
     fireEvent.change(dialog.getByLabelText('slug'), { target: { value: 'new-managed-record' } });
@@ -69,8 +60,8 @@ describe('administrator catalogue and project management', () => {
 
   it('edits a product name and main photo, then deletes the product with confirmation', async () => {
     render(<AdminWorkspace email="admin@example.test" onLogout={async () => {}} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Products', exact: true }));
-    fireEvent.click(screen.getByRole('button', { name: 'Edit', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Products' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
     const dialog = within(screen.getByRole('dialog'));
     fireEvent.change(dialog.getByLabelText('Name (English)'), { target: { value: 'AAC Blocks Updated' } });
     fireEvent.change(dialog.getByLabelText('Upload / replace'), { target: { files: [photo('aac.jpg')] } });
@@ -78,14 +69,14 @@ describe('administrator catalogue and project management', () => {
     await waitFor(() => expect(dialog.getByAltText('Image preview')).toHaveAttribute('src', expect.stringContaining('https://media.example.test/site-media/products/')));
     fireEvent.click(dialog.getByRole('button', { name: 'Save changes' }));
     await waitFor(() => expect(mocks.save).toHaveBeenCalledWith({ data: { table: 'products', record: expect.objectContaining({ name_en: 'AAC Blocks Updated', image_url: expect.stringContaining('/products/') }) } }));
-    fireEvent.click(screen.getByRole('button', { name: 'Delete', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
     await waitFor(() => expect(mocks.remove).toHaveBeenCalledWith({ data: { table: 'products', id: '11111111-1111-4111-8111-111111111111' } }));
   });
 
   it('edits a category cover and deletes the category', async () => {
     render(<AdminWorkspace email="admin@example.test" onLogout={async () => {}} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Product Categories', exact: true }));
-    fireEvent.click(screen.getByRole('button', { name: 'Edit', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Product Categories' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
     const dialog = within(screen.getByRole('dialog'));
     fireEvent.change(dialog.getByLabelText('Name (English)'), { target: { value: 'AAC Blocks Family' } });
     fireEvent.change(dialog.getByLabelText('Upload / replace'), { target: { files: [photo('category.jpg')] } });
@@ -93,14 +84,14 @@ describe('administrator catalogue and project management', () => {
     await waitFor(() => expect(dialog.getByAltText('Image preview')).toHaveAttribute('src', expect.stringContaining('/categories/')));
     fireEvent.click(dialog.getByRole('button', { name: 'Save changes' }));
     await waitFor(() => expect(mocks.save).toHaveBeenCalledWith({ data: { table: 'categories', record: expect.objectContaining({ name_en: 'AAC Blocks Family', image_url: expect.stringContaining('/categories/') }) } }));
-    fireEvent.click(screen.getByRole('button', { name: 'Delete', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
     await waitFor(() => expect(mocks.remove).toHaveBeenCalledWith({ data: { table: 'categories', id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' } }));
   });
 
   it('adds completed-project cover and gallery photos and deletes the project', async () => {
     render(<AdminWorkspace email="admin@example.test" onLogout={async () => {}} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Completed Projects', exact: true }));
-    fireEvent.click(screen.getByRole('button', { name: 'Edit', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Completed Projects' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
     const dialog = within(screen.getByRole('dialog'));
     fireEvent.change(dialog.getByLabelText('Title (English)'), { target: { value: 'Verified completed facade' } });
     fireEvent.change(dialog.getByLabelText('Upload / replace'), { target: { files: [photo('cover.jpg')] } });
@@ -111,7 +102,7 @@ describe('administrator catalogue and project management', () => {
     fireEvent.click(dialog.getByRole('button', { name: 'Save changes' }));
     await waitFor(() => expect(mocks.save).toHaveBeenCalledWith({ data: { table: 'projects', record: expect.objectContaining({ title_en: 'Verified completed facade', cover_image: expect.stringContaining('/projects/'), gallery_urls: [expect.stringContaining('/projects/')] }) } }));
     expect(mocks.upload.mock.calls.every(call => String(call[0]).startsWith('projects/'))).toBe(true);
-    fireEvent.click(screen.getByRole('button', { name: 'Delete', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
     await waitFor(() => expect(mocks.remove).toHaveBeenCalledWith({ data: { table: 'projects', id: '22222222-2222-4222-8222-222222222222' } }));
   });
 });
