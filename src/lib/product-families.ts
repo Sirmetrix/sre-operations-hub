@@ -1,5 +1,5 @@
 import { TERRACOTTA_JALI_COVER_UPDATE } from './catalog-updates';
-import { PAVER_IMAGES } from './paver-images';
+import { PAVER_BLOCKS_COVER } from './paver-cover';
 
 /** Stable search names keep existing category bookmarks compatible. */
 export const PRODUCT_FAMILIES = [
@@ -23,13 +23,14 @@ export function familyLabel(name: string) {
  * old database category image_url so the catalogue update is visible on
  * Netlify without a manual Admin database sync. Terracotta uses the real
  * new cover photograph (see src/lib/catalog-updates.ts); Paver Blocks uses
- * the Diamond Paver installation photograph cropped from Paver.pdf
- * (embedded in src/lib/paver-images.ts). */
+ * a studio product shot matching the other family covers, separate from
+ * the catalogue design photographs (embedded in src/lib/paver-cover.ts). */
 export function familyCover(name: string) {
   // Real new terracotta jali cover photograph from the catalogue update.
   if (name === 'Terracotta Products') return TERRACOTTA_JALI_COVER_UPDATE.image;
-  // Paver Blocks cover: Diamond Paver installed-pathway photo from Paver.pdf.
-  if (name === 'Paver Blocks') return PAVER_IMAGES['diamond-paver'].install;
+  // Paver Blocks cover: studio shot like the other family covers, not a
+  // catalogue design photograph from inside the category.
+  if (name === 'Paver Blocks') return PAVER_BLOCKS_COVER;
   const family = PRODUCT_FAMILIES.find(item => item.name === name);
   return family ? `/images/products/category-covers/${family.slug}${['cover-blocks', 'fly-ash-bricks'].includes(family.slug) ? '-photo' : ''}.jpg` : undefined;
 }

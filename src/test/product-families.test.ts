@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { PRODUCT_FAMILIES, familyCover, familyLabel, normalizeFamily } from '@/lib/product-families';
 import { PDF_CATALOGUE } from '@/lib/pdf-catalogue';
 import { TERRACOTTA_JALI_COVER_UPDATE } from '@/lib/catalog-updates';
+import { PAVER_BLOCKS_COVER } from '@/lib/paver-cover';
 import { PAVER_IMAGES } from '@/lib/paver-images';
 
 describe('major product families', () => {
@@ -11,16 +12,21 @@ describe('major product families', () => {
     expect(PRODUCT_FAMILIES.map(family => family.label)).toEqual(['AAC Blocks', 'Terracotta Jali', 'Cladding Bricks', 'Paver Blocks', 'Red Bricks', 'Fly Ash Bricks', 'Cover Blocks', 'Roofing Tiles (Kavelu)', 'Aggregates', 'Construction Adhesives']);
   });
 
-  it('provides ten covers; terracotta and paver use the real new catalogue photos', () => {
+  it('provides ten covers; terracotta uses the new catalogue photo, paver a studio cover', () => {
     for (const family of PRODUCT_FAMILIES) {
       const cover = familyCover(family.name);
       if (!cover) throw new Error('Missing family cover');
       if (family.name === 'Terracotta Products') {
         expect(cover).toBe(TERRACOTTA_JALI_COVER_UPDATE.image);
       } else if (family.name === 'Paver Blocks') {
-        // Diamond Paver installation photo cropped from Paver.pdf.
-        expect(cover).toBe(PAVER_IMAGES['diamond-paver'].install);
+        // Studio cover matching the other families; must not reuse any
+        // catalogue design photograph from inside the category.
+        expect(cover).toBe(PAVER_BLOCKS_COVER);
         expect(cover).toMatch(/^data:image\/webp;base64,/);
+        for (const design of Object.values(PAVER_IMAGES)) {
+          expect(cover).not.toBe(design.install);
+          expect(cover).not.toBe(design.tile);
+        }
       } else {
         expect(cover).toMatch(/^\/images\/products\/category-covers\/.+\.jpg$/);
         expect(existsSync(resolve('public', cover.slice(1)))).toBe(true);
