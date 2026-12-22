@@ -10,7 +10,7 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock('@tanstack/react-query', () => ({ useQuery: () => ({ data: mocks.data, error: null, isLoading: false }), useQueryClient: () => ({ invalidateQueries: mocks.invalidate }) }));
 vi.mock('@tanstack/react-start', () => ({ useServerFn: (fn: unknown) => fn }));
-vi.mock('@/lib/admin/functions', () => ({ adminRead: vi.fn(), adminSave: mocks.save, adminDelete: vi.fn() }));
+vi.mock('@/lib/admin/functions', () => ({ adminRead: vi.fn(), adminSave: mocks.save, adminSaveReview: mocks.saveReview, adminDelete: vi.fn() }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: {} }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 

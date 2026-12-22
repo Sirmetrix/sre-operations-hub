@@ -322,366 +322,6 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "descriptionHi": "उत्पाद की फोटो में दिखाई देने वाली सतह वाली प्लेन क्ले क्लैडिंग टाइल। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
   },
   {
-    "slug": "jali-camp",
-    "name": "Triangle Terracotta Jali",
-    "nameHi": "त्रिकोणीय टेराकोटा जाली",
-    "category": "Terracotta Products",
-    "sourcePages": [
-      29
-    ],
-    "images": [
-      "/images/products/pdf-catalogue/page-29.jpg"
-    ],
-    "sizes": [
-      "8 x 8 x 2.5 inches"
-    ],
-    "variants": [],
-    "specifications": [
-      {
-        "label": "Dimensions",
-        "value": "8 x 8 inches"
-      },
-      {
-        "label": "Thickness",
-        "value": "2.5 inches"
-      },
-      {
-        "label": "Weight",
-        "value": "2.5 kg"
-      },
-      {
-        "label": "Pieces per box",
-        "value": "4"
-      },
-      {
-        "label": "Pieces per sq ft",
-        "value": "2.25"
-      }
-    ],
-    "description": "Triangle Terracotta Jali for decorative facades, partitions and ventilation screens. Ask on WhatsApp for availability and the latest price.",
-    "descriptionHi": "सजावटी फसाड, पार्टीशन और वेंटिलेशन स्क्रीन के लिए त्रिकोणीय टेराकोटा जाली। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
-  },
-  {
-    "slug": "jali-four-petal",
-    "name": "Sunflower Terracotta Jali",
-    "nameHi": "सूरजमुखी टेराकोटा जाली",
-    "category": "Terracotta Products",
-    "sourcePages": [
-      30
-    ],
-    "images": [
-      "/images/products/pdf-catalogue/page-30.jpg"
-    ],
-    "sizes": [
-      "8 x 8 x 2.5 inches"
-    ],
-    "variants": [],
-    "specifications": [
-      {
-        "label": "Dimensions",
-        "value": "8 x 8 inches"
-      },
-      {
-        "label": "Thickness",
-        "value": "2.5 inches"
-      },
-      {
-        "label": "Weight",
-        "value": "2.5 kg"
-      },
-      {
-        "label": "Pieces per box",
-        "value": "4"
-      },
-      {
-        "label": "Pieces per sq ft",
-        "value": "2.25"
-      }
-    ],
-    "description": "Sunflower Terracotta Jali for decorative facades, partitions and ventilation screens. Ask on WhatsApp for availability and the latest price.",
-    "descriptionHi": "सजावटी फसाड, पार्टीशन और वेंटिलेशन स्क्रीन के लिए सूरजमुखी टेराकोटा जाली। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
-  },
-  {
-    "slug": "jali-amber",
-    "name": "Starflower Terracotta Jali",
-    "nameHi": "स्टारफ्लावर टेराकोटा जाली",
-    "category": "Terracotta Products",
-    "sourcePages": [
-      31
-    ],
-    "images": [
-      "/images/products/pdf-catalogue/page-31.jpg"
-    ],
-    "sizes": [
-      "8 x 8 x 2.5 inches"
-    ],
-    "variants": [],
-    "specifications": [
-      {
-        "label": "Dimensions",
-        "value": "8 x 8 inches"
-      },
-      {
-        "label": "Thickness",
-        "value": "2.5 inches"
-      },
-      {
-        "label": "Weight",
-        "value": "2.5 kg"
-      },
-      {
-        "label": "Pieces per box",
-        "value": "4"
-      },
-      {
-        "label": "Pieces per sq ft",
-        "value": "2.25"
-      }
-    ],
-    "description": "Starflower Terracotta Jali for decorative facades, partitions and ventilation screens. Ask on WhatsApp for availability and the latest price.",
-    "descriptionHi": "सजावटी फसाड, पार्टीशन और वेंटिलेशन स्क्रीन के लिए स्टारफ्लावर टेराकोटा जाली। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
-  },
-  {
-    "slug": "jali-opel",
-    "name": "Circle Petal Terracotta Jali",
-    "nameHi": "सर्कल पेटल टेराकोटा जाली",
-    "category": "Terracotta Products",
-    "sourcePages": [
-      32
-    ],
-    "images": [
-      "/images/products/pdf-catalogue/page-32.jpg"
-    ],
-    "sizes": [
-      "8 x 8 x 2.5 inches"
-    ],
-    "variants": [],
-    "specifications": [
-      {
-        "label": "Dimensions",
-        "value": "8 x 8 inches"
-      },
-      {
-        "label": "Thickness",
-        "value": "2.5 inches"
-      },
-      {
-        "label": "Weight",
-        "value": "2.5 kg"
-      },
-      {
-        "label": "Pieces per box",
-        "value": "4"
-      },
-      {
-        "label": "Pieces per sq ft",
-        "value": "2.25"
-      }
-    ],
-    "description": "Circle Petal Terracotta Jali for decorative facades, partitions and ventilation screens. Ask on WhatsApp for availability and the latest price.",
-    "descriptionHi": "सजावटी फसाड, पार्टीशन और वेंटिलेशन स्क्रीन के लिए सर्कल पेटल टेराकोटा जाली। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
-  },
-  {
-    "slug": "jali-zebra",
-    "name": "Diagonal Stripe Terracotta Jali",
-    "nameHi": "तिरछी पट्टी टेराकोटा जाली",
-    "category": "Terracotta Products",
-    "sourcePages": [
-      33
-    ],
-    "images": [
-      "/images/products/pdf-catalogue/page-33.jpg"
-    ],
-    "sizes": [
-      "8 x 8 x 2.5 inches"
-    ],
-    "variants": [],
-    "specifications": [
-      {
-        "label": "Dimensions",
-        "value": "8 x 8 inches"
-      },
-      {
-        "label": "Thickness",
-        "value": "2.5 inches"
-      },
-      {
-        "label": "Weight",
-        "value": "2.5 kg"
-      },
-      {
-        "label": "Pieces per box",
-        "value": "4"
-      },
-      {
-        "label": "Pieces per sq ft",
-        "value": "2.25"
-      }
-    ],
-    "description": "Diagonal Stripe Terracotta Jali for decorative facades, partitions and ventilation screens. Ask on WhatsApp for availability and the latest price.",
-    "descriptionHi": "सजावटी फसाड, पार्टीशन और वेंटिलेशन स्क्रीन के लिए तिरछी पट्टी टेराकोटा जाली। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
-  },
-  {
-    "slug": "jali-square",
-    "name": "Square Grid Terracotta Jali",
-    "nameHi": "स्क्वायर ग्रिड टेराकोटा जाली",
-    "category": "Terracotta Products",
-    "sourcePages": [
-      34
-    ],
-    "images": [
-      "/images/products/pdf-catalogue/page-34.jpg"
-    ],
-    "sizes": [
-      "8 x 8 x 2.5 inches"
-    ],
-    "variants": [],
-    "specifications": [
-      {
-        "label": "Dimensions",
-        "value": "8 x 8 inches"
-      },
-      {
-        "label": "Thickness",
-        "value": "2.5 inches"
-      },
-      {
-        "label": "Weight",
-        "value": "2.5 kg"
-      },
-      {
-        "label": "Pieces per box",
-        "value": "4"
-      },
-      {
-        "label": "Pieces per sq ft",
-        "value": "2.25"
-      }
-    ],
-    "description": "Square Grid Terracotta Jali for decorative facades, partitions and ventilation screens. Ask on WhatsApp for availability and the latest price.",
-    "descriptionHi": "सजावटी फसाड, पार्टीशन और वेंटिलेशन स्क्रीन के लिए स्क्वायर ग्रिड टेराकोटा जाली। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
-  },
-  {
-    "slug": "jali-pearl",
-    "name": "Geometric Maze Terracotta Jali",
-    "nameHi": "ज्यामितीय भूलभुलैया टेराकोटा जाली",
-    "category": "Terracotta Products",
-    "sourcePages": [
-      35
-    ],
-    "images": [
-      "/images/products/pdf-catalogue/page-35.jpg"
-    ],
-    "sizes": [
-      "8 x 8 x 2.5 inches"
-    ],
-    "variants": [],
-    "specifications": [
-      {
-        "label": "Dimensions",
-        "value": "8 x 8 inches"
-      },
-      {
-        "label": "Thickness",
-        "value": "2.5 inches"
-      },
-      {
-        "label": "Weight",
-        "value": "2.5 kg"
-      },
-      {
-        "label": "Pieces per box",
-        "value": "4"
-      },
-      {
-        "label": "Pieces per sq ft",
-        "value": "2.25"
-      }
-    ],
-    "description": "Geometric Maze Terracotta Jali for decorative facades, partitions and ventilation screens. Ask on WhatsApp for availability and the latest price.",
-    "descriptionHi": "सजावटी फसाड, पार्टीशन और वेंटिलेशन स्क्रीन के लिए ज्यामितीय भूलभुलैया टेराकोटा जाली। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
-  },
-  {
-    "slug": "jali-lotus",
-    "name": "Crescent Arch Terracotta Jali",
-    "nameHi": "क्रिसेंट आर्च टेराकोटा जाली",
-    "category": "Terracotta Products",
-    "sourcePages": [
-      36
-    ],
-    "images": [
-      "/images/products/pdf-catalogue/page-36.jpg"
-    ],
-    "sizes": [
-      "8 x 8 x 2.5 inches"
-    ],
-    "variants": [],
-    "specifications": [
-      {
-        "label": "Dimensions",
-        "value": "8 x 8 inches"
-      },
-      {
-        "label": "Thickness",
-        "value": "2.5 inches"
-      },
-      {
-        "label": "Weight",
-        "value": "2.5 kg"
-      },
-      {
-        "label": "Pieces per box",
-        "value": "4"
-      },
-      {
-        "label": "Pieces per sq ft",
-        "value": "2.25"
-      }
-    ],
-    "description": "Crescent Arch Terracotta Jali for decorative facades, partitions and ventilation screens. Ask on WhatsApp for availability and the latest price.",
-    "descriptionHi": "सजावटी फसाड, पार्टीशन और वेंटिलेशन स्क्रीन के लिए क्रिसेंट आर्च टेराकोटा जाली। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
-  },
-  {
-    "slug": "jali-w",
-    "name": "Vertical Triangle Terracotta Jali",
-    "nameHi": "वर्टिकल ट्रायंगल टेराकोटा जाली",
-    "category": "Terracotta Products",
-    "sourcePages": [
-      37
-    ],
-    "images": [
-      "/images/products/pdf-catalogue/page-37.jpg"
-    ],
-    "sizes": [
-      "12.5 x 8 x 3 inches"
-    ],
-    "variants": [],
-    "specifications": [
-      {
-        "label": "Dimensions",
-        "value": "12.5 x 8 inches"
-      },
-      {
-        "label": "Thickness",
-        "value": "3 inches"
-      },
-      {
-        "label": "Weight",
-        "value": "4.2 kg"
-      },
-      {
-        "label": "Pieces per box",
-        "value": "3"
-      },
-      {
-        "label": "Pieces per sq ft",
-        "value": "1.5"
-      }
-    ],
-    "description": "Vertical Triangle Terracotta Jali for decorative facades, partitions and ventilation screens. Ask on WhatsApp for availability and the latest price.",
-    "descriptionHi": "सजावटी फसाड, पार्टीशन और वेंटिलेशन स्क्रीन के लिए वर्टिकल ट्रायंगल टेराकोटा जाली। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।"
-  },
-  {
     "slug": "roofing-tiles",
     "name": "Double-Groove Mangalore Tile",
     "nameHi": "डबल-ग्रूव मंगलोर टाइल",
@@ -835,5 +475,1097 @@ export const PDF_CATALOGUE: PdfCatalogueItem[] = [
     "specifications": [],
     "description": "Fly Ash Bricks shown in the supplied catalogue. Enquire for current availability and further details.",
     "descriptionHi": "दिए गए कैटलॉग में दर्शाया गया फ्लाई ऐश ब्रिक्स। उपलब्धता और अन्य जानकारी के लिए संपर्क करें।"
+  },
+  {
+    "slug": "catalogue-jali-opal",
+    "name": "Opal Jali",
+    "nameHi": "ओपल जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      2
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-opal.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Opal Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की ओपल जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-amber",
+    "name": "Amber Jali",
+    "nameHi": "एम्बर जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      3
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-amber.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Amber Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की एम्बर जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-arrow",
+    "name": "Arrow Jali",
+    "nameHi": "एरो जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      4
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-arrow.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Arrow Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की एरो जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-cubiq",
+    "name": "Cubiq Jali",
+    "nameHi": "क्यूबिक जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      5
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-cubiq.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Cubiq Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की क्यूबिक जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-diamond",
+    "name": "Diamond Jali",
+    "nameHi": "डायमंड जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      6
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-diamond.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Diamond Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की डायमंड जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-lily",
+    "name": "Lily Jali",
+    "nameHi": "लिली जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      7
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-lily.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Lily Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की लिली जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-slice",
+    "name": "Slice Jali",
+    "nameHi": "स्लाइस जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      8
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-slice.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Slice Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की स्लाइस जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-zibra-2",
+    "name": "Zibra 2 Jali",
+    "nameHi": "ज़िब्रा 2 जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      9
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-zibra-2.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Zibra 2 Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की ज़िब्रा 2 जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-pearl",
+    "name": "Pearl Jali",
+    "nameHi": "पर्ल जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      10
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-pearl.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Pearl Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की पर्ल जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-four-petal",
+    "name": "Four Petal Jali",
+    "nameHi": "फोर पेटल जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      11
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-four-petal.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Four Petal Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की फोर पेटल जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-square",
+    "name": "Square Jali",
+    "nameHi": "स्क्वायर जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      12
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-square.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Square Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की स्क्वायर जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-lotus",
+    "name": "Lotus Jali",
+    "nameHi": "लोटस जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      13
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-lotus.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Lotus Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की लोटस जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-camp",
+    "name": "Camp Jali",
+    "nameHi": "कैम्प जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      14
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-camp.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Camp Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की कैम्प जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-vastu-cube",
+    "name": "Vastu Cube Jali",
+    "nameHi": "वास्तु क्यूब जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      15
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-vastu-cube.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Vastu Cube Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की वास्तु क्यूब जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-swastic",
+    "name": "Swastic Jali",
+    "nameHi": "स्वास्तिक जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      16
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-swastic.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Swastic Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की स्वास्तिक जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-quadra",
+    "name": "Quadra Jali",
+    "nameHi": "क्वाड्रा जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      17
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-quadra.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Quadra Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की क्वाड्रा जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-star",
+    "name": "Star Jali",
+    "nameHi": "स्टार जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      18
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-star.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Star Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की स्टार जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-kitkat",
+    "name": "Kitkat Jali",
+    "nameHi": "किटकैट जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      19
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-kitkat.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Kitkat Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की किटकैट जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-triangle",
+    "name": "Triangle Jali",
+    "nameHi": "ट्रायंगल जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      20
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-triangle.jpg"
+    ],
+    "sizes": [
+      "200 x 200 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "200 x 200 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "1 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Triangle Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की ट्रायंगल जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-florenza",
+    "name": "Florenza Jali",
+    "nameHi": "फ्लोरेंज़ा जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      21
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-florenza.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Florenza Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की फ्लोरेंज़ा जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-pluto",
+    "name": "Pluto Jali",
+    "nameHi": "प्लूटो जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      22
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-pluto.jpg"
+    ],
+    "sizes": [
+      "200 x 200 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "200 x 200 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "1 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Pluto Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की प्लूटो जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-vista",
+    "name": "Vista Jali",
+    "nameHi": "विस्टा जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      23
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-vista.jpg"
+    ],
+    "sizes": [
+      "300 x 100 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "300 x 100 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "60 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Vista Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की विस्टा जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-crystal",
+    "name": "Crystal Jali",
+    "nameHi": "क्रिस्टल जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      24
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-crystal.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Crystal Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की क्रिस्टल जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-matrix",
+    "name": "Matrix Jali",
+    "nameHi": "मैट्रिक्स जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      25
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-matrix.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Matrix Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की मैट्रिक्स जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-nexus",
+    "name": "Nexus Jali",
+    "nameHi": "नेक्सस जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      26
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-nexus.jpg"
+    ],
+    "sizes": [
+      "205 x 205 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "205 x 205 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "2.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Nexus Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की नेक्सस जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-edan",
+    "name": "Edan Jali",
+    "nameHi": "ईडन जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      29
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-edan.jpg"
+    ],
+    "sizes": [
+      "300 x 200 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "300 x 200 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "63 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "4.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "Edan Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की ईडन जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "catalogue-jali-i",
+    "name": "I Jali",
+    "nameHi": "आई जाली",
+    "category": "Terracotta Products",
+    "sourcePages": [
+      30
+    ],
+    "images": [
+      "/images/products/terracotta-catalogue/catalogue-jali-i.jpg"
+    ],
+    "sizes": [
+      "200 x 100 mm"
+    ],
+    "variants": [],
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "200 x 100 mm"
+      },
+      {
+        "label": "Thickness",
+        "value": "100 mm"
+      },
+      {
+        "label": "Weight",
+        "value": "1.5 kg"
+      },
+      {
+        "label": "Colour",
+        "value": "Natural Terracotta"
+      }
+    ],
+    "description": "I Jali from the supplied Terracotta Collection catalogue. Confirm availability and dimensions before ordering.",
+    "descriptionHi": "दिए गए टेराकोटा कलेक्शन कैटलॉग की आई जाली। ऑर्डर से पहले उपलब्धता और माप की पुष्टि करें।"
+  },
+  {
+    "slug": "stone-finish-paver-pathway",
+    "name": "Stone-Finish Paver Pathway",
+    "nameHi": "स्टोन-फिनिश पेवर पाथवे",
+    "category": "Paver Blocks",
+    "sourcePages": [],
+    "images": [
+      "/images/products/paver-installations/stone-finish-paver-pathway.jpg"
+    ],
+    "sizes": [],
+    "variants": [],
+    "specifications": [],
+    "description": "Installation reference from the supplied photograph. Shape-based name; material, dimensions and availability are subject to confirmation.",
+    "descriptionHi": "आपकी दी गई फोटो का इंस्टॉलेशन उदाहरण। नाम आकार के अनुसार है; सामग्री, माप और उपलब्धता की पुष्टि करें।"
+  },
+  {
+    "slug": "mixed-size-cobble-pavers",
+    "name": "Mixed-Size Cobble Pavers",
+    "nameHi": "अलग आकार के कॉबल पेवर्स",
+    "category": "Paver Blocks",
+    "sourcePages": [],
+    "images": [
+      "/images/products/paver-installations/mixed-size-cobble-pavers.jpg"
+    ],
+    "sizes": [],
+    "variants": [],
+    "specifications": [],
+    "description": "Installation reference from the supplied photograph. Shape-based name; material, dimensions and availability are subject to confirmation.",
+    "descriptionHi": "आपकी दी गई फोटो का इंस्टॉलेशन उदाहरण। नाम आकार के अनुसार है; सामग्री, माप और उपलब्धता की पुष्टि करें।"
+  },
+  {
+    "slug": "stone-texture-cobble-pavers",
+    "name": "Stone-Texture Cobble Pavers",
+    "nameHi": "स्टोन-टेक्सचर कॉबल पेवर्स",
+    "category": "Paver Blocks",
+    "sourcePages": [],
+    "images": [
+      "/images/products/paver-installations/stone-texture-cobble-pavers.jpg"
+    ],
+    "sizes": [],
+    "variants": [],
+    "specifications": [],
+    "description": "Installation reference from the supplied photograph. Shape-based name; material, dimensions and availability are subject to confirmation.",
+    "descriptionHi": "आपकी दी गई फोटो का इंस्टॉलेशन उदाहरण। नाम आकार के अनुसार है; सामग्री, माप और उपलब्धता की पुष्टि करें।"
+  },
+  {
+    "slug": "square-paver-walkway",
+    "name": "Square Paver Walkway",
+    "nameHi": "स्क्वायर पेवर वॉकवे",
+    "category": "Paver Blocks",
+    "sourcePages": [],
+    "images": [
+      "/images/products/paver-installations/square-paver-walkway.jpg"
+    ],
+    "sizes": [],
+    "variants": [],
+    "specifications": [],
+    "description": "Installation reference from the supplied photograph. Shape-based name; material, dimensions and availability are subject to confirmation.",
+    "descriptionHi": "आपकी दी गई फोटो का इंस्टॉलेशन उदाहरण। नाम आकार के अनुसार है; सामग्री, माप और उपलब्धता की पुष्टि करें।"
+  },
+  {
+    "slug": "linear-rectangular-pavers",
+    "name": "Linear Rectangular Pavers",
+    "nameHi": "लाइनियर रेक्टैंगुलर पेवर्स",
+    "category": "Paver Blocks",
+    "sourcePages": [],
+    "images": [
+      "/images/products/paver-installations/linear-rectangular-pavers.jpg"
+    ],
+    "sizes": [],
+    "variants": [],
+    "specifications": [],
+    "description": "Installation reference from the supplied photograph. Shape-based name; material, dimensions and availability are subject to confirmation.",
+    "descriptionHi": "आपकी दी गई फोटो का इंस्टॉलेशन उदाहरण। नाम आकार के अनुसार है; सामग्री, माप और उपलब्धता की पुष्टि करें।"
+  },
+  {
+    "slug": "rectangular-paver-courtyard",
+    "name": "Rectangular Paver Courtyard",
+    "nameHi": "रेक्टैंगुलर पेवर आँगन",
+    "category": "Paver Blocks",
+    "sourcePages": [],
+    "images": [
+      "/images/products/paver-installations/rectangular-paver-courtyard.jpg"
+    ],
+    "sizes": [],
+    "variants": [],
+    "specifications": [],
+    "description": "Installation reference from the supplied photograph. Shape-based name; material, dimensions and availability are subject to confirmation.",
+    "descriptionHi": "आपकी दी गई फोटो का इंस्टॉलेशन उदाहरण। नाम आकार के अनुसार है; सामग्री, माप और उपलब्धता की पुष्टि करें।"
+  },
+  {
+    "slug": "cobble-stone-driveway",
+    "name": "Cobble Stone Driveway",
+    "nameHi": "कॉबल स्टोन ड्राइववे",
+    "category": "Paver Blocks",
+    "sourcePages": [],
+    "images": [
+      "/images/products/paver-installations/cobble-stone-driveway.jpg"
+    ],
+    "sizes": [],
+    "variants": [],
+    "specifications": [],
+    "description": "Installation reference from the supplied photograph. Shape-based name; material, dimensions and availability are subject to confirmation.",
+    "descriptionHi": "आपकी दी गई फोटो का इंस्टॉलेशन उदाहरण। नाम आकार के अनुसार है; सामग्री, माप और उपलब्धता की पुष्टि करें।"
+  },
+  {
+    "slug": "hexagonal-paver-walkway",
+    "name": "Hexagonal Paver Walkway",
+    "nameHi": "हेक्सागोनल पेवर वॉकवे",
+    "category": "Paver Blocks",
+    "sourcePages": [],
+    "images": [
+      "/images/products/paver-installations/hexagonal-paver-walkway.jpg"
+    ],
+    "sizes": [],
+    "variants": [],
+    "specifications": [],
+    "description": "Installation reference from the supplied photograph. Shape-based name; material, dimensions and availability are subject to confirmation.",
+    "descriptionHi": "आपकी दी गई फोटो का इंस्टॉलेशन उदाहरण। नाम आकार के अनुसार है; सामग्री, माप और उपलब्धता की पुष्टि करें।"
   }
 ];

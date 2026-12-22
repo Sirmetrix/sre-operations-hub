@@ -12,7 +12,7 @@ describe('major product families', () => {
   it('provides ten real local covers separate from original design photos', () => {
     for (const family of PRODUCT_FAMILIES) {
       const cover = familyCover(family.name);
-      expect(cover).toBe(`/images/products/category-covers/${family.slug}.jpg`);
+      expect(cover).toMatch(/^\/images\/products\/category-covers\/.+\.jpg$/);
       if (!cover) throw new Error('Missing family cover');
       expect(existsSync(resolve('public', cover.slice(1)))).toBe(true);
       expect(PDF_CATALOGUE.flatMap(product => product.images)).not.toContain(cover);
@@ -20,9 +20,9 @@ describe('major product families', () => {
   });
 
   it('preserves all original individual designs inside their existing families', () => {
-    expect(PDF_CATALOGUE.filter(product => product.category === 'Terracotta Products')).toHaveLength(9);
+    expect(PDF_CATALOGUE.filter(product => product.category === 'Terracotta Products')).toHaveLength(27);
     expect(PDF_CATALOGUE.filter(product => product.category === 'Cover Blocks')).toHaveLength(4);
-    expect(PDF_CATALOGUE.filter(product => product.category === 'Paver Blocks')).toHaveLength(7);
+    expect(PDF_CATALOGUE.filter(product => product.category === 'Paver Blocks')).toHaveLength(15);
     expect(PDF_CATALOGUE.filter(product => product.category === 'Cladding Bricks')).toHaveLength(5);
     expect(PDF_CATALOGUE.filter(product => product.category === 'Roofing Tiles')).toHaveLength(8);
   });

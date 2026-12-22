@@ -3,7 +3,7 @@ import { createServerFn } from '@tanstack/react-start';
 import { createClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
-import { tableName, validateRecord, reviewSubmission } from './schemas';
+import { tableName, tableSchemas, validateRecord, reviewSubmission } from './schemas';
 import type { Database } from '@/integrations/supabase/types';
 import { assertReviewPhotoTotal, matchesImageType, pendingReviewState, reviewPhotosSchema } from './review-photos';
 
@@ -47,7 +47,7 @@ export const adminSaveReview = createServerFn({method:'POST'}).middleware([requi
  for(const key of value.keys())if(!['record','photos'].includes(key))throw new Error('Unsupported review field');
  const raw=value.get('record');if(typeof raw!=='string')throw new Error('Missing review');
  let input:unknown;try{input=JSON.parse(raw);}catch{throw new Error('Invalid review');}
- const record=validateRecord('reviews',input);
+ const record=tableSchemas.reviews.parse(input);
  const photos=value.getAll('photos');
  if(photos.some(photo=>!(photo instanceof File)))throw new Error('Invalid photograph');
  const files=photos.filter((photo):photo is File=>photo instanceof File);
@@ -58,7 +58,7 @@ export const adminSaveReview = createServerFn({method:'POST'}).middleware([requi
  const {assertAdminAccess}=await import('./access.server');await assertAdminAccess(context.supabase);
  const buffers=await Promise.all(data.files.map(async file=>{const bytes=new Uint8Array(await file.arrayBuffer());if(!matchesImageType(bytes,file.type))throw new Error('Photograph contents do not match the image type');return bytes;}));
  const isNew=!data.record.id;
- const {data:saved,error}=await context.supabase.from('reviews').upsert(data.record).select('id').single();
+ const {data:saved,error}=await context.supabase.from('reviews').upsert(data.record as Database['public']['Tables']['reviews']['Insert']).select('id').single();
  if(error)throw new Error(error.message);
  const reviewId=saved?.id;if(!reviewId)throw new Error('Unable to save review');
  const paths:string[]=[];
