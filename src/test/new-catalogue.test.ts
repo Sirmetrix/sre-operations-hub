@@ -8,13 +8,17 @@ describe('latest supplied catalogue', () => {
     expect(designs.map(p => p.name)).toEqual(['Opal Jali','Amber Jali','Arrow Jali','Cubiq Jali','Diamond Jali','Lily Jali','Slice Jali','Zibra 2 Jali','Pearl Jali','Four Petal Jali','Square Jali','Lotus Jali','Camp Jali','Vastu Cube Jali','Swastic Jali','Quadra Jali','Star Jali','Kitkat Jali','Triangle Jali','Florenza Jali','Pluto Jali','Vista Jali','Crystal Jali','Matrix Jali','Nexus Jali','Edan Jali','I Jali']);
     for (const p of designs) { expect(p.nameHi).toMatch(/जाली$/); expect(existsSync(`public${p.images[0]}`)).toBe(true); }
   });
-  it('new paver designs use their real photographs without invented dimensions', () => {
+  it('paver designs use Paver.pdf names, cropped photos and printed dimensions', () => {
     const photos = PDF_CATALOGUE.filter(p => p.category === 'Paver Blocks');
     expect(photos).toHaveLength(16);
+    expect(photos.map(p => p.name)).toContain('Rock 10×5');
+    expect(photos.map(p => p.name)).toContain('Diamond Paver');
     for (const p of photos) {
-      expect(p.specifications).toEqual([]);
-      expect(p.sizes).toEqual([]);
-      expect(p.images[0]).toMatch(/^https:\/\/sre-operations-compass\.lovable\.app\/__l5e\/assets-v1\/.+\/paver-\d+\.jpg$/);
+      expect(p.name).not.toContain('New Catalogue Design');
+      expect(p.sizes.length).toBeGreaterThan(0);
+      expect(p.specifications.length).toBeGreaterThan(0);
+      expect(p.images[0]).toMatch(/^data:image\/webp;base64,/);
+      expect(p.images).toHaveLength(2);
     }
   });
   it('uses the new PDF dimensions for nonstandard designs', () => {

@@ -63,13 +63,25 @@ describe("public catalogue override for paver/cladding update", () => {
     expect(cladding).toHaveLength(7);
     expect(products.map(p => p.slug)).not.toContain("paver-blocks");
     expect(products.map(p => p.slug)).not.toContain("cladding-bricks");
-    expect(pavers[0]?.name).toContain("New Catalogue Design A");
+    expect(pavers[0]?.name).toBe("Rock 10×5");
+    expect(pavers.map(p => p.name)).toContain("Diamond Paver");
+    expect(pavers.every(p => !p.name.includes("New Catalogue Design"))).toBe(true);
     expect(cladding.map(p => p.name)).toContain("Heritage Cladding Brick");
     // Untouched families stay database-backed.
     expect(products.filter(p => p.category === "AAC Blocks")).toHaveLength(1);
-    // Every new design shows its real photograph from the published
-    // Lovable project, which Netlify pages can load directly.
-    for (const item of [...pavers, ...cladding]) {
+    // Paver photos are cropped from Paver.pdf and embedded as data URIs
+    // (live on Netlify without binary pushes); cladding photos load from
+    // the published Lovable project.
+    for (const item of pavers) {
+      expect(item.images[0]?.src).toMatch(/^data:image\/webp;base64,/);
+      expect(item.images).toHaveLength(2);
+      // Dimension + colour options are selectable on the product page.
+      expect(item.variants?.length).toBeGreaterThan(0);
+      expect(item.grades).toContain("Customised");
+    }
+    const flex = pavers.find(p => p.slug === "flex-stone");
+    expect(flex?.variants?.map(v => v.label)).toEqual(['5" × 4"', '5" × 6"', '5" × 8"']);
+    for (const item of cladding) {
       expect(item.images[0]?.src).toMatch(
         /^https:\/\/sre-operations-compass\.lovable\.app\/__l5e\/assets-v1\//,
       );

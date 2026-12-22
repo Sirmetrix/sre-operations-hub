@@ -23,7 +23,9 @@ describe("PDF Product Studio", () => {
   it("shows only the new paver catalogue designs, old ones removed", () => {
     const names = filterStudio("", "Paver Blocks").map(product => product.name);
     expect(names).toHaveLength(16);
-    expect(names[0]).toContain("New Catalogue Design A");
+    expect(names[0]).toBe("Rock 10×5");
+    expect(names).toContain("Diamond Paver");
+    expect(names.every(name => !name.includes("New Catalogue Design"))).toBe(true);
     expect(names).not.toContain("Zigzag Unipaver Block");
   });
   it("uses recognizable clay roofing profile names", () => {

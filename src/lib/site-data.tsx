@@ -26,16 +26,31 @@ export function catalogUpdateProducts(language: 'en' | 'hi' = 'en'): Product[] {
     slug: item.slug,
     name: language === 'hi' ? item.nameHi : item.name,
     category: item.category,
-    short: language === 'hi' ? item.descriptionHi : item.description,
+    short: item.tagline ?? (language === 'hi' ? item.descriptionHi : item.description),
     description: language === 'hi' ? item.descriptionHi : item.description,
-    images: [{ src: item.image, alt: item.name }],
-    variants: [],
-    grades: [],
-    applications: [],
-    features: [],
+    images: [
+      { src: item.image, alt: item.name },
+      ...(item.tileImage ? [{ src: item.tileImage, alt: `${item.name} single piece` }] : []),
+    ],
+    // Dimension options from the catalogue become the selectable size
+    // chips on the product page; colours become the second option row.
+    // Both are included in the WhatsApp enquiry.
+    variants: (item.dimensions ?? []).map(label => ({ label })),
+    grades: (item.colours ?? []).map(colour =>
+      language === 'hi'
+        ? ({ Black: 'काला', Grey: 'ग्रे', Red: 'लाल', Yellow: 'पीला', Customised: 'कस्टमाइज़्ड' } as Record<string, string>)[colour] ?? colour
+        : colour),
+    applications: item.category === 'Paver Blocks'
+      ? ['Garden pathways', 'Walkways & landscapes', 'Commercial spaces', 'Residential projects']
+      : [],
+    features: item.tagline ? [item.tagline] : [],
     availability: 'Enquire for current availability',
     confirmAvailability: true,
-    specifications: [],
+    specifications: [
+      ...(item.dimensions?.length ? [{ label: 'Size', value: item.dimensions.join(', ') }] : []),
+      ...(item.coverage ? [{ label: 'Coverage', value: item.coverage }] : []),
+      ...(item.colours?.length ? [{ label: 'Colour options', value: item.colours.join(', ') }] : []),
+    ],
   }));
 }
 
