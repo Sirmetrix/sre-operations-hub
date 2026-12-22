@@ -13,8 +13,9 @@ describe("PDF Product Studio", () => {
   it("groups all cladding photos inside Cladding Bricks", () => {
     expect(filterStudio("", "Cladding Bricks")).toHaveLength(7);
   });
-  it("keeps round and tapered spacers inside Cover Blocks", () => {
-    expect(filterStudio("", "Cover Blocks").map(product => product.slug)).toEqual(["cover-blocks", "round-cover-blocks", "footing-blocks", "cover-block-grades"]);
+  it("shows the four screenshot cover blocks inside Cover Blocks", () => {
+    expect(filterStudio("", "Cover Blocks").map(product => product.slug)).toEqual(["footing-blocks", "round-cover-blocks", "cover-block-grades", "4-in-1-block"]);
+    expect(filterStudio("", "Cover Blocks").map(product => product.name)).toEqual(["Footing Block", "Round Cover Block", "20/25 mm Cover Block", "4 in 1 Block"]);
     expect(filterStudio("", "Footing Blocks")).toEqual([]);
   });
   it("keeps the eight Kavelu photos in one roofing family", () => {

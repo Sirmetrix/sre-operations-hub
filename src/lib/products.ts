@@ -36,5 +36,5 @@ export function searchCatalogue(query: string, category = "All") {
   const term = query.trim().toLowerCase();
   return PRODUCTS.filter(product => (category === "All" || product.category === category) && `${product.name} ${product.description}`.toLowerCase().includes(term));
 }
-export const LEGACY_SLUGS: Record<string, string> = { "roofing-tiles-kavelu": "roofing-tiles" };
+export const LEGACY_SLUGS: Record<string, string> = { "roofing-tiles-kavelu": "roofing-tiles", "cover-blocks": "4-in-1-block" };
 export function getProduct(slug: string) { return PRODUCTS.find(product => product.slug === slug); }

@@ -20,12 +20,13 @@
  * options; both go into the WhatsApp enquiry.
  */
 import { PAVER_IMAGES } from "./paver-images";
+import { COVER_BLOCK_IMAGES } from "./cover-block-images";
 
 export interface CatalogUpdateItem {
   slug: string;
   name: string;
   nameHi: string;
-  category: "Paver Blocks" | "Cladding Bricks";
+  category: "Paver Blocks" | "Cladding Bricks" | "Cover Blocks";
   /** Ported Lovable asset reference file, relative to src/assets/catalog/. */
   assetFile?: string;
   /** Lovable asset path from the ported .asset.json. */
@@ -41,6 +42,8 @@ export interface CatalogUpdateItem {
   dimensions?: string[];
   /** Selectable colour options printed in the catalogue. */
   colours?: string[];
+  /** Selectable grade options (Cover Blocks Small/Medium/Heavy). */
+  grades?: string[];
   /** Coverage printed in the catalogue, e.g. "2.85 pieces / sq ft". */
   coverage?: string;
   tagline?: string;
@@ -390,7 +393,70 @@ export const TERRACOTTA_JALI_COVER_UPDATE = {
   localImage: "/images/catalog/terracotta-jali-cover.png",
 } as const;
 
+/**
+ * Cover Blocks rebuilt from Madhav's WhatsApp screenshots (22 Dec 2026):
+ * real names and size options exactly as shared — Footing Block
+ * (50/75/100 mm), Round Cover Block (25/50/75/100 mm), 20/25 mm Cover
+ * Block (Small/Medium/Heavy grades) and 4 in 1 Block (20/25/40/50 mm).
+ * Photographs cropped from those screenshots, WhatsApp UI removed
+ * (see src/lib/cover-block-images.ts). Existing slugs are kept where
+ * the mapping is clear; the old generic "cover-blocks" slug redirects
+ * to the 4 in 1 Block (see LEGACY_SLUGS in src/lib/products.ts).
+ */
+export const COVER_BLOCK_CATALOG_UPDATE: CatalogUpdateItem[] = [
+  {
+    slug: "footing-blocks",
+    name: "Footing Block",
+    nameHi: "फुटिंग ब्लॉक",
+    category: "Cover Blocks",
+    image: COVER_BLOCK_IMAGES["footing-block"],
+    localImage: "/images/catalog/cover-blocks/footing-block.jpg",
+    dimensions: ["50 mm", "75 mm", "100 mm"],
+    tagline: "Concrete cover block for footing reinforcement.",
+    description: "Footing cover block that holds reinforcement at the required cover in footing and foundation work. Available in 50 mm, 75 mm and 100 mm. Ask on WhatsApp for availability and the latest price.",
+    descriptionHi: "फुटिंग कवर ब्लॉक, फुटिंग और फाउंडेशन कार्य में सरिया को आवश्यक कवर पर रखता है। 50 mm, 75 mm और 100 mm में उपलब्ध। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।",
+  },
+  {
+    slug: "round-cover-blocks",
+    name: "Round Cover Block",
+    nameHi: "राउंड कवर ब्लॉक",
+    category: "Cover Blocks",
+    image: COVER_BLOCK_IMAGES["round-cover-block"],
+    localImage: "/images/catalog/cover-blocks/round-cover-block.jpg",
+    dimensions: ["25 mm", "50 mm", "75 mm", "100 mm"],
+    tagline: "Round concrete cover block for reinforcement cover.",
+    description: "Round cover block for maintaining concrete cover to reinforcement. Available in 25 mm, 50 mm, 75 mm and 100 mm. Ask on WhatsApp for availability and the latest price.",
+    descriptionHi: "राउंड कवर ब्लॉक, सरिया के लिए कंक्रीट कवर बनाए रखने के लिए। 25 mm, 50 mm, 75 mm और 100 mm में उपलब्ध। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।",
+  },
+  {
+    slug: "cover-block-grades",
+    name: "20/25 mm Cover Block",
+    nameHi: "20/25 mm कवर ब्लॉक",
+    category: "Cover Blocks",
+    image: COVER_BLOCK_IMAGES["cover-block-20-25"],
+    localImage: "/images/catalog/cover-blocks/cover-block-20-25.jpg",
+    dimensions: ["20 mm", "25 mm"],
+    grades: ["Small", "Medium", "Heavy"],
+    tagline: "20/25 mm cover block in Small, Medium and Heavy grades.",
+    description: "Grooved 20/25 mm cover block for reinforcement cover, available in Small, Medium and Heavy grades. Choose size and grade, then ask on WhatsApp for availability and the latest price.",
+    descriptionHi: "खांचे वाला 20/25 mm कवर ब्लॉक, Small, Medium और Heavy ग्रेड में उपलब्ध। साइज़ और ग्रेड चुनकर उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।",
+  },
+  {
+    slug: "4-in-1-block",
+    name: "4 in 1 Block",
+    nameHi: "4 इन 1 ब्लॉक",
+    category: "Cover Blocks",
+    image: COVER_BLOCK_IMAGES["4-in-1-block"],
+    localImage: "/images/catalog/cover-blocks/4-in-1-block.jpg",
+    dimensions: ["20 mm", "25 mm", "40 mm", "50 mm"],
+    tagline: "One block, four cover sizes — 20, 25, 40 and 50 mm.",
+    description: "4 in 1 cover block giving four cover sizes in a single block: 20 mm, 25 mm, 40 mm and 50 mm. Ask on WhatsApp for availability and the latest price.",
+    descriptionHi: "4 इन 1 कवर ब्लॉक — एक ही ब्लॉक में चार कवर साइज़: 20 mm, 25 mm, 40 mm और 50 mm। उपलब्धता और नवीनतम कीमत के लिए WhatsApp पर पूछें।",
+  },
+];
+
 export const CATALOG_UPDATE_ITEMS: CatalogUpdateItem[] = [
   ...PAVER_CATALOG_UPDATE,
   ...CLADDING_CATALOG_UPDATE,
+  ...COVER_BLOCK_CATALOG_UPDATE,
 ];

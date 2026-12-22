@@ -15,7 +15,7 @@ import {
 /**
  * Admin view of the catalogue.
  *
- * Paver Blocks and Cladding Bricks designs come from the code
+ * Paver Blocks, Cladding Bricks and Cover Blocks designs come from the code
  * catalogue (src/lib/catalog-updates.ts) merged with Admin overrides
  * stored in site_content (see src/lib/catalog-overrides.ts). Admin
  * shows exactly what the public site shows — including unpublished
@@ -39,7 +39,7 @@ export function isCodeOwnedCoverCategoryName(name: unknown): boolean {
   return isCatalogueCoverCategoryName(name);
 }
 
-/** True for the 23 catalogue designs (editable via overrides). */
+/** True for the catalogue designs (editable via overrides). */
 export function isCodeOwnedAdminRow(row: AdminRow): boolean {
   return row['__codeOwned'] === true;
 }
@@ -65,7 +65,7 @@ function bySortOrder(rows: AdminRow[]): AdminRow[] {
 
 /**
  * Product rows for Admin: database rows for normal families; for
- * Paver/Cladding, merged catalogue designs plus products Admin added
+ * catalogue categories, merged catalogue designs plus products Admin added
  * (marker rows), in display order. Legacy rows are excluded.
  */
 export function adminProductRows(

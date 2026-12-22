@@ -43,22 +43,26 @@ const data = {
     category("cat-paver", "Paver Blocks"),
     category("cat-cladding", "Cladding Bricks"),
     category("cat-aac", "AAC Blocks"),
+    category("cat-cover", "Cover Blocks"),
   ],
   products: [
     product("paver-blocks", "DD paver Block", "cat-paver"),
     product("cladding-bricks", "Wirecut Clay Cladding Brick", "cat-cladding"),
     product("aac-blocks", "AAC Blocks", "cat-aac"),
+    product("cover-blocks", "Cover Blocks", "cat-cover"),
+    product("footing-blocks", "Tapered Cover Blocks", "cat-cover"),
   ],
   projects: [],
   reviews: [],
   content: [],
 } as never;
 
-describe("public catalogue override for paver/cladding update", () => {
-  it("replaces old database paver and cladding designs with the new ones", () => {
+describe("public catalogue override for paver/cladding/cover-block update", () => {
+  it("replaces old database paver, cladding and cover-block designs with the new ones", () => {
     const products = mapSiteProducts(data);
     const pavers = products.filter(p => p.category === "Paver Blocks");
     const cladding = products.filter(p => p.category === "Cladding Bricks");
+    const coverBlocks = products.filter(p => p.category === "Cover Blocks");
     expect(pavers).toHaveLength(16);
     expect(cladding).toHaveLength(7);
     expect(products.map(p => p.slug)).not.toContain("paver-blocks");
@@ -67,6 +71,14 @@ describe("public catalogue override for paver/cladding update", () => {
     expect(pavers.map(p => p.name)).toContain("Diamond Paver");
     expect(pavers.every(p => !p.name.includes("New Catalogue Design"))).toBe(true);
     expect(cladding.map(p => p.name)).toContain("Heritage Cladding Brick");
+    expect(coverBlocks.map(p => p.name)).toEqual(["Footing Block", "Round Cover Block", "20/25 mm Cover Block", "4 in 1 Block"]);
+    expect(products.map(p => p.slug)).not.toContain("cover-blocks");
+    expect(coverBlocks.find(p => p.slug === "footing-blocks")?.variants?.map(v => v.label)).toEqual(["50 mm", "75 mm", "100 mm"]);
+    expect(coverBlocks.find(p => p.slug === "4-in-1-block")?.variants?.map(v => v.label)).toEqual(["20 mm", "25 mm", "40 mm", "50 mm"]);
+    const graded = coverBlocks.find(p => p.slug === "cover-block-grades");
+    expect(graded?.variants?.map(v => v.label)).toEqual(["20 mm", "25 mm"]);
+    expect(graded?.grades).toEqual(["Small", "Medium", "Heavy"]);
+    for (const item of coverBlocks) expect(item.images[0]?.src).toMatch(/^data:image\/webp;base64,/);
     // Untouched families stay database-backed.
     expect(products.filter(p => p.category === "AAC Blocks")).toHaveLength(1);
     // Paver photos are cropped from Paver.pdf and embedded as data URIs

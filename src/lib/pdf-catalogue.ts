@@ -1583,11 +1583,12 @@ const PDF_CATALOGUE_WITH_LEGACY: PdfCatalogueItem[] = [
     sourcePages: [],
     images: [item.image, ...(item.tileImage ? [item.tileImage] : [])],
     sizes: item.dimensions ?? [],
-    variants: item.colours ?? [],
+    variants: item.colours ?? item.grades ?? [],
     specifications: [
       ...(item.dimensions?.length ? [{ label: "Size", value: item.dimensions.join(", ") }] : []),
       ...(item.coverage ? [{ label: "Coverage", value: item.coverage }] : []),
       ...(item.colours?.length ? [{ label: "Colour options", value: item.colours.join(", ") }] : []),
+      ...(item.grades?.length ? [{ label: "Grade options", value: item.grades.join(", ") }] : []),
     ],
     description: item.description,
     descriptionHi: item.descriptionHi,
@@ -1595,12 +1596,15 @@ const PDF_CATALOGUE_WITH_LEGACY: PdfCatalogueItem[] = [
 ];
 
 /**
- * Public catalogue: the new paver/cladding designs replace the old ones.
- * Legacy Paver Blocks / Cladding Bricks entries stay in the source array
+ * Public catalogue: the new paver/cladding/cover-block designs replace the old ones.
+ * Legacy Paver Blocks / Cladding Bricks / Cover Blocks entries stay in the source array
  * above as the PDF transcription reference but are not published.
  */
 export const PDF_CATALOGUE: PdfCatalogueItem[] = PDF_CATALOGUE_WITH_LEGACY.filter(
   item =>
-    (item.category !== "Paver Blocks" && item.category !== "Cladding Bricks") ||
-    CATALOG_UPDATE_ITEMS.some(update => update.slug === item.slug),
+    (item.category !== "Paver Blocks" && item.category !== "Cladding Bricks" && item.category !== "Cover Blocks") ||
+    // Catalogue-update entries (appended above) have no PDF source page;
+    // legacy entries reusing an updated slug must not duplicate them.
+    (item.sourcePages.length === 0 &&
+      CATALOG_UPDATE_ITEMS.some(update => update.slug === item.slug)),
 );

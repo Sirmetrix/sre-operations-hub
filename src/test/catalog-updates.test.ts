@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
   CLADDING_CATALOG_UPDATE,
+  COVER_BLOCK_CATALOG_UPDATE,
   PAVER_CATALOG_UPDATE,
   TERRACOTTA_JALI_COVER_UPDATE,
 } from "@/lib/catalog-updates";
@@ -101,10 +102,10 @@ describe("cladding/terracotta update from ch7nces/sre-operations-hub", () => {
     );
   });
 
-  it("replaces the old paver/cladding designs in the catalogue", () => {
+  it("replaces the old paver/cladding/cover-block designs in the catalogue", () => {
     const slugs = PDF_CATALOGUE.map((item) => item.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
-    for (const item of [...PAVER_CATALOG_UPDATE, ...CLADDING_CATALOG_UPDATE]) {
+    for (const item of [...PAVER_CATALOG_UPDATE, ...CLADDING_CATALOG_UPDATE, ...COVER_BLOCK_CATALOG_UPDATE]) {
       const entry = PDF_CATALOGUE.find((product) => product.slug === item.slug);
       expect(entry?.category).toBe(item.category);
       expect(entry?.images[0]).toBe(item.image);
@@ -121,7 +122,35 @@ describe("cladding/terracotta update from ch7nces/sre-operations-hub", () => {
     expect(slugs).not.toContain("cladding-bricks");
     expect(PDF_CATALOGUE.filter((item) => item.category === "Paver Blocks")).toHaveLength(16);
     expect(PDF_CATALOGUE.filter((item) => item.category === "Cladding Bricks")).toHaveLength(7);
+    expect(PDF_CATALOGUE.filter((item) => item.category === "Cover Blocks")).toHaveLength(4);
+    expect(slugs).not.toContain("cover-blocks");
     // Other families are untouched.
     expect(PDF_CATALOGUE.filter((item) => item.category === "Terracotta Products")).toHaveLength(27);
+  });
+});
+
+describe("cover blocks rebuilt from Madhav's WhatsApp screenshots", () => {
+  it("has the 4 real names with screenshot size/grade options", () => {
+    expect(COVER_BLOCK_CATALOG_UPDATE.map((item) => item.name)).toEqual([
+      "Footing Block",
+      "Round Cover Block",
+      "20/25 mm Cover Block",
+      "4 in 1 Block",
+    ]);
+    const bySlug = new Map(COVER_BLOCK_CATALOG_UPDATE.map((item) => [item.slug, item]));
+    expect(bySlug.get("footing-blocks")?.dimensions).toEqual(["50 mm", "75 mm", "100 mm"]);
+    expect(bySlug.get("round-cover-blocks")?.dimensions).toEqual(["25 mm", "50 mm", "75 mm", "100 mm"]);
+    expect(bySlug.get("cover-block-grades")?.dimensions).toEqual(["20 mm", "25 mm"]);
+    expect(bySlug.get("cover-block-grades")?.grades).toEqual(["Small", "Medium", "Heavy"]);
+    expect(bySlug.get("4-in-1-block")?.dimensions).toEqual(["20 mm", "25 mm", "40 mm", "50 mm"]);
+    for (const item of COVER_BLOCK_CATALOG_UPDATE) {
+      expect(item.nameHi.length).toBeGreaterThan(0);
+      expect(item.descriptionHi.length).toBeGreaterThan(0);
+      expect(item.image).toMatch(/^data:image\/webp;base64,/);
+      expect(existsSync(resolve("public", item.localImage.slice(1)))).toBe(true);
+    }
+    const grades = PDF_CATALOGUE.find((item) => item.slug === "cover-block-grades");
+    expect(grades?.sizes).toEqual(["20 mm", "25 mm"]);
+    expect(grades?.variants).toEqual(["Small", "Medium", "Heavy"]);
   });
 });

@@ -20,14 +20,14 @@ export function useSiteData(){return useContext(Context);}
 export function useContent(key:string,fallback=''){const data=useSiteData();const {language}=useLanguage();const entry=data?.content.find(c=>c.content_key===key);return (language==='hi'?(entry?.value_hi||entry?.value_en):entry?.value_en)||fallback;}
 
 /**
- * Paver Blocks / Cladding Bricks designs come from the code catalogue
+ * Paver Blocks / Cladding Bricks / Cover Blocks designs come from the code catalogue
  * (src/lib/catalog-updates.ts) merged with Admin overrides stored in
  * site_content, plus any products Admin added to those categories
  * (marker rows in `products`). See src/lib/catalog-overrides.ts.
  * Legacy pre-update database rows for these families are excluded and
  * never reappear. Every other family stays database-backed.
  */
-export const CODE_OWNED_CATEGORIES = ['Paver Blocks', 'Cladding Bricks'] as const;
+export const CODE_OWNED_CATEGORIES = ['Paver Blocks', 'Cladding Bricks', 'Cover Blocks'] as const;
 
 const COLOUR_HI: Record<string, string> = {
   Black: 'काला', Grey: 'ग्रे', Red: 'लाल', Yellow: 'पीला', Customised: 'कस्टमाइज़्ड',
@@ -55,7 +55,7 @@ function catalogueRowToProduct(row: Row, categoryName: string, language: 'en' | 
   // Size / Colour option specs always follow the selectable options, so
   // an Admin dimension/colour edit updates the specifications too.
   const otherSpecs = stripCatalogueMarker(row['specifications'])
-    .filter(spec => spec.label !== 'Size' && spec.label !== 'Colour options');
+    .filter(spec => spec.label !== 'Size' && spec.label !== 'Colour options' && spec.label !== 'Grade options');
   return {
     slug: text(row['slug']),
     name: language === 'hi' ? (text(row['name_hi']) || nameEn) : nameEn,
@@ -69,14 +69,16 @@ function catalogueRowToProduct(row: Row, categoryName: string, language: 'en' | 
     grades: colours.map(colour => (language === 'hi' ? COLOUR_HI[colour] ?? colour : colour)),
     applications: categoryName === 'Paver Blocks'
       ? ['Garden pathways', 'Walkways & landscapes', 'Commercial spaces', 'Residential projects']
-      : [],
+      : categoryName === 'Cover Blocks'
+        ? ['Footing & foundation work', 'Columns, beams & slabs', 'Reinforcement cover']
+        : [],
     features: text(row['__tagline']) && !row['__descriptionOverridden'] ? [text(row['__tagline'])] : [],
     availability: 'Enquire for current availability',
     confirmAvailability: true,
     specifications: [
       ...(sizes.length ? [{ label: 'Size', value: sizes.join(', ') }] : []),
       ...otherSpecs,
-      ...(colours.length ? [{ label: 'Colour options', value: colours.join(', ') }] : []),
+      ...(colours.length ? [{ label: row['__variantsAreGrades'] ? 'Grade options' : 'Colour options', value: colours.join(', ') }] : []),
     ],
   };
 }

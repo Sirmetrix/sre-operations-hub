@@ -35,7 +35,7 @@ describe('major product families', () => {
     }
   });
 
-  it('keeps original designs in untouched families and only new paver/cladding designs', () => {
+  it('keeps original designs in untouched families and only new paver/cladding/cover-block designs', () => {
     expect(PDF_CATALOGUE.filter(product => product.category === 'Terracotta Products')).toHaveLength(27);
     expect(PDF_CATALOGUE.filter(product => product.category === 'Cover Blocks')).toHaveLength(4);
     expect(PDF_CATALOGUE.filter(product => product.category === 'Paver Blocks')).toHaveLength(16);

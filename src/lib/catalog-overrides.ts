@@ -2,8 +2,8 @@ import { CATALOG_UPDATE_ITEMS, type CatalogUpdateItem } from './catalog-updates'
 import { familyCover } from './product-families';
 
 /**
- * Admin editing for the 23 catalogue designs (16 Paver Blocks +
- * 7 Cladding Bricks) without a schema migration.
+ * Admin editing for the catalogue designs (16 Paver Blocks +
+ * 7 Cladding Bricks + 4 Cover Blocks) without a schema migration.
  *
  * Why not just rows in `products`? The paver photographs are embedded
  * WebP data URIs (tens of KB each); `products.image_url` is validated
@@ -19,12 +19,12 @@ import { familyCover } from './product-families';
  *   stored; an unchanged embedded photo is never copied into the DB.
  *   Delete = override with `deleted: true` (tombstone), unpublish =
  *   override with `is_published: false`.
- * - Brand-new products Admin adds to Paver/Cladding are normal
+ * - Brand-new products Admin adds to these categories are normal
  *   `products` rows carrying a hidden marker specification
  *   (`__catalogue_added`), which distinguishes them from the legacy
  *   pre-update database rows. Legacy rows have no marker and never
  *   reappear on the public site or in Admin.
- * - Category covers for Paver/Cladding/Terracotta work the same way:
+ * - Category covers for Paver/Cladding/Cover Blocks/Terracotta work the same way:
  *   code cover by default, Admin cover edit stored under
  *   `catalogue_cover:<category-slug>` and wins publicly.
  *
@@ -32,8 +32,8 @@ import { familyCover } from './product-families';
  * tombstone/unpublished > Admin override fields > code base.
  */
 
-export const CATALOGUE_CATEGORIES = ['Paver Blocks', 'Cladding Bricks'] as const;
-export const CATALOGUE_COVER_CATEGORIES = ['Terracotta Products', 'Paver Blocks', 'Cladding Bricks'] as const;
+export const CATALOGUE_CATEGORIES = ['Paver Blocks', 'Cladding Bricks', 'Cover Blocks'] as const;
+export const CATALOGUE_COVER_CATEGORIES = ['Terracotta Products', 'Paver Blocks', 'Cladding Bricks', 'Cover Blocks'] as const;
 
 export const OVERRIDE_KEY_PREFIX = 'catalogue_override:';
 export const COVER_KEY_PREFIX = 'catalogue_cover:';
@@ -164,11 +164,12 @@ export function catalogueBaseRow(item: CatalogUpdateItem, categoryId: unknown, i
     description_en: item.description,
     description_hi: item.descriptionHi,
     sizes: item.dimensions ?? [],
-    variants: item.colours ?? [],
+    variants: item.colours ?? item.grades ?? [],
     specifications: [
       ...(item.dimensions?.length ? [{ label: 'Size', value: item.dimensions.join(', ') }] : []),
       ...(item.coverage ? [{ label: 'Coverage', value: item.coverage }] : []),
       ...(item.colours?.length ? [{ label: 'Colour options', value: item.colours.join(', ') }] : []),
+      ...(item.grades?.length ? [{ label: 'Grade options', value: item.grades.join(', ') }] : []),
     ],
     image_url: item.image,
     gallery_urls: item.tileImage ? [item.tileImage] : [],
@@ -180,6 +181,7 @@ export function catalogueBaseRow(item: CatalogUpdateItem, categoryId: unknown, i
     __categoryName: item.category,
     __tagline: item.tagline ?? null,
     __coverage: item.coverage ?? null,
+    __variantsAreGrades: Boolean(item.grades?.length),
   };
 }
 
@@ -258,7 +260,7 @@ export function mergedCatalogueRows(
     .filter(row => options.includeUnpublished || row['is_published'] !== false);
 }
 
-/** True for products Admin added to Paver/Cladding (marker specification). */
+/** True for products Admin added to a catalogue category (marker specification). */
 export function isCatalogueAddedRow(product: Row): boolean {
   const specs = product['specifications'];
   return Array.isArray(specs) && specs.some(spec =>
