@@ -5,6 +5,13 @@ import { useQuery, queryOptions } from '@tanstack/react-query';
 import { readPublic } from './admin/functions';
 import type { Product } from './products';
 import { CATALOG_UPDATE_ITEMS } from './catalog-updates';
+import {
+  isCatalogueAddedRow,
+  isCatalogueCategoryName,
+  mergedCatalogueRows,
+  stripCatalogueMarker,
+  type Row,
+} from './catalog-overrides';
 export const publicQuery = queryOptions({queryKey:['public-site'],queryFn:()=>readPublic(),staleTime:0,refetchInterval:15000,refetchOnWindowFocus:true});
 type SiteData = Awaited<ReturnType<typeof readPublic>>;
 const Context=createContext<SiteData|null>(null);
@@ -13,53 +20,83 @@ export function useSiteData(){return useContext(Context);}
 export function useContent(key:string,fallback=''){const data=useSiteData();const {language}=useLanguage();const entry=data?.content.find(c=>c.content_key===key);return (language==='hi'?(entry?.value_hi||entry?.value_en):entry?.value_en)||fallback;}
 
 /**
- * Families whose public catalogue is owned by code, not the database.
- * The paver/cladding update (src/lib/catalog-updates.ts) replaces the old
- * database designs for these families, so the new designs are visible on
- * Netlify immediately after deploy — no manual Admin database sync needed.
- * Every other family stays database-backed and admin-editable as before.
+ * Paver Blocks / Cladding Bricks designs come from the code catalogue
+ * (src/lib/catalog-updates.ts) merged with Admin overrides stored in
+ * site_content, plus any products Admin added to those categories
+ * (marker rows in `products`). See src/lib/catalog-overrides.ts.
+ * Legacy pre-update database rows for these families are excluded and
+ * never reappear. Every other family stays database-backed.
  */
 export const CODE_OWNED_CATEGORIES = ['Paver Blocks', 'Cladding Bricks'] as const;
 
-export function catalogUpdateProducts(language: 'en' | 'hi' = 'en'): Product[] {
-  return CATALOG_UPDATE_ITEMS.map(item => ({
-    slug: item.slug,
-    name: language === 'hi' ? item.nameHi : item.name,
-    category: item.category,
-    short: item.tagline ?? (language === 'hi' ? item.descriptionHi : item.description),
-    description: language === 'hi' ? item.descriptionHi : item.description,
-    images: [
-      { src: item.image, alt: item.name },
-      ...(item.tileImage ? [{ src: item.tileImage, alt: `${item.name} single piece` }] : []),
-    ],
-    // Dimension options from the catalogue become the selectable size
-    // chips on the product page; colours become the second option row.
-    // Both are included in the WhatsApp enquiry.
-    variants: (item.dimensions ?? []).map(label => ({ label })),
-    grades: (item.colours ?? []).map(colour =>
-      language === 'hi'
-        ? ({ Black: 'काला', Grey: 'ग्रे', Red: 'लाल', Yellow: 'पीला', Customised: 'कस्टमाइज़्ड' } as Record<string, string>)[colour] ?? colour
-        : colour),
-    applications: item.category === 'Paver Blocks'
+const COLOUR_HI: Record<string, string> = {
+  Black: 'काला', Grey: 'ग्रे', Red: 'लाल', Yellow: 'पीला', Customised: 'कस्टमाइज़्ड',
+};
+
+function text(value: unknown): string {
+  return typeof value === 'string' ? value : '';
+}
+
+function stringList(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string' && v.length > 0) : [];
+}
+
+/** Convert one merged catalogue row (base + Admin override) to a Product. */
+function catalogueRowToProduct(row: Row, categoryName: string, language: 'en' | 'hi'): Product {
+  const nameEn = text(row['name_en']);
+  const description = language === 'hi'
+    ? (text(row['description_hi']) || text(row['description_en']))
+    : text(row['description_en']);
+  const sizes = stringList(row['sizes']);
+  const colours = stringList(row['variants']);
+  const images = [row['image_url'], ...stringList(row['gallery_urls'])]
+    .filter((v): v is string => typeof v === 'string' && v.length > 0)
+    .map(src => ({ src, alt: nameEn }));
+  // Size / Colour option specs always follow the selectable options, so
+  // an Admin dimension/colour edit updates the specifications too.
+  const otherSpecs = stripCatalogueMarker(row['specifications'])
+    .filter(spec => spec.label !== 'Size' && spec.label !== 'Colour options');
+  return {
+    slug: text(row['slug']),
+    name: language === 'hi' ? (text(row['name_hi']) || nameEn) : nameEn,
+    category: categoryName,
+    short: row['__descriptionOverridden']
+      ? (description.split('\n')[0] ?? '')
+      : (text(row['__tagline']) || (description.split('\n')[0] ?? '')),
+    description,
+    images,
+    variants: sizes.map(label => ({ label })),
+    grades: colours.map(colour => (language === 'hi' ? COLOUR_HI[colour] ?? colour : colour)),
+    applications: categoryName === 'Paver Blocks'
       ? ['Garden pathways', 'Walkways & landscapes', 'Commercial spaces', 'Residential projects']
       : [],
-    features: item.tagline ? [item.tagline] : [],
+    features: text(row['__tagline']) && !row['__descriptionOverridden'] ? [text(row['__tagline'])] : [],
     availability: 'Enquire for current availability',
     confirmAvailability: true,
     specifications: [
-      ...(item.dimensions?.length ? [{ label: 'Size', value: item.dimensions.join(', ') }] : []),
-      ...(item.coverage ? [{ label: 'Coverage', value: item.coverage }] : []),
-      ...(item.colours?.length ? [{ label: 'Colour options', value: item.colours.join(', ') }] : []),
+      ...(sizes.length ? [{ label: 'Size', value: sizes.join(', ') }] : []),
+      ...otherSpecs,
+      ...(colours.length ? [{ label: 'Colour options', value: colours.join(', ') }] : []),
     ],
-  }));
+  };
+}
+
+export function catalogUpdateProducts(language: 'en' | 'hi' = 'en'): Product[] {
+  return CATALOG_UPDATE_ITEMS.map(item => {
+    const rows = mergedCatalogueRows(item.category, null, null);
+    const row = rows.find(entry => entry['__catalogueSlug'] === item.slug);
+    return catalogueRowToProduct(row ?? {}, item.category, language);
+  });
 }
 
 export function mapSiteProducts(data: SiteData | null, language: 'en' | 'hi' = 'en'): Product[] {
   if (!data) return [];
-  const dbProducts: Product[] = (data.products ?? []).map(p => ({
+  const categoryById = new Map(data.categories.map(c => [c.id, c]));
+
+  const dbProductToProduct = (p: SiteData['products'][number]): Product => ({
     slug: p.slug,
     name: language === 'hi' ? (p.name_hi || p.name_en) : p.name_en,
-    category: data.categories.find(c => c.id === p.category_id)?.name_en ?? 'Other Products',
+    category: categoryById.get(p.category_id ?? '')?.name_en ?? 'Other Products',
     short: (language === 'hi' ? (p.description_hi || p.description_en) : p.description_en)?.split('\n')[0] ?? '',
     description: (language === 'hi' ? (p.description_hi || p.description_en) : p.description_en) ?? '',
     images: [p.image_url, ...p.gallery_urls].filter((v): v is string => Boolean(v)).map(src => ({ src, alt: p.name_en })),
@@ -68,34 +105,48 @@ export function mapSiteProducts(data: SiteData | null, language: 'en' | 'hi' = '
     applications: [],
     features: [],
     availability: 'Enquire for current availability',
-    specifications: Array.isArray(p.specifications)
-      ? p.specifications
-          .filter((v): v is { label: string; value: string } =>
-            typeof v === 'object' && v !== null && !Array.isArray(v) &&
-            typeof v['label'] === 'string' && typeof v['value'] === 'string')
-          .map(v => ({ label: v.label, value: v.value }))
-      : [],
-  }));
+    specifications: stripCatalogueMarker(p.specifications),
+  });
 
-  // Replace old database Paver Blocks / Cladding Bricks with the new
-  // catalogue designs, keeping them at the position the old designs held.
-  const replacements = catalogUpdateProducts(language);
+  // One display block per catalogue family: merged catalogue designs
+  // (Admin overrides applied, deleted/unpublished excluded) plus
+  // products Admin added to the family, in display order.
+  const blockFor = (category: SiteData['categories'][number]): Product[] => {
+    const catalogue = mergedCatalogueRows(category.name_en, category.id, data.content)
+      .map(row => {
+        const resolved = categoryById.get(String(row['category_id'] ?? ''));
+        return {
+          sort: Number(row['sort_order'] ?? 0),
+          product: catalogueRowToProduct(row, resolved?.name_en ?? category.name_en, language),
+        };
+      });
+    const added = data.products
+      .filter(p => p.category_id === category.id && isCatalogueAddedRow(p as unknown as Row))
+      .map(p => ({ sort: p.sort_order, product: dbProductToProduct(p) }));
+    return [...catalogue, ...added]
+      .map((entry, index) => ({ ...entry, index }))
+      .sort((a, b) => (a.sort - b.sort) || (a.index - b.index))
+      .map(entry => entry.product);
+  };
+
   const result: Product[] = [];
   const inserted = new Set<string>();
-  for (const product of dbProducts) {
-    if ((CODE_OWNED_CATEGORIES as readonly string[]).includes(product.category)) {
-      if (!inserted.has(product.category)) {
-        result.push(...replacements.filter(item => item.category === product.category));
-        inserted.add(product.category);
+  for (const p of data.products) {
+    const category = categoryById.get(p.category_id ?? '');
+    if (category && isCatalogueCategoryName(category.name_en)) {
+      if (!inserted.has(category.name_en)) {
+        result.push(...blockFor(category));
+        inserted.add(category.name_en);
       }
-      continue;
+      continue; // legacy rows and added rows are handled inside the block
     }
-    result.push(product);
+    result.push(dbProductToProduct(p));
   }
-  // If the database has no rows for a code-owned family yet, still show it.
-  for (const category of CODE_OWNED_CATEGORIES) {
-    if (!inserted.has(category)) {
-      result.push(...replacements.filter(item => item.category === category));
+  // If the database has no rows for a catalogue family yet, still show it.
+  for (const category of data.categories) {
+    if (isCatalogueCategoryName(category.name_en) && !inserted.has(category.name_en)) {
+      result.push(...blockFor(category));
+      inserted.add(category.name_en);
     }
   }
   return result;

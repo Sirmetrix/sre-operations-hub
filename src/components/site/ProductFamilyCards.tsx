@@ -2,7 +2,8 @@ import { Link } from '@tanstack/react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { useSiteData, useSiteProducts } from '@/lib/site-data';
 import { useLanguage } from '@/lib/i18n';
-import { familyCover, familyLabel } from '@/lib/product-families';
+import { familyLabel } from '@/lib/product-families';
+import { resolveCategoryCover } from '@/lib/catalog-overrides';
 
 export function ProductFamilyCards({ eager = false }: { eager?: boolean }) {
   const data = useSiteData();
@@ -12,13 +13,9 @@ export function ProductFamilyCards({ eager = false }: { eager?: boolean }) {
   return <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-testid="product-families">
     {categories.map(category => {
       const label = language === 'hi' ? category.name_hi || familyLabel(category.name_en) : familyLabel(category.name_en);
-      // Updated families use the code-owned cover so the new catalogue is
-      // visible without a manual Admin database sync; other families keep
-      // their admin-editable database cover.
-      const codeCover = ['Terracotta Products', 'Paver Blocks', 'Cladding Bricks'].includes(category.name_en)
-        ? familyCover(category.name_en)
-        : undefined;
-      const image = codeCover || category.image_url || familyCover(category.name_en);
+      // Admin cover override wins; updated families otherwise use the
+      // code cover, other families their database cover.
+      const image = resolveCategoryCover(category, data?.content);
       const count = products.filter(product => product.category === category.name_en).length;
       return <article key={category.id} className="overflow-hidden border border-border bg-card">
         <Link to="/products" search={{ category: category.name_en }} aria-label={label} className="group block h-full">
