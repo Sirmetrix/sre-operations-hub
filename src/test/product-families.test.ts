@@ -22,8 +22,8 @@ describe('major product families', () => {
   it('preserves all original individual designs inside their existing families', () => {
     expect(PDF_CATALOGUE.filter(product => product.category === 'Terracotta Products')).toHaveLength(27);
     expect(PDF_CATALOGUE.filter(product => product.category === 'Cover Blocks')).toHaveLength(4);
-    expect(PDF_CATALOGUE.filter(product => product.category === 'Paver Blocks')).toHaveLength(15);
-    expect(PDF_CATALOGUE.filter(product => product.category === 'Cladding Bricks')).toHaveLength(5);
+    expect(PDF_CATALOGUE.filter(product => product.category === 'Paver Blocks')).toHaveLength(31);
+    expect(PDF_CATALOGUE.filter(product => product.category === 'Cladding Bricks')).toHaveLength(12);
     expect(PDF_CATALOGUE.filter(product => product.category === 'Roofing Tiles')).toHaveLength(8);
   });
 

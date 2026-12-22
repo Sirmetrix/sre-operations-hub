@@ -47,3 +47,9 @@
 - [x] Generate ten local AI cover photos, preserving original design galleries.
 - [x] Update connected database categories and existing product assignments for admin/public consistency.
 - [x] Test family counts, original photos and desktop/mobile category navigation; 57 tests pass, build OK. Admin signed-in saving remains unverified without an available administrator session.
+
+## Paver/cladding catalogue update (from ch7nces/sre-operations-hub)
+- [x] Port the 16 paver, 7 cladding brick and terracotta jali cover asset references into `src/assets/catalog/` and add the 23 designs to the bundled catalogue (`src/lib/catalog-updates.ts`), preserving all existing features and entries.
+- [ ] Upload the actual new catalogue photographs to this project (Lovable editor or Admin > Product Studio) and replace each entry's local fallback photograph; the ported asset references belong to the other Lovable project and do not resolve on Netlify.
+- [ ] Confirm the 16 paver design names and sizes from the supplied PDF, and sync the new designs into the database-backed public catalogue through Admin.
+- [ ] Verify the catalogue and language switch on desktop and mobile after the photo upload.

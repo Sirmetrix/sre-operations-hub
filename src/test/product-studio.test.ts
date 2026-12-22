@@ -6,12 +6,12 @@ describe("PDF Product Studio", () => {
     expect(STUDIO_CATEGORIES).toEqual(["AAC Blocks", "Cover Blocks", "Paver Blocks", "Cladding Bricks", "Terracotta Products", "Roofing Tiles", "Fly Ash Bricks"]);
     expect(studioGroups(STUDIO_PRODUCTS).map(group => group.category).sort()).toEqual([...STUDIO_CATEGORIES].sort());
   });
-  it("groups all seven paver photos inside Paver Blocks", () => {
-    expect(filterStudio("", "Paver Blocks")).toHaveLength(15);
+  it("groups all paver photos inside Paver Blocks", () => {
+    expect(filterStudio("", "Paver Blocks")).toHaveLength(31);
     expect(PDF_CATALOGUE.filter(item => item.category === "Paver Blocks").flatMap(item => item.sourcePages)).toEqual([17,18,19,20,21,22,23]);
   });
-  it("groups five cladding photos inside Cladding Bricks", () => {
-    expect(filterStudio("", "Cladding Bricks")).toHaveLength(5);
+  it("groups all cladding photos inside Cladding Bricks", () => {
+    expect(filterStudio("", "Cladding Bricks")).toHaveLength(12);
   });
   it("keeps round and tapered spacers inside Cover Blocks", () => {
     expect(filterStudio("", "Cover Blocks").map(product => product.slug)).toEqual(["cover-blocks", "round-cover-blocks", "footing-blocks", "cover-block-grades"]);
