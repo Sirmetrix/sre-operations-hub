@@ -6,6 +6,7 @@ import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { tableName, tableSchemas, validateRecord, reviewSubmission } from './schemas';
 import type { Database } from '@/integrations/supabase/types';
 import { assertReviewPhotoTotal, matchesImageType, pendingReviewState, reviewPhotosSchema } from './review-photos';
+import { GOOGLE_REVIEWS_CACHE_KEY, mergeReviews } from '@/lib/google-reviews';
 
 export const readPublic = createServerFn({method:'GET'}).handler(async () => {
  const url = 'https://jtreixtzgpteaiihoulm.supabase.co';
@@ -15,13 +16,16 @@ export const readPublic = createServerFn({method:'GET'}).handler(async () => {
  db.from('products').select('*').eq('is_published',true).order('sort_order'),
  db.from('categories').select('*').eq('is_active',true).order('sort_order'),
  db.from('projects').select('*').eq('is_published',true).order('sort_order'),
- db.from('reviews').select('id,reviewer_name,rating,review_en,is_verified,photo_paths,product_name').eq('moderation_status','approved').eq('is_published',true).order('created_at',{ascending:false}),
+ db.from('reviews').select('id,reviewer_name,rating,review_en,is_verified,photo_paths,product_name,created_at').eq('moderation_status','approved').eq('is_published',true).order('created_at',{ascending:false}),
  db.from('site_content').select('*').eq('is_published',true),
  ]);
  for(const result of [products,categories,projects,reviews,content])if(result.error)throw new Error(result.error.message);
   const {reviewPhotoUrls}=await import('./review-photos.server');
   const approvedReviews=await Promise.all((reviews.data??[]).map(async review=>({...review,photo_urls:await reviewPhotoUrls(review.photo_paths)})));
-  return localizeWebsiteImages({products:products.data??[],categories:categories.data??[],projects:projects.data??[],reviews:approvedReviews,content:content.data??[]});
+  const {getGoogleReviews}=await import('@/lib/google-reviews.server');
+  const google=await getGoogleReviews((content.data??[]).find(c=>c.content_key===GOOGLE_REVIEWS_CACHE_KEY)?.value_en);
+  const mergedReviews=mergeReviews(approvedReviews,google.reviews);
+  return localizeWebsiteImages({products:products.data??[],categories:categories.data??[],projects:projects.data??[],reviews:mergedReviews,googleReviews:{status:google.status,rating:google.rating,userRatingCount:google.userRatingCount,lastSyncedAt:google.lastSyncedAt},content:(content.data??[]).filter(c=>c.content_key!==GOOGLE_REVIEWS_CACHE_KEY)});
 });
 export const adminRead = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async ({context})=>{
  const {assertAdminAccess}=await import('./access.server');await assertAdminAccess(context.supabase);
@@ -30,7 +34,9 @@ export const adminRead = createServerFn({method:'GET'}).middleware([requireSupab
  for(const r of [products,categories,projects,reviews,enquiries,content,media,activity])if(r.error)throw new Error(r.error.message);
  const {reviewPhotoUrls}=await import('./review-photos.server');
  const adminReviews=await Promise.all((reviews.data??[]).map(async review=>({...review,photo_urls:await reviewPhotoUrls(review.photo_paths)})));
- return localizeWebsiteImages({products:products.data??[],categories:categories.data??[],projects:projects.data??[],reviews:adminReviews,enquiries:enquiries.data??[],site_content:content.data??[],media_library:media.data??[],activity:activity.data??[]});
+ const {getGoogleReviews}=await import('@/lib/google-reviews.server');
+ const google=await getGoogleReviews((content.data??[]).find(c=>c.content_key===GOOGLE_REVIEWS_CACHE_KEY)?.value_en);
+ return localizeWebsiteImages({products:products.data??[],categories:categories.data??[],projects:projects.data??[],reviews:adminReviews,googleReviews:google,enquiries:enquiries.data??[],site_content:content.data??[],media_library:media.data??[],activity:activity.data??[]});
 });
 export const adminSave = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v:unknown)=>z.object({table:tableName,record:z.unknown()}).parse(v)).handler(async({context,data})=>{
  const {assertAdminAccess}=await import('./access.server');await assertAdminAccess(context.supabase);
