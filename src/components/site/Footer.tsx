@@ -20,7 +20,7 @@ export function Footer() {
     <footer className="bg-ink text-ink-muted">
       <div className="container-site grid gap-12 py-20 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
         <div>
-          <Logo size="lg" />
+          <Logo size="lg" tile />
           <p className="mt-6 max-w-sm text-sm leading-relaxed">
             {footer}
           </p>
